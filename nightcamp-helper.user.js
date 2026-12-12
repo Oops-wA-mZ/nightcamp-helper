@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.0
+// @version      1.2.1
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -207,7 +207,7 @@
                     await gmSet('nc_tg_chatid', STATE.tgChatId);
                     localStorage.removeItem('nc_tg_token');
                     localStorage.removeItem('nc_tg_chatid');
-                    sendTelegram('✅ ทดสอบการแจ้งเตือน Night Camp Helper v1.2.0');
+                    sendTelegram('✅ ทดสอบการแจ้งเตือน Night Camp Helper v1.2.1');
                     setStatus('💾 บันทึกค่า Telegram แล้ว กำลังส่งข้อความทดสอบ');
                 } catch (error) {
                     setStatus('❌ บันทึก Token ไม่สำเร็จ: ' + error.message);
@@ -218,22 +218,46 @@
         const toggleBtn = document.getElementById('nch-toggle');
         if (toggleBtn) {
             toggleBtn.addEventListener('click', (e) => {
-                STATE.enabled = !STATE.enabled;
-                if (STATE.enabled) {
+                if (!STATE.enabled) {
                     const data = getGameData();
-                    if ((!STATE.targetMap || STATE.targetMap.includes('เวอร์ชัน')) && data.mapName && !data.isAtCamp) {
+                    if (!data.isReady) {
+                        setStatus('⛔ Pre-Flight: ยังโหลดข้อมูลตัวละครไม่พร้อม');
+                        return;
+                    }
+                    if (data.isDead) {
+                        setStatus('⛔ Pre-Flight: ตัวละครหมดแรง ต้องกลับเข้าค่ายก่อน');
+                        return;
+                    }
+                    if (!STATE.targetMap && data.mapName && !data.isAtCamp) {
                         STATE.targetMap = data.mapName;
                         localStorage.setItem('nc_bot_map', data.mapName);
                         const mapEl = document.getElementById('nch-map');
                         if (mapEl) mapEl.textContent = data.mapName;
                     }
-                    e.target.textContent = '⏹ หยุดระบบผู้ช่วย';
-                    e.target.style.background = '#e53e3e';
-                    setStatus('เริ่มทำงาน...');
+                    if (!STATE.targetMap) {
+                        setStatus('⛔ Pre-Flight: กรุณาเลือกแมพเป้าหมายก่อนเริ่ม');
+                        return;
+                    }
+                    const NC = win.NC || {};
+                    const canTravel = Boolean(
+                        (NC.MapWin && typeof NC.MapWin.open === 'function') ||
+                        (NC.Maps && typeof NC.Maps.go === 'function') ||
+                        (NC.Travel && typeof NC.Travel.go === 'function') ||
+                        document.querySelector('.sh')
+                    );
+                    if (!canTravel) {
+                        setStatus('⛔ Pre-Flight: ไม่พบระบบแผนที่/วาร์ปของเกม');
+                        return;
+                    }
+                    STATE.enabled = true;
+                    e.currentTarget.textContent = '⏹ หยุดระบบผู้ช่วย';
+                    e.currentTarget.style.background = '#e53e3e';
+                    setStatus('✅ Pre-Flight ผ่าน กำลังเริ่มระบบผู้ช่วย...');
                     triggerAutoOnce();
                 } else {
-                    e.target.textContent = '▶ เริ่มระบบผู้ช่วย';
-                    e.target.style.background = '#38a169';
+                    STATE.enabled = false;
+                    e.currentTarget.textContent = '▶ เริ่มระบบผู้ช่วย';
+                    e.currentTarget.style.background = '#38a169';
                     setStatus('หยุดทำงานชั่วคราว');
                 }
             });
