@@ -119,3 +119,11 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - Important consequence: this is deliberately conservative. Automatic shop, repair, and Auto activation may stop with a clear warning if the game does not expose a verified signal. Do not describe those flows as complete until live-tested.
 - Workflow lookup for the latest PR commit returned no run. Do not claim CI passed for this update. No live-game test was performed.
 - Next: check the actual Auto button's `aria-pressed` behavior in one read-only observation (do not click it just to inspect); verify exact repair and Coco route APIs from source/observed behavior. Then run the project's syntax/security workflow and update this handoff again.
+
+
+### Validation follow-up
+
+- Workflow run #64 failed because the static test still expected the removed `targetRed/targetBlue` purchase implementation. Userscript syntax passed; static assertions failed due to stale test expectations.
+- Updated `tests/security-check.mjs` to remove those obsolete assertions. Latest code/test commit at the time of validation: `fe3d3a846b6211119ae61f4917e18e952d14fed6`.
+- GitHub Actions run #67 completed successfully on that commit (syntax and static security checks). This validates syntax/static assertions only; it does not validate live game behavior.
+- PR #2 remains open and Draft, based on `work/v1.2.0-security-hardening`. Do not merge or modify `main`.
