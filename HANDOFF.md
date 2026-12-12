@@ -194,3 +194,17 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - Updated helper durability detection to read only `player.dur.weapon` / the `DurUI.rows()` row with `slot === 'weapon'`. Removed guessed `dur/durability/maxDur` properties and generic warning-selector inference.
 - Updated repair flow to identify the equipped weapon copy, use the game's walk-to-forge flow, wait for proximity, repair only that weapon via `DurUI.press(game, copyId)`, and verify the weapon durability reaches the configured threshold before returning to farming.
 - Static/source-level change only. Must live-test one below-threshold weapon case, forge approach, repair request, and post-repair verification. No merge; main remains untouched.
+
+
+## Current authoritative project status — 2026-12-13
+Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section supersedes older statements above wherever they conflict.
+
+- Active branch: `work/v1.2.1-feature-parity`; PR #2 remains Open/Draft against `work/v1.2.0-security-hardening`. Never merge without explicit permission; `main` remains untouched.
+- Latest source/test commit before the report-only documentation commits: `c6618bc75f143fc01b6267e37572cd6ee836f815`. GitHub Actions runs #101 and #102 passed on that commit. These validate syntax/static checks only, not live gameplay.
+- HUD code currently supports translucent/blur styling, drag from header, resize, and persistence of panel bounds. The circular minimized/floating-dot mode still needs to be checked/completed.
+- Auto: actual toggle is `button[data-a="autoT"]`; `data-a="autoS"` is settings. User supplied a live ON snapshot showing class `on` and `[data-f="afon"] = ON`. Current reader uses those signals and treats the verified toggle without `on` as OFF. ON has been observed; a full live OFF/ON transition test remains outstanding. Start checks Auto before preparation and defers enabling it until preparation and verified target-map return.
+- Durability: live DevTools inspection confirmed `player.dur` and the `NC.DurUI` API. The current source reads only the equipped weapon row from `NC.DurUI.rows()`, walks to the forge using `NC.DurUI.press(game, copyId)`, repairs that weapon copy, and verifies the threshold. API structure is confirmed; actual travel/repair/completion is not yet live-tested.
+- Preparation code includes map warp verification through `NC.MapWin.kit.warpOf/warpTo` and `game.mapId`, plus the Coco route and potion purchase flow. These require controlled live-game verification.
+- Ground-drop pickup and dash remain intentionally unimplemented/paused pending narrow evidence for drop schema and dash API.
+- Old notes above that say durability extraction is speculative, repair uses `NC.CraftGo.open('repair')` / `#cg-all`, or Auto depends on `aria-pressed` alone describe earlier revisions and are superseded by the current source/API findings. Do not repeat them as current behavior.
+- Keep reports explicit about the distinction between code present, API observed, CI passed, and gameplay tested.
