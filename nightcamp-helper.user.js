@@ -239,14 +239,20 @@
                         return;
                     }
                     const NC = win.NC || {};
+                    const mapKit = NC.MapWin && NC.MapWin.kit;
+                    const targetEntry = Object.entries(NC.MAPS || {}).find(([id, item]) =>
+                        id === STATE.targetMap ||
+                        (item && typeof item.name === 'string' &&
+                            (item.name === STATE.targetMap || item.name.includes(STATE.targetMap)))
+                    );
                     const canTravel = Boolean(
-                        (NC.MapWin && typeof NC.MapWin.open === 'function') ||
-                        (NC.Maps && typeof NC.Maps.go === 'function') ||
-                        (NC.Travel && typeof NC.Travel.go === 'function') ||
-                        document.querySelector('.sh')
+                        targetEntry &&
+                        mapKit &&
+                        typeof mapKit.warpOf === 'function' &&
+                        typeof mapKit.warpTo === 'function'
                     );
                     if (!canTravel) {
-                        setStatus('⛔ Pre-Flight: ไม่พบระบบแผนที่/วาร์ปของเกม');
+                        setStatus('⛔ Pre-Flight: ไม่พบแผนที่เป้าหมายหรือ API วาร์ปจริงของเกม');
                         return;
                     }
                     STATE.enabled = true;
@@ -490,12 +496,25 @@
         const targetBlue = before.potBlue + needBlue;
         setStatus('🏃 กำลังวิ่งไปหาร้านลุงโกโก้...');
 
-        if (NC.QUI && typeof NC.QUI.press === 'function') {
-            NC.QUI.press('wc:coco:go');
-        } else if (NC.Shop && typeof NC.Shop.called === 'function' && NC.game) {
-            NC.Shop.called(NC.game);
-        } else if (NC.Vend && typeof NC.Vend.walkToCamp === 'function' && NC.game) {
-            NC.Vend.walkToCamp(NC.game);
+        let travelStarted = false;
+        try {
+            if (NC.QUI && typeof NC.QUI.press === 'function') {
+                NC.QUI.press('wc:coco:go');
+                travelStarted = true;
+            } else if (NC.Shop && typeof NC.Shop.called === 'function' && NC.game) {
+                NC.Shop.called(NC.game);
+                travelStarted = true;
+            } else if (NC.Vend && typeof NC.Vend.walkToCamp === 'function' && NC.game) {
+                NC.Vend.walkToCamp(NC.game);
+                travelStarted = true;
+            }
+        } catch (error) {
+            console.warn('[Night Camp Helper] Uncle Coco travel request failed:', error);
+            return false;
+        }
+        if (!travelStarted) {
+            setStatus('⚠️ ไม่พบคำสั่งเดินทางไปหาร้านลุงโกโก้');
+            return false;
         }
 
         let shopWin = null;
@@ -697,7 +716,13 @@
             setStatus(`🚀 กำลังวาร์ปกลับ "${returnMap}"...`);
             const issued = await warpToMap(returnMap, null);
             await sleep(4500);
-            const returned = getGameData().mapName === returnMap;
+            const NC = win.NC || {};
+            const returnCode = Object.entries(NC.MAPS || {}).find(([id, item]) =>
+                id === returnMap ||
+                (item && typeof item.name === 'string' &&
+                    (item.name === returnMap || item.name.includes(returnMap)))
+            )?.[0];
+            const returned = Boolean(returnCode && NC.game && NC.game.mapId === returnCode);
             if (issued && returned) {
                 triggerAutoOnce();
                 setStatus('✅ กลับถึงแมพเป้าหมายแล้ว');
