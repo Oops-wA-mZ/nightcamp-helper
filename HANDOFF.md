@@ -104,3 +104,18 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 ### Explicit unresolved safety item
 
 - The game's Auto control on/off state has not yet been identified from a verified DOM/API signal. The new Start path no longer clicks Auto immediately, but it also does not forcibly turn Auto off if the player had already enabled it manually before pressing Start. Before calling the start workflow fully safe, identify a reliable read-only Auto-state signal and enforce Auto-off during preparation. Do not guess from button text/classes without live evidence.
+
+
+## Auto-state and preparation fail-closed update (2026-12-12)
+
+- Current PR #2 head after this update: `7adda5dd9e0a50be497465c1e9902d0742b70989`.
+- Userscript safety commit: `c200d26237e23a143d278b2a46f007779d34f2cf`; userscript blob: `885d323475c420f9b68b089f7aa3e0b90400426f`.
+- Static test updates: `6004481aa2b56e3477f60b2eb9725fec106e8199`, followed by `7adda5dd9e0a50be497465c1e9902d0742b70989`.
+- Removed blind `triggerAutoOnce()` toggling. The helper now looks for the game's Auto button and only changes it when the standard `aria-pressed` attribute explicitly reports `true` or `false`; after a click it polls and verifies the requested state. If the button is absent or has no explicit state, it does not click.
+- Start now explicitly requests Auto OFF and stops before preparation if that state cannot be confirmed. After verified preparation and return to the target map, it requests Auto ON and reports failure if it cannot confirm the state.
+- Channel switching now requests Auto OFF before changing channel and only requests Auto ON again after the channel change is verified.
+- Removed the unsafe interpretation of `NC.Shop.called(game)` as a travel command. That function only checks whether Coco is available/summoned. Removed speculative `NC.Vend.walkToCamp` fallback too.
+- Disabled automated Uncle Coco travel/purchase and repair-panel clicking until their actual routes, controls, and completion signals are verified. If potions are insufficient or repair is needed, the routine fails closed and does not return the character to hunt.
+- Important consequence: this is deliberately conservative. Automatic shop, repair, and Auto activation may stop with a clear warning if the game does not expose a verified signal. Do not describe those flows as complete until live-tested.
+- Workflow lookup for the latest PR commit returned no run. Do not claim CI passed for this update. No live-game test was performed.
+- Next: check the actual Auto button's `aria-pressed` behavior in one read-only observation (do not click it just to inspect); verify exact repair and Coco route APIs from source/observed behavior. Then run the project's syntax/security workflow and update this handoff again.
