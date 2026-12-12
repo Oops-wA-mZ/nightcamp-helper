@@ -52,7 +52,7 @@ assert.match(source, /readGameAutoState/);
 assert.match(source, /function maybeDashWhileFarming\(\)/);
 assert.doesNotMatch(source, /new win\.KeyboardEvent\(['"]keydown/);
 assert.doesNotMatch(source, /maybeDashWhileFarming\(data\);/);
-assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.2'/);
+assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.4'/);
 
 
 assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
