@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.4.0
+// @version      1.4.1
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -135,6 +135,38 @@
         }
     }
 
+    function ensureAspdControl(ui) {
+        if (!ui) return;
+        let panel = ui.querySelector('#nch-aspd-panel');
+        if (!panel) {
+            panel = document.createElement('details');
+            panel.id = 'nch-aspd-panel';
+            panel.style.cssText = 'margin-bottom:7px;background:#1a202c;padding:5px 7px;border-radius:5px;border:1px solid #2d3748;';
+            panel.innerHTML = '<summary style="cursor:pointer;font-size:12px;color:#9ae6b4;">⚔️ ปรับเทียบความเร็วโจมตี (ทดลอง)</summary><div style="margin-top:7px;font-size:11.5px;"><div style="display:flex;justify-content:space-between;gap:8px;"><label for="nch-aspd-level">ระดับสูตรผู้ช่วย</label><b id="nch-aspd-level-value" style="color:#9ae6b4;"></b></div><input id="nch-aspd-level" type="range" min="1" max="10" step="1" style="width:100%;accent-color:#48bb78;"><div style="display:flex;justify-content:space-between;color:#a0aec0;"><span>เดิม</span><span id="nch-aspd-mult"></span><span>สูงสุด</span></div><div id="nch-aspd-hook-state" style="color:#fbd38d;margin-top:4px;">กำลังตรวจสูตรเกม...</div><div style="color:#a0aec0;margin-top:4px;">ระดับ 1 = สูตรเดิม; ระดับ 2–10 เพิ่มตัวคูณทีละ 1%</div></div>';
+            const tg = ui.querySelector('summary');
+            const telegram = Array.from(ui.querySelectorAll('details')).find(d => /Telegram/.test(d.textContent));
+            if (telegram) ui.insertBefore(panel, telegram); else ui.appendChild(panel);
+        }
+        const slider = panel.querySelector('#nch-aspd-level');
+        if (!slider) return;
+        slider.value = String(STATE.aspdTuneLevel);
+        const update = () => {
+            STATE.aspdTuneLevel = Math.max(1, Math.min(10, Number.parseInt(slider.value, 10) || 1));
+            try { localStorage.setItem('nc_helper_aspd_level', String(STATE.aspdTuneLevel)); } catch (_) {}
+            const label = panel.querySelector('#nch-aspd-level-value');
+            const mult = panel.querySelector('#nch-aspd-mult');
+            if (label) label.textContent = 'ระดับ ' + STATE.aspdTuneLevel + '/10';
+            if (mult) mult.textContent = (1 + (STATE.aspdTuneLevel - 1) * 0.01).toFixed(2) + '×';
+        };
+        if (slider.dataset.bound !== '1') {
+            slider.dataset.bound = '1';
+            slider.addEventListener('input', update);
+        }
+        update();
+        const hookState = panel.querySelector('#nch-aspd-hook-state');
+        if (hookState) hookState.textContent = STATE.aspdHookInstalled ? 'เชื่อมสูตรเกมแล้ว (รอเกมคำนวณรอบถัดไป)' : 'ยังไม่พบจุดเชื่อมสูตรเกม';
+    }
+
     // ================= สร้างกล่องควบคุม (Floating UI) =================
     function ensureUI() {
         if (!document.body) return;
@@ -142,9 +174,10 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.0';
-            existingUI.dataset.nchVersion = '1.4.0';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.1';
+            existingUI.dataset.nchVersion = '1.4.1';
             ensureCollapseControls(existingUI);
+            ensureAspdControl(existingUI);
             return;
         }
 
@@ -1370,6 +1403,10 @@
                 return typeof base === 'number' && Number.isFinite(base) ? base * factor : base;
             });
             STATE.aspdHookInstalled = true;
+            document.querySelectorAll('#nch-aspd-hook-state').forEach(el => {
+                el.textContent = 'เชื่อมสูตรเกมแล้ว (รอเกมคำนวณรอบถัดไป)';
+                el.style.color = '#9ae6b4';
+            });
             console.info('[Night Camp Helper] ASPD calibration hook ready');
         } catch (error) {
             console.warn('[Night Camp Helper] ASPD calibration hook failed:', error);
