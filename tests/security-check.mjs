@@ -98,4 +98,15 @@ assert.doesNotMatch(source, /data-sellg|data-sellk/);
 
 
 
+assert.match(source, /async function recoverFromDeath\(\)/);
+const deathRecovery = source.slice(source.indexOf('async function recoverFromDeath'), source.indexOf('// ================= ลำดับการทำงานอัตโนมัติ ================='));
+assert.match(deathRecovery, /const respawnDeadline = Date\.now\(\) \+ 15000/);
+assert.match(deathRecovery, /if \(!returnClicked && goHome && goHome\.offsetParent !== null && !goHome\.disabled\)/);
+assert.match(deathRecovery, /realClick\(goHome\)/);
+assert.match(deathRecovery, /NC\.game\.mapId === 'camp'/);
+assert.match(deathRecovery, /await warpToMap\(targetMap\.name \|\| STATE\.targetMap, targetMapId\)/);
+assert.match(deathRecovery, /await setGameAutoEnabled\(true\)/);
+assert.doesNotMatch(deathRecovery, /visitUncleCocoAndBuy|repairEquipmentAtCamp|sellAll/);
+assert.match(source, /if \(data\.isDead\) \{\s*STATE\.busy = true;\s*await recoverFromDeath\(\);/);
+
 console.log('Static security checks passed.');
