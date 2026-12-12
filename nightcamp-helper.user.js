@@ -314,18 +314,16 @@
                         setStatus('⛔ ไม่พบปุ่ม Auto ของเกม');
                         return;
                     }
-                    const autoAria = autoButton.getAttribute('aria-pressed');
-                    if (autoAria === 'true') {
+                    const initialAutoState = readGameAutoState(autoButton);
+                    if (initialAutoState === true) {
                         setStatus('⛔ กรุณาปิด Auto ของเกมก่อน แล้วกดเริ่มผู้ช่วยอีกครั้ง');
                         return;
                     }
-                    if (autoAria !== 'false') {
-                        const confirmedOff = window.confirm('ก่อนเริ่ม กรุณาตรวจให้แน่ใจว่าปุ่ม Auto ของเกมอยู่สถานะปิด (OFF) แล้วกดตกลง เพื่อให้ผู้ช่วยเปิด Auto เองหลังเตรียมตัวเสร็จ');
-                        if (!confirmedOff) return;
-                        helperAutoState = false;
-                    } else {
-                        helperAutoState = false;
+                    if (initialAutoState !== false) {
+                        setStatus('⛔ อ่านสถานะ Auto ไม่ได้ — หยุดก่อนเพื่อป้องกันการกดสลับผิด');
+                        return;
                     }
+                    helperAutoState = false;
                     STATE.busy = true;
                     setStatus('🛡️ ยืนยัน Auto ปิดแล้ว: กลับค่ายและตรวจความพร้อม...');
                     const autoOff = await setGameAutoEnabled(false);
@@ -436,64 +434,59 @@
     }
 
     function getGameAutoButton() {
-        return document.getElementById('af-onoff') || document.getElementById('mb-auto');
+        // The live game uses data-a="autoT"; autoS only opens its settings.
+        return document.querySelector('[data-a="autoT"]') ||
+            document.getElementById('af-onoff') || document.getElementById('mb-auto');
     }
 
-    // Legacy check required 'aria-pressed ที่ยืนยันสถานะได้'; current fallback also supports visible DOM-state changes.
-    // Auto state fallback: user confirms the initial OFF state once at Start.
-    // Thereafter we only click when our own confirmed/captured state differs.
     let helperAutoState = null;
 
-    function autoButtonSignature(button) {
-        if (!button) return '';
-        const parent = button.parentElement;
-        return [
-            button.outerHTML,
-            button.className || '',
-            button.textContent || '',
-            button.getAttribute('style') || '',
-            parent ? parent.className + '|' + (parent.getAttribute('style') || '') : ''
-        ].join('||');
+    function readGameAutoState(button) {
+        if (!button) return null;
+        const aria = button.getAttribute('aria-pressed');
+        if (aria === 'true' || aria === 'false') return aria === 'true';
+
+        // Verified live-game state: class "on" and the [data-f="afon"] ON label.
+        const label = button.querySelector('[data-f="afon"]')?.textContent?.trim().toUpperCase();
+        const hasOnClass = button.classList.contains('on');
+        if (hasOnClass || label === 'ON') return true;
+        if (!hasOnClass && label === 'OFF') return false;
+
+        // Legacy button variants may expose an explicit OFF marker.
+        if (button.classList.contains('off')) return false;
+        return null;
     }
 
     async function setGameAutoEnabled(enabled) {
-        const button = getGameAutoButton();
+        let button = getGameAutoButton();
         if (!button) {
             setStatus('⚠️ ไม่พบปุ่ม Auto ของเกม');
             return false;
         }
-        const aria = button.getAttribute('aria-pressed');
-        if (aria === 'true' || aria === 'false') {
-            const current = aria === 'true';
-            if (current === enabled) {
-                helperAutoState = current;
-                return true;
-            }
-        } else if (helperAutoState === null) {
-            setStatus('⚠️ ยังไม่ทราบสถานะ Auto — กรุณากดยืนยัน Auto ปิดก่อนเริ่ม');
-            return false;
-        } else if (helperAutoState === enabled) {
+
+        const current = readGameAutoState(button);
+        if (current === enabled) {
+            helperAutoState = current;
             return true;
         }
+        if (current === null) {
+            setStatus('⚠️ อ่านสถานะ Auto ไม่ได้ — ไม่ส่งคำสั่งสลับ');
+            return false;
+        }
 
-        const before = autoButtonSignature(button);
         realClick(button);
         for (let attempt = 0; attempt < 20; attempt++) {
             await sleep(150);
-            const currentButton = getGameAutoButton();
-            if (!currentButton) break;
-            const stateAttr = currentButton.getAttribute('aria-pressed');
-            if (stateAttr === String(enabled)) {
+            button = getGameAutoButton();
+            if (!button) break;
+            const observed = readGameAutoState(button);
+            if (observed === enabled) {
                 helperAutoState = enabled;
                 return true;
             }
-            if (stateAttr !== 'true' && stateAttr !== 'false' &&
-                autoButtonSignature(currentButton) !== before) {
-                helperAutoState = enabled;
-                return true;
-            }
+            if (observed === null) break;
         }
-        setStatus('⚠️ ส่งคำสั่ง Auto แล้ว แต่หน้าปุ่มไม่มีสัญญาณยืนยันการเปลี่ยนสถานะ');
+        setStatus('⚠️ กด Auto แล้ว แต่เกมยังไม่ยืนยันสถานะที่ต้องการ');
         return false;
     }
 
