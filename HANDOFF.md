@@ -99,3 +99,8 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - Start is blocked when weight is unknown, in addition to unknown durability and weight at/above the configured maximum.
 - Panel displays `ไม่ทราบ` rather than `null%` when weight cannot be read.
 - Static string assertions were checked for the start gate and weight-known behavior. GitHub returned no workflow runs for the latest PR commit query; do not report CI as passed. No live-game testing has been done.
+
+
+### Explicit unresolved safety item
+
+- The game's Auto control on/off state has not yet been identified from a verified DOM/API signal. The new Start path no longer clicks Auto immediately, but it also does not forcibly turn Auto off if the player had already enabled it manually before pressing Start. Before calling the start workflow fully safe, identify a reliable read-only Auto-state signal and enforce Auto-off during preparation. Do not guess from button text/classes without live evidence.
