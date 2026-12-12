@@ -330,3 +330,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - If the sell tab is confirmed open and the game's sell-all button explicitly reports value 0, the helper treats this as no currently sellable materials and proceeds with potion purchase.
 - If a positive sale is shown, the helper clicks only the sell-all-materials control and requires authoritative coins increase or materials decrease before buying potions.
 - CI/live gameplay verification pending. Do not claim the changes are tested in-game.
+
+
+## 2026-12-13 — v1.3.2 CI verification update
+- Latest source commit `3f0c36884db0092e869b11af249099d7a2b8a4b1` has a successful GitHub Actions push run: run #268 (`49025449200`), workflow “Validate userscript”, conclusion `success`.
+- This supersedes the earlier failed validation runs (#254, #259, #263), which were caused by stale/mismatched static-test assertions; the latest run is green.
+- v1.3.2 safety state remains: helper-generated Shift dash is disabled; camp return requires the game's sell tab and sell-all control to be uniquely identified; sale confirmation is required before potion purchase when a positive sale amount is shown; explicit zero sale amount is treated as no sellable materials.
+- CI success confirms automated syntax/static checks only. Camp sale, potion purchase, return-to-farm flow, and HUD behavior still need live gameplay confirmation. `main` untouched; no PR merged.
