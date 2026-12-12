@@ -845,7 +845,12 @@
             return false;
         }
 
-        const displayedValue = Number((sellAllButton.textContent.replace(/,/g, '').match(/(\\d+)\\s*$/) || [])[1] || 0);
+        const displayedMatch = sellAllButton.textContent.replace(/,/g, '').match(/(\\d+)\\s*$/);
+        if (!displayedMatch) {
+            setStatus('⚠️ อ่านมูลค่าปุ่มขายวัสดุไม่ได้ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
+            return false;
+        }
+        const displayedValue = Number(displayedMatch[1]);
         if (displayedValue > 0) {
             const player = NC.game.player;
             const coinsBefore = Number(player.coins) || 0;
