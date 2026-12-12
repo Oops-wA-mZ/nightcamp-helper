@@ -833,7 +833,7 @@
             await sleep(250);
             const candidates = Array.from(document.querySelectorAll('button[data-sellall="1"]'))
                 .filter(button => button.offsetParent !== null && !button.disabled &&
-                    button.textContent.replace(/\\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
+                    button.textContent.replace(/\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
             if (candidates.length === 1) { sellAllButton = candidates[0]; break; }
             if (candidates.length > 1) {
                 setStatus('⚠️ พบปุ่มขายวัสดุทั้งหมดหลายปุ่ม — หยุดเพื่อป้องกันทำรายการผิด');
@@ -845,7 +845,7 @@
             return false;
         }
 
-        const displayedMatch = sellAllButton.textContent.replace(/,/g, '').match(/(\\d+)\\s*$/);
+        const displayedMatch = sellAllButton.textContent.replace(/,/g, '').match(/(\d+)\s*$/);
         if (!displayedMatch) {
             setStatus('⚠️ อ่านมูลค่าปุ่มขายวัสดุไม่ได้ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
             return false;
