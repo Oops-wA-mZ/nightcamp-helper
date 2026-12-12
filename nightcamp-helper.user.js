@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.5
+// @version      1.2.6
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -78,7 +78,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.2</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.6</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -252,7 +252,7 @@
                     await gmSet('nc_tg_chatid', STATE.tgChatId);
                     localStorage.removeItem('nc_tg_token');
                     localStorage.removeItem('nc_tg_chatid');
-                    sendTelegram('✅ ทดสอบการแจ้งเตือน Night Camp Helper v1.2.2');
+                    sendTelegram('✅ ทดสอบการแจ้งเตือน Night Camp Helper v1.2.6');
                     setStatus('💾 บันทึกค่า Telegram แล้ว กำลังส่งข้อความทดสอบ');
                 } catch (error) {
                     setStatus('❌ บันทึก Token ไม่สำเร็จ: ' + error.message);
@@ -732,7 +732,42 @@
                     return false;
                 }
 
-                setStatus(`🛒 ส่งคำสั่งซื้อ${purchase.label} ${batch} ขวด — กำลังรอเซิร์ฟเวอร์ยืนยัน...`);
+                // Current game flow: one explicit "ยืนยันซื้อ" click completes the purchase.
+                // Do not use generic text matching or click more than once.
+                setStatus(`🛒 ส่งคำสั่งซื้อ${purchase.label} ${batch} ขวด — รอปุ่มยืนยันซื้อ...`);
+                let confirmButton = null;
+                let ambiguousConfirm = false;
+                for (let attempt = 0; attempt < 40; attempt++) {
+                    await sleep(250);
+                    if (!NC.game || NC.game.mapId !== target.map) {
+                        setStatus('⚠️ แผนที่เปลี่ยนระหว่างรอยืนยันซื้อยา — ยกเลิก');
+                        return false;
+                    }
+                    const candidates = Array.from(document.querySelectorAll('button[data-cgo="1"]'))
+                        .filter(button => button.offsetParent !== null && !button.disabled &&
+                            button.textContent.replace(/\\s+/g, ' ').trim() === 'ยืนยันซื้อ');
+                    if (candidates.length === 1) {
+                        confirmButton = candidates[0];
+                        break;
+                    }
+                    if (candidates.length > 1) {
+                        ambiguousConfirm = true;
+                        break;
+                    }
+                    if (purchase.read() >= baseline + batch) break;
+                }
+                if (ambiguousConfirm) {
+                    setStatus(`⚠️ พบปุ่มยืนยันซื้อหลายปุ่ม — ไม่กดเพื่อป้องกันทำรายการผิด (${purchase.label})`);
+                    return false;
+                }
+                if (confirmButton) {
+                    confirmButton.click();
+                    setStatus(`🛒 กดยืนยันซื้อ${purchase.label}แล้ว — กำลังรอเซิร์ฟเวอร์อัปเดตจำนวน...`);
+                } else if (purchase.read() < baseline + batch) {
+                    setStatus(`⚠️ ไม่พบปุ่มยืนยันซื้อของ${purchase.label} — หยุดโดยไม่ส่งคำสั่งซ้ำ`);
+                    return false;
+                }
+
                 let confirmed = false;
                 for (let attempt = 0; attempt < 60; attempt++) {
                     await sleep(500);
