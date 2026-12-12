@@ -445,12 +445,15 @@
         const aria = button.getAttribute('aria-pressed');
         if (aria === 'true' || aria === 'false') return aria === 'true';
 
-        // Verified live-game state: class "on" and the [data-f="afon"] ON label.
+        // Prefer the game's explicit ON/OFF label over CSS classes.
+        // Some UI states can retain the "on" styling class while the label says OFF.
         const label = button.querySelector('[data-f="afon"]')?.textContent?.trim().toUpperCase();
-        // The verified autoT control uses the "on" class as its toggle state.
-        if (label === 'ON' || button.classList.contains('on')) return true;
+        if (label === 'ON') return true;
+        if (label === 'OFF') return false;
+        // Fall back to classes only when the explicit label is unavailable.
+        if (button.classList.contains('on')) return true;
+        if (button.classList.contains('off')) return false;
         if (button.matches('[data-a="autoT"]')) return false;
-        if (label === 'OFF' || button.classList.contains('off')) return false;
         return null;
     }
 
