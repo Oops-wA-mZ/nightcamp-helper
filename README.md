@@ -1,0 +1,1 @@
+# nightcamp-helper
