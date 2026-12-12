@@ -44,6 +44,14 @@ The owner ran diagnostics in the browser DevTools Console on https://play.nightc
 - Return-to-target verification now checks the resolved map code against `NC.game.mapId`, not display-name text.
 - Latest workflow passed; this is static validation only, not a live in-game warp test.
 
+## Latest safety changes (2026-12-12)
+- Updated `getGameData()` to expose `durabilityKnown`; `minDurPct` is now `null` when no supported durability value or visible warning is found. It no longer defaults unknown equipment to 100%.
+- Automation now stops and disables itself when durability is unknown, rather than continuing to farm without a trustworthy reading.
+- Removed the speculative layer-2 forge travel route and hard-coded fallback coordinates (`1100,2600`). Layer 2 is disabled until the actual forge location/API is verified. Layer 1 remains unverified and must not be represented as reliable.
+- Added static regression assertions for unknown durability fail-safe and absence of guessed forge coordinates.
+- Commits: source `2d9d8aa82a328e3cea2bf437f2c024333aa5ac96`; tests `a2b9600e0e6c7c20cbdde028a7bea6d0fa98c2a4`.
+- Workflow run #34 was triggered for the test commit and was still in progress at the time this note was written.
+
 ## Offline audit findings (2026-12-12)
 - Found and fixed a Pre-Flight false-positive: it previously accepted `NC.MapWin.open`, `NC.Maps.go`, or `NC.Travel.go` even though the verified instant-warp path requires `NC.MapWin.kit.warpOf/warpTo`.
 - Found and fixed missing explicit failure when no Uncle Coco travel command exists; the routine now stops before waiting for a shop that cannot be reached.
@@ -60,7 +68,7 @@ The owner ran diagnostics in the browser DevTools Console on https://play.nightc
 - The README previously described warp as `MapWin/.mw-pin/.mw-warp` with fallbacks. That statement is obsolete; the corrected description must refer to `NC.MapWin.kit.warpOf/warpTo` and mapId verification.
 
 ## Recommended next steps (minimize scans)
-1. Do not run another broad scan. Continue auditing the current userscript and tests offline; latest source commits `300057c2...` and `8be110d1...` need workflow verification.
+1. Do not run another broad scan. Continue auditing the current userscript and tests offline; the latest durability/repair safety commits are `2d9d8aa...` and `a2b9600...`; check workflow run #34 before claiming validation.
 2. For warp, request only one controlled in-game test after the owner installs the updated branch build: attempt a destination already discovered and affordable; confirm the actual destination and resulting `NC.game.mapId`. Never trigger a warp during a read-only diagnostic.
 3. Audit durability/repair code against source/API evidence. If a field or selector is not confirmed, make the feature fail-safe and clearly report unverified status rather than pretending repair succeeded.
 4. Audit UI parity and Uncle Coco purchase path against the original v1.1.1 source and owner requirements.
