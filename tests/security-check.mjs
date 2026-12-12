@@ -52,11 +52,12 @@ assert.match(source, /readGameAutoState/);
 assert.match(source, /function maybeDashWhileFarming\(\)/);
 assert.doesNotMatch(source, /new win\.KeyboardEvent\(['"]keydown/);
 assert.doesNotMatch(source, /maybeDashWhileFarming\(data\);/);
-assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.4'/);
+assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.5'/);
 
 
 assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
 assert.match(source, /travel\.go\(game, target\)/);
+assert.match(source, /r: 28/);
 assert.match(source, /NC\.Shop\.canTrade\(NC\.game\)/);
 assert.match(source, /button\[data-cgo="1"\]/);
 assert.match(source, /confirmButton\.click\(\)/);
