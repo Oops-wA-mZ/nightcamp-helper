@@ -258,3 +258,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - User-provided live DOM showed `data-a="autoT"`, class `ghost ay`, and `[data-f="afon"]` text `ON` with `hidden=""`.
 - Root cause: `readGameAutoState()` read hidden label text as active ON. It now ignores hidden/invisible labels and uses the visible label or active class; for `autoT` with neither ON marker, state is OFF.
 - Bumped userscript metadata to 1.2.3 so Tampermonkey can detect the update. Live test still pending.
+
+
+## 2026-12-13 — Uncle Coco travel API correction (v1.2.4)
+- Live DevTools evidence: `NC.QUI.press(ev, o)` is a pointer-drag handler; passing the string `'wc:coco:go'` was an invalid call. The visible `#qu-bcoco` element is a shop window, not proof that the player has reached the NPC.
+- Live evidence confirms `NC.Shop.npc` is Uncle Coco at camp coordinates `(1604, 2562)`, `NC.Shop.talk === 240`, and `NC.Shop.canTrade(game)` is the authoritative range check. `NC.Travel.go(game, target)` accepts a target object and starts travel.
+- v1.2.4 replaces the invalid Quick UI call with `NC.Travel.go(game, {map: game.mapId, x: npc.x, y: npc.y, r: talk - 20})`, waits up to 60 seconds for `NC.Shop.canTrade(NC.game)`, then buys and verifies potion counts. It refuses to start if Auto is on and aborts if the map changes or trade range is not reached.
+- Static regression checks updated. This is based on observed API signatures/coordinates; actual walking, purchase, and return-to-farm still require live-game verification. No merge; `main` untouched.
