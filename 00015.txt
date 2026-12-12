@@ -1,0 +1,6 @@
+{
+  "slotSpeedsSource": "function slotSpeeds(samples, at, slotMs, slots) {\n    const bytes = new Array(slots).fill(0), ms = new Array(slots).fill(0);\n    for (const s of Array.isArray(samples) ? samples : []) {\n      if (!Array.isArray(s)) continue;\n      const t0 = Number(s[0]), t1 = Number(s[1]), n = Number(s[2]);\n      if (!Number.isFinite(t0) || !Number.isFinite(t1) || !Number.isFinite(n) || !(t1 > t0) || n < 0) continue;\n      const i = Math.floor((t0 - at) / slotMs);\n      if (i < 0 || i >= slots || t1 >= at + (i + 1) * slotMs) continue;\n      bytes[i] += n;\n      ms[i] += t1 - t0;\n    }\n    return ms.map((m, i) => (m > 0 ? Math.min(SPEED_MAX, Math.round(bytes[i] / m)) : null));\n  }",
+  "speedMax": 1000000000,
+  "selfAspd": 157,
+  "selfAcd": 0.425
+}
