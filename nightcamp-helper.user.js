@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.3
+// @version      1.2.4
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -660,50 +660,75 @@
         return false;
     }
 
-    // The original v1.1.1 helper and README document this exact in-game route.
-    // Do not use NC.Shop.called as travel: it only checks Coco availability.
+    // Use the game's confirmed NPC coordinates and Travel API; QUI.press is a pointer handler, not a command.
     async function visitUncleCocoAndBuy(needRed, needBlue) {
         const NC = win.NC || {};
+        const game = NC.game;
         const before = getGameData();
         const targetRed = before.potRed + needRed;
         const targetBlue = before.potBlue + needBlue;
-        if (!NC.QUI || typeof NC.QUI.press !== 'function') {
-            setStatus('⚠️ ไม่พบคำสั่งเดินทางที่ใช้ในเวอร์ชันเดิม (wc:coco:go)');
+        const npc = NC.Shop && NC.Shop.npc;
+        const travel = NC.Travel;
+
+        if (!game || !game.player || game.player.dead > 0 ||
+            !npc || !Number.isFinite(Number(npc.x)) || !Number.isFinite(Number(npc.y)) ||
+            !travel || typeof travel.go !== 'function' ||
+            !NC.Shop || typeof NC.Shop.canTrade !== 'function') {
+            setStatus('⚠️ ไม่พบข้อมูล NPC/API เดินทางไปลุงโกโก้ — หยุดการเตรียมตัว');
+            return false;
+        }
+        if (NC.Auto && NC.Auto.on) {
+            setStatus('⚠️ Auto ยังเปิดอยู่ จึงไม่เริ่มเดินทางไปลุงโกโก้');
             return false;
         }
 
-        setStatus('🏃 กำลังเดินทางไปหาร้านลุงโกโก้...');
+        const target = {
+            map: game.mapId,
+            x: Number(npc.x),
+            y: Number(npc.y),
+            r: Math.max(1, Number(NC.Shop.talk || 240) - 20)
+        };
+        let accepted = false;
         try {
-            NC.QUI.press('wc:coco:go');
+            accepted = travel.go(game, target) === true;
         } catch (error) {
-            console.warn('[Night Camp Helper] Coco travel command failed:', error);
-            setStatus('⚠️ สั่งเดินทางไปลุงโกโก้ไม่สำเร็จ');
+            console.warn('[Night Camp Helper] Coco Travel.go failed:', error);
+        }
+        if (!accepted) {
+            setStatus('⚠️ เกมไม่รับคำสั่งเดินไปหาลุงโกโก้');
             return false;
         }
 
-        let shopWin = null;
-        for (let attempt = 0; attempt < 24; attempt++) {
+        setStatus('🏃 กำลังเดินไปหาลุงโกโก้...');
+        let canTrade = false;
+        for (let attempt = 0; attempt < 120; attempt++) {
             await sleep(500);
-            const candidate = document.getElementById('qu-bcoco');
-            if (candidate && candidate.offsetParent !== null) {
-                shopWin = candidate;
-                break;
+            if (!NC.game || NC.game.mapId !== target.map) {
+                setStatus('⚠️ แผนที่เปลี่ยนระหว่างเดินไปลุงโกโก้ — ยกเลิกการซื้อยา');
+                return false;
             }
+            try {
+                canTrade = NC.Shop.canTrade(NC.game) === true;
+            } catch (_) {
+                canTrade = false;
+            }
+            if (canTrade) break;
         }
-        if (!shopWin) {
-            setStatus('⚠️ สั่งเดินทางแล้วแต่ไม่พบหน้าร้านลุงโกโก้ — ไม่กลับไปฟาร์ม');
+        if (!canTrade) {
+            setStatus('⚠️ เดินไปลุงโกโก้ไม่สำเร็จหรือยังไม่อยู่ในระยะซื้อขาย — หยุดก่อนกลับไปฟาร์ม');
             return false;
         }
 
-        setStatus(`🧪 ถึงร้านแล้ว: ซื้อยาแดง ${needRed} / ยาฟ้า ${needBlue}`);
+        const shopWin = document.getElementById('qu-bcoco');
+        setStatus(`🧪 อยู่ในระยะร้านแล้ว: ซื้อยาแดง ${needRed} / ยาฟ้า ${needBlue}`);
         try {
-            if (NC.Shop && typeof NC.Shop.buy === 'function' && NC.game) {
+            if (typeof NC.Shop.buy === 'function' && NC.game) {
                 if (needRed > 0) NC.Shop.buy(NC.game, 'potion', needRed);
                 await sleep(600);
                 if (needBlue > 0) NC.Shop.buy(NC.game, 'sppotion', needBlue);
             } else {
-                const addRed = shopWin.querySelector('[data-cart="red"]');
-                const addBlue = shopWin.querySelector('[data-cart="blue"]');
+                const addRed = shopWin && shopWin.querySelector('[data-cart="red"]');
+                const addBlue = shopWin && shopWin.querySelector('[data-cart="blue"]');
                 if ((needRed > 0 && !addRed) || (needBlue > 0 && !addBlue)) return false;
                 if (needRed > 0) {
                     for (let i = 0; i < Math.ceil(needRed / 10); i++) {
@@ -718,7 +743,7 @@
                     }
                 }
                 await sleep(400);
-                const buyButton = shopWin.querySelector('[data-cgo="1"]');
+                const buyButton = shopWin && shopWin.querySelector('[data-cgo="1"]');
                 if (!buyButton || buyButton.disabled) return false;
                 realClick(buyButton);
             }
