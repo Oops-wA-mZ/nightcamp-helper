@@ -337,3 +337,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - This supersedes the earlier failed validation runs (#254, #259, #263), which were caused by stale/mismatched static-test assertions; the latest run is green.
 - v1.3.2 safety state remains: helper-generated Shift dash is disabled; camp return requires the game's sell tab and sell-all control to be uniquely identified; sale confirmation is required before potion purchase when a positive sale amount is shown; explicit zero sale amount is treated as no sellable materials.
 - CI success confirms automated syntax/static checks only. Camp sale, potion purchase, return-to-farm flow, and HUD behavior still need live gameplay confirmation. `main` untouched; no PR merged.
+
+
+## v1.3.2 hotfix follow-up — repair sell amount parsing
+- Found a concrete regression in the sell-all UI parser: the regular expressions for digits and whitespace were double-escaped in the userscript source, so the displayed sale amount could not be parsed. The routine then returned false before potion purchases and the return-to-farm step.
+- Corrected the expressions to use JavaScript regex digit/whitespace classes and added static regression assertions for both patterns.
+- New source commit `1cc4e449d2f7dbd2f869411d57deaae223c259e6`; test commit `e2425217fdf4691096f55e425ffe6c1af6d9b4ba`. Awaiting CI and live in-game verification. This fix addresses the confirmed parser defect; it does not yet prove the sale UI's live text format matches the parser.
+- `main` untouched; no PR merged.
