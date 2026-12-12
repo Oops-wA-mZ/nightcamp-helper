@@ -252,3 +252,9 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Found `readGameAutoState()` checked the `on` CSS class before the game's explicit `[data-f="afon"]` label.
 - Changed precedence: explicit `ON`/`OFF` label first; CSS class is only a fallback when the label is absent. This prevents a stale `on` class from blocking startup when the game label says `OFF`.
 - No other routine behavior changed. Requires live-game verification.
+
+
+## 2026-12-13 — Auto hidden-label false positive fix (v1.2.3)
+- User-provided live DOM showed `data-a="autoT"`, class `ghost ay`, and `[data-f="afon"]` text `ON` with `hidden=""`.
+- Root cause: `readGameAutoState()` read hidden label text as active ON. It now ignores hidden/invisible labels and uses the visible label or active class; for `autoT` with neither ON marker, state is OFF.
+- Bumped userscript metadata to 1.2.3 so Tampermonkey can detect the update. Live test still pending.
