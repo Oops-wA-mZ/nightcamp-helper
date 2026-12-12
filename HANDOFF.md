@@ -171,3 +171,18 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - The game Auto button diagnostic found `#af-onoff` but no `aria-pressed` state. Start now requires the user to ensure the game's Auto is OFF; if state is unknown, it asks for explicit confirmation before proceeding. It then tracks the helper-controlled state and checks for a DOM signature change after each toggle rather than blindly clicking from an unknown initial state.
 - This is a best-effort DOM-state fallback, not live-game verified. If the game's button does not visibly change its DOM signature on toggle, helper reports that it could not verify the command and stops that action. Weapon-only durability extraction remains unresolved.
 - Branch only: `work/v1.2.1-feature-parity`; do not merge PR or touch `main` without explicit user approval.
+
+
+## Live Auto button discovery and fix (2026-12-13)
+- User's live DevTools screenshot and console output identify the actual game toggle as `button[data-a="autoT"]`; `data-a="autoS"` is only the settings button and must not be clicked for farming.
+- When Auto is ON, the live button is `class="ghost ay on"` and contains `<span data-f="afon">ON</span>`, with `aria-label="ออโต้ฟาร์ม (Z)"`.
+- Updated `nightcamp-helper.user.js` on `work/v1.2.1-feature-parity`:
+  - Prefer `[data-a="autoT"]` in `getGameAutoButton()`.
+  - Read ON from the verified `on` class / ON label.
+  - Treat the verified `autoT` toggle without `on` as OFF.
+  - Start now refuses when Auto is ON and refuses if the button is missing; it no longer asks the user to guess/confirm the state.
+  - After toggling, poll the actual game state and only report success when it matches the requested state.
+- Commits: initial state-reader fix `ff6676df3b697410c75ab318eefe8d7a6b3e2e71`; OFF-state refinement `7f17620cae5073a5c084f408ed889dc3d6711128`.
+- This is based on a real ON-state snapshot. The OFF interpretation (absence of the `on` class on the verified `autoT` toggle) is a code-level inference and still needs a live ON→OFF→ON test.
+- Durability extraction remains speculative and weapon-only schema is not verified. Do not claim automatic weapon repair is live-tested.
+- Branch only: `work/v1.2.1-feature-parity`; PR #2 remains unmerged; do not touch `main`.
