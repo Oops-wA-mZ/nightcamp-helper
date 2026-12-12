@@ -662,7 +662,7 @@
         if (plEl) plEl.textContent = data.playerCount;
         if (potEl) potEl.textContent = data.potRed;
         if (spEl) spEl.textContent = data.potBlue;
-        if (wtEl) wtEl.textContent = `${data.weightPct}%`;
+        if (wtEl) wtEl.textContent = data.weightKnown ? `${data.weightPct}%` : 'ไม่ทราบ';
 
         if (!STATE.enabled || STATE.busy) return;
 
