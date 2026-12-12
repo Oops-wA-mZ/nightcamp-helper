@@ -44,10 +44,12 @@ assert.doesNotMatch(source, /triggerAutoOnce/);
 assert.doesNotMatch(source, /NC\.Shop\.called\(NC\.game\)/);
 assert.doesNotMatch(source, /NC\.Vend\.walkToCamp/);
 assert.match(source, /readGameAutoState/);
-assert.match(source, /maybeDashWhileFarming\(data\)/);
+assert.doesNotMatch(source, /maybeDashWhileFarming\(data\)/);
+assert.match(source, /Do not dash during ordinary farming/);
+assert.match(source, /distant-loot target\/distance signal/);
 assert.match(source, /key: 'Shift', code: 'ShiftLeft'/);
 assert.match(source, /now - STATE\.lastDashTime < 3000/);
-assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.2\.7'/);
+assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.2\.8'/);
 
 
 assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
