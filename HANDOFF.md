@@ -18,7 +18,7 @@ Previous stacked review: https://github.com/Oops-wA-mZ/nightcamp-helper/pull/1
 - PR #1: open, draft; `work/v1.2.0-security-hardening` -> `main`.
 - PR #2: open, draft; `work/v1.2.1-feature-parity` -> `work/v1.2.0-security-hardening`.
 - Latest PR #2 branch commits now include warp API fix (`97cc819...`), handoff docs (`fb1bd202...`), and pre-flight/return verification hardening (`300057c2...`, tests `8be110d1...`).
-- Workflow run #22 passed on the warp API implementation. Workflow run #29 for commit `0421bb1debdcd0a566756c3d675e05e365bfac54` completed successfully; both userscript syntax and static security checks passed.
+- Workflow run #22 passed on the warp API implementation. Workflow run #29 passed on pre-flight/return hardening. Latest workflow run #36 for branch head `c4ec2115f6e8fc71d8f67f653f92b7e0cd11ca41` completed successfully; both userscript syntax and static security checks passed.
 - Neither PR is merged. `main` has not been changed by this work.
 
 ## Confirmed live-game findings (read-only inspection)
@@ -50,7 +50,7 @@ The owner ran diagnostics in the browser DevTools Console on https://play.nightc
 - Removed the speculative layer-2 forge travel route and hard-coded fallback coordinates (`1100,2600`). Layer 2 is disabled until the actual forge location/API is verified. Layer 1 remains unverified and must not be represented as reliable.
 - Added static regression assertions for unknown durability fail-safe and absence of guessed forge coordinates.
 - Commits: source `2d9d8aa82a328e3cea2bf437f2c024333aa5ac96`; tests `a2b9600e0e6c7c20cbdde028a7bea6d0fa98c2a4`.
-- Workflow run #34 was triggered for the test commit and was still in progress at the time this note was written.
+- Workflow run #36 completed successfully after the durability/repair safety changes and handoff update.
 
 ## Offline audit findings (2026-12-12)
 - Found and fixed a Pre-Flight false-positive: it previously accepted `NC.MapWin.open`, `NC.Maps.go`, or `NC.Travel.go` even though the verified instant-warp path requires `NC.MapWin.kit.warpOf/warpTo`.
@@ -61,14 +61,14 @@ The owner ran diagnostics in the browser DevTools Console on https://play.nightc
 ## Important caveats / outstanding work
 - The updated warp code has NOT yet been exercised in a live game session. It needs one controlled test to confirm the mapId transition is observed and that the game API call is compatible with the helper's call context.
 - The durability data extraction in `getGameData()` (`P.equip/equipped/gear`, `dur/durability`, `maxDur/maxDurability`) is speculative and unverified against actual player data.
-- Both repair layers are speculative. `NC.CraftGo.open('repair')`, `#cg-all`, forge selectors, NPC discovery, and repair completion checks need verification before calling the repair feature reliable. Layer 2 includes a hard-coded fallback position (`1100,2600`) and must not be treated as verified; audit and remove/disable that fallback unless actual camp NPC coordinates/API are established.
-- Durability detection currently defaults `minDurPct` to 100 when no recognized equipment durability fields are found. This can misrepresent unknown durability as full durability. Fix by tracking a separate `durabilityKnown` state and never presenting unknown data as 100%.
+- Repair layer 1 remains unverified against live game behavior: `NC.CraftGo.open('repair')`, `#cg-all`, and repair completion checks need confirmation before calling the feature reliable. Repair layer 2's guessed forge route and hard-coded coordinates were removed/disabled; do not re-enable without verified game API/location.
+- Durability detection no longer treats missing/unrecognized equipment data as 100%; it tracks `durabilityKnown`, returns unknown when no supported value is found, and stops automation safely in that case.
 - UI requirements still need audit against the original v1.1.1 source/spec: minimized circular dot/button, drag and persisted panel position, viewport boundary behavior, Uncle Coco travel/purchase flow, exact repair threshold behavior, and complete Pre-Flight behavior.
 - The existing static tests mainly check source patterns. Passing them does not prove game DOM/API behavior.
 - The README previously described warp as `MapWin/.mw-pin/.mw-warp` with fallbacks. That statement is obsolete; the corrected description must refer to `NC.MapWin.kit.warpOf/warpTo` and mapId verification.
 
 ## Recommended next steps (minimize scans)
-1. Do not run another broad scan. Continue auditing the current userscript and tests offline; the latest durability/repair safety commits are `2d9d8aa...` and `a2b9600...`; check workflow run #34 before claiming validation.
+1. Do not run another broad scan. Continue auditing the current userscript and tests offline; durability/repair safety commits `2d9d8aa...` and `a2b9600...` are covered by successful workflow run #36 at branch head `c4ec2115...`.
 2. For warp, request only one controlled in-game test after the owner installs the updated branch build: attempt a destination already discovered and affordable; confirm the actual destination and resulting `NC.game.mapId`. Never trigger a warp during a read-only diagnostic.
 3. Audit durability/repair code against source/API evidence. If a field or selector is not confirmed, make the feature fail-safe and clearly report unverified status rather than pretending repair succeeded.
 4. Audit UI parity and Uncle Coco purchase path against the original v1.1.1 source and owner requirements.
