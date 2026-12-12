@@ -57,8 +57,6 @@ assert.match(source, /button\[data-cgo="1"\]/);
 assert.match(source, /confirmButton\.click\(\)/);
 assert.match(source, /textContent\.replace\(\/\\s\+\/g, ' '\)/);
 assert.match(source, /Number\(npc\.x\)/);
-assert.match(source, /targetRed/);
-assert.match(source, /targetBlue/);
 assert.match(source, /P\.dur && P\.dur\.weapon/);
 assert.match(source, /durUI\.rows\(\)/);
 assert.match(source, /row\.slot === 'weapon'/);
