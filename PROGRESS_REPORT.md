@@ -128,3 +128,10 @@
 - ซื้อทีละรายการ/ทีละชุด (ไม่เกิน 100) เพราะ API ปฏิเสธคำสั่งใหม่ขณะ `shopBuy` ยังรอผล และรอจนจำนวนยาเพิ่มขึ้นครบก่อนส่งรายการถัดไป
 - ไม่ถือว่า `buy()` คืนค่า true คือซื้อสำเร็จ; หากไม่เห็นจำนวนยาเพิ่มภายใน 30 วินาที จะหยุดโดยไม่ส่งซ้ำเพื่อป้องกันซื้อซ้อน และไม่กลับไปฟาร์ม
 - เพิ่มเวอร์ชันเป็น 1.2.5; ตรวจโค้ดแบบ static เท่านั้น ยังต้องทดสอบในเกมจริง; ไม่แก้ `main` และไม่ merge PR
+
+
+## 2026-12-13 — ปรับระบบยืนยันซื้อยาให้คลิกครั้งเดียว (v1.2.6)
+- User confirmed the updated game no longer uses the former two-step OK + confirm flow; purchase now requires only one final confirmation click.
+- Live DOM evidence identifies the purchase confirmation control as the visible, enabled `button[data-cgo="1"]` with exact text `ยืนยันซื้อ`.
+- v1.2.6 waits for exactly one matching visible confirmation button after `NC.Shop.buy()`, clicks it once, then waits for the authoritative potion inventory increase before continuing. It stops safely if the button is missing or ambiguous and never retries a purchase automatically.
+- Bumped userscript metadata and visible version labels to 1.2.6. Static review only; in-game purchase and server inventory update still require user verification. Branch `work/v1.2.1-feature-parity` only; `main` untouched and PRs not merged.
