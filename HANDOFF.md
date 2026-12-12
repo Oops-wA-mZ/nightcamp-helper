@@ -265,3 +265,11 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Live evidence confirms `NC.Shop.npc` is Uncle Coco at camp coordinates `(1604, 2562)`, `NC.Shop.talk === 240`, and `NC.Shop.canTrade(game)` is the authoritative range check. `NC.Travel.go(game, target)` accepts a target object and starts travel.
 - v1.2.4 replaces the invalid Quick UI call with `NC.Travel.go(game, {map: game.mapId, x: npc.x, y: npc.y, r: talk - 20})`, waits up to 60 seconds for `NC.Shop.canTrade(NC.game)`, then buys and verifies potion counts. It refuses to start if Auto is on and aborts if the map changes or trade range is not reached.
 - Static regression checks updated. This is based on observed API signatures/coordinates; actual walking, purchase, and return-to-farm still require live-game verification. No merge; `main` untouched.
+
+
+## 2026-12-13 — Fix Coco potion purchase IDs and server confirmation (v1.2.5)
+- User-provided live API inspection confirmed catalog item IDs are `red` and `blue`; `potion` and `sppotion` are inventory property names, not shop item IDs. Previous purchase calls could not select catalog items.
+- Updated purchase calls to use `NC.Shop.buy(game, 'red', count)` and `NC.Shop.buy(game, 'blue', count)`.
+- Purchases are serialized because the game rejects a second transaction while `shopBuy` is pending. Each batch is capped at the API limit of 100 and the helper waits for the authoritative inventory total to increase by the requested amount before sending the next batch.
+- A `true` return from `Shop.buy` is treated only as request acceptance, not purchase success. If inventory does not confirm within 30 seconds, the helper stops without retrying to prevent duplicate purchases and does not return to farming.
+- Bumped userscript version to 1.2.5. Static review only; actual server acknowledgement and inventory update still require in-game confirmation. `main` untouched; PRs not merged.
