@@ -686,7 +686,13 @@
             }
         } catch (e) {}
 
-        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, weightKnown, minDurPct, durabilityKnown, weaponCopyId, needRepair };
+        const gameTarget = G.target || null;
+        const lootCount = Array.isArray(G.loot) ? G.loot.length : 0;
+        const isMoving = Boolean(P.moving) ||
+            (typeof P.vx === 'number' && typeof P.vy === 'number' && Math.hypot(P.vx, P.vy) > 8);
+        const isDashing = Boolean(P.dash);
+
+        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, weightKnown, minDurPct, durabilityKnown, weaponCopyId, needRepair, gameTarget, lootCount, isMoving, isDashing };
     }
 
     // ================= วาร์ปด้วย API จริงของเกม และยืนยัน mapId หลังสั่ง =================
@@ -1002,37 +1008,38 @@
         }
     }
 
-    // Tap the game's Shift dash while Auto-farming, with a minimum 3s helper cooldown.
-    // The routine continues polling every 1.5s; this prevents repeated dash taps each poll.
+    // Dash only while Auto is moving toward a live target or a dropped item.
+    // The game's Auto movement determines direction; the mouse cursor is never used.
+    // A 3s helper cooldown prevents repeated taps between routine polls.
     function maybeDashWhileFarming(data) {
         if (!STATE.enabled || STATE.busy || !data || data.isDead ||
             !STATE.targetMap || data.mapName !== STATE.targetMap) return false;
 
         const autoButton = getGameAutoButton();
         if (readGameAutoState(autoButton) !== true) return false;
+        if (!data.gameTarget && data.lootCount <= 0) return false;
+        if (!data.isMoving || data.isDashing) return false;
 
         const now = Date.now();
         if (now - STATE.lastDashTime < 3000) return false;
 
         const active = document.activeElement;
         if (active && (active.matches('input, textarea, select') || active.isContentEditable)) return false;
-
-        const target = active && active !== document.body ? active : document.body;
-        if (!target || typeof win.KeyboardEvent !== 'function') return false;
+        if (typeof win.KeyboardEvent !== 'function') return false;
 
         const eventOptions = {
             key: 'Shift', code: 'ShiftLeft', keyCode: 16, which: 16,
             shiftKey: true, bubbles: true, cancelable: true
         };
-        STATE.lastDashTime = now;
-        target.dispatchEvent(new win.KeyboardEvent('keydown', eventOptions));
+        document.dispatchEvent(new win.KeyboardEvent('keydown', eventOptions));
         setTimeout(() => {
             try {
-                target.dispatchEvent(new win.KeyboardEvent('keyup', eventOptions));
+                document.dispatchEvent(new win.KeyboardEvent('keyup', eventOptions));
             } catch (error) {
                 console.warn('[Night Camp Helper] Shift key release failed:', error);
             }
         }, 90);
+        STATE.lastDashTime = now;
         return true;
     }
 
@@ -1221,10 +1228,9 @@
             }
         }
 
-        // Keep Shift dash active during farming so Auto can use it while approaching any loot,
-        // whether the dropped item is nearby or far away. The game's own cooldown remains authoritative.
+        // Target/loot-aware dash; no dash during ordinary idle farming.
         maybeDashWhileFarming(data);
-        setStatus('✅ กำลังฟาร์มและใช้แดชช่วยเก็บของต่อเนื่อง...');
+        setStatus('✅ กำลังฟาร์ม — Dash เฉพาะตอน Auto เคลื่อนที่ไปหาเป้าหมาย/ของดรอป');
     }
 
     // Render the HUD immediately, before the first game-data poll.
