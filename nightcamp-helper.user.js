@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.3.3
+// @version      1.3.4
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -140,8 +140,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.3';
-            existingUI.dataset.nchVersion = '1.3.3';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.4';
+            existingUI.dataset.nchVersion = '1.3.4';
             ensureCollapseControls(existingUI);
             return;
         }
@@ -162,7 +162,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.3</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.4</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -1031,7 +1031,7 @@
         }
     }
 
-    // v1.3.3 hotfix: dash is deliberately disabled until the game's genuine dash-start
+    // v1.3.4 hotfix: dash is deliberately disabled until the game's genuine dash-start
     // path and target-direction semantics are verified. Never synthesize Shift.
     function maybeDashWhileFarming() {
         return false;
@@ -1145,7 +1145,8 @@
             // Always visit Coco on a camp return: sell eligible materials even when no potion top-up is needed.
             const purchased = await visitUncleCocoAndBuy(needRed, needBlue);
             if (!purchased) {
-                setStatus('⚠️ ขายวัสดุหรือซื้อยาไม่สำเร็จ/ยังยืนยันผลไม่ได้ — หยุดก่อนกลับไปฟาร์ม');
+                // visitUncleCocoAndBuy already reports the exact failed stage.
+                // Do not overwrite that diagnostic with a generic sale/potion message.
                 STATE.busy = false;
                 return;
             }
