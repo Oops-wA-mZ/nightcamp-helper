@@ -278,20 +278,6 @@
                 </div>
             </details>
             <details style="margin-bottom:7px; background:#1a202c; padding:5px 7px; border-radius:5px; border:1px solid #2d3748;">
-                <summary style="cursor:pointer; font-size:12px; color:#9ae6b4;">⚔️ ปรับเทียบความเร็วโจมตี (ทดลอง)</summary>
-                <div style="margin-top:7px; font-size:11.5px;">
-                    <div style="display:flex; justify-content:space-between; gap:8px;">
-                        <label for="nch-aspd-level">ระดับสูตรผู้ช่วย</label>
-                        <b id="nch-aspd-level-value" style="color:#9ae6b4;">ระดับ ${STATE.aspdTuneLevel}/10</b>
-                    </div>
-                    <input id="nch-aspd-level" type="range" min="1" max="10" step="1" value="${STATE.aspdTuneLevel}" style="width:100%; accent-color:#48bb78;">
-                    <div style="display:flex; justify-content:space-between; color:#a0aec0;">
-                        <span>เดิม</span><span id="nch-aspd-mult">${(1 + (STATE.aspdTuneLevel - 1) * 0.01).toFixed(2)}×</span><span>สูงสุด</span>
-                    </div>
-                    <div style="color:#a0aec0; margin-top:4px;">เลื่อนทีละระดับแล้วดูค่า ASPD ในเกม เป้าหมาย 190 เพื่อหาจุดเทียบระดับ</div>
-                </div>
-            </details>
-            <details style="margin-bottom:7px; background:#1a202c; padding:5px 7px; border-radius:5px; border:1px solid #2d3748;">
                 <summary style="cursor:pointer; font-size:12px; color:#90cdf4;">🔔 ตั้งค่าแจ้งเตือน Telegram</summary>
                 <div style="margin-top:6px; display:flex; flex-direction:column; gap:5px;">
                     <input id="nch-tg-token" type="password" placeholder="ใส่ Bot Token" value="${escapeHtml(STATE.tgToken)}" style="padding:4px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:4px; font-size:12px;">
@@ -1426,10 +1412,11 @@
         try {
             NC.aspdOf.around('nch-aspd-calibration', function(next, player, weapon) {
                 const base = next(player, weapon);
+                if (!STATE.aspdBoosterEnabled) return base;
                 const level = Math.max(1, Math.min(10, Number(STATE.aspdTuneLevel) || 1));
                 const factor = 1 + (level - 1) * 0.01;
                 return typeof base === 'number' && Number.isFinite(base) ? base * factor : base;
-            });
+            });;
             STATE.aspdHookInstalled = true;
             document.querySelectorAll('#nch-aspd-panel').forEach(panel => renderBoosterState(panel));
             console.info('[Night Camp Helper] ASPD calibration hook ready');
