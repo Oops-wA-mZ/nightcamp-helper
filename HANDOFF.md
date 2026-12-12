@@ -303,3 +303,11 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Fixed the post-preparation return sequence: after `warpToMap()` confirms the target farm `mapId`, the helper requests game Auto immediately. Removed the fixed 4.5-second wait that previously left the character idle and exposed on high-level maps.
 - Auto is still held OFF during camp preparation; it is enabled only after the target map is confirmed. If the map is not confirmed, Auto is not enabled.
 - Added static regression checks. GitHub Actions run #201 passed syntax and static security checks after the final source change; live gameplay verification is still pending. Branch `work/v1.2.1-feature-parity`; `main` untouched and PRs not merged.
+
+
+## v1.3.0 — ขายวัสดุที่ขายได้ทุกครั้งที่กลับค่าย
+- เพิ่มขั้นตอนขายวัสดุผ่านปุ่มเกม `button[data-sellall="1"]` ในแท็บขาย ก่อนซื้อยา ณ ลุงโกโก้
+- ใช้ปุ่ม "ขายวัสดุทั้งหมด" ของเกม ซึ่งทำงานผ่านตัวกรองการขายของเกมเอง; ผู้ช่วยไม่กดปุ่มขายอุปกรณ์รายชิ้น `data-sellg` หรือ `data-sellk` เพื่อหลีกเลี่ยงการขายอุปกรณ์สำคัญ
+- ย้ายการเรียกเดินไปลุงโกโก้ให้อยู่ทุกครั้งที่เตรียมตัวจากค่าย แม้ไม่ต้องเติมยา เพื่อให้ขายวัสดุที่ขายได้ก่อนวาร์ปกลับฟาร์ม
+- หลังคลิกขาย รอการเปลี่ยนแปลงยอดเหรียญหรือจำนวนวัสดุ หากยังยืนยันผลไม่ได้จะหยุด ไม่ซื้อยา/ไม่วาร์ปกลับฟาร์ม
+- เวอร์ชัน 1.3.0; static regression checks เพิ่มแล้ว; ต้องยืนยันผลขายจริงในเกมก่อนถือว่า live-tested. `main` ไม่ถูกแก้และ PRs ยังไม่ merge.
