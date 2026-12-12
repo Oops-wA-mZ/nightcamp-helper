@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.3.0
+// @version      1.3.1
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -140,7 +140,7 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.0';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.1';
             existingUI.dataset.nchVersion = '1.2.9';
             ensureCollapseControls(existingUI);
             return;
@@ -162,7 +162,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.0</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.1</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -1002,7 +1002,8 @@
         }
     }
 
-    // Dash with the game's Shift key while farming; never faster than once per 3 seconds.
+    // Repeatedly tap the game's Shift dash while Auto-farming, independent of loot distance.
+    // Match the 1.5s helper poll; the game still enforces its own dash cooldown.
     function maybeDashWhileFarming(data) {
         if (!STATE.enabled || STATE.busy || !data || data.isDead ||
             !STATE.targetMap || data.mapName !== STATE.targetMap) return false;
@@ -1011,7 +1012,7 @@
         if (readGameAutoState(autoButton) !== true) return false;
 
         const now = Date.now();
-        if (now - STATE.lastDashTime < 3000) return false;
+        if (now - STATE.lastDashTime < 1500) return false;
 
         const active = document.activeElement;
         if (active && (active.matches('input, textarea, select') || active.isContentEditable)) return false;
@@ -1220,9 +1221,10 @@
             }
         }
 
-        // Do not dash during ordinary farming. Re-enable Shift only after a verified
-        // distant-loot target/distance signal is available from the game's drop system.
-        setStatus('✅ กำลังเฝ้าระวังต่อเนื่อง...');
+        // Keep Shift dash active during farming so Auto can use it while approaching any loot,
+        // whether the dropped item is nearby or far away. The game's own cooldown remains authoritative.
+        maybeDashWhileFarming(data);
+        setStatus('✅ กำลังฟาร์มและใช้แดชช่วยเก็บของต่อเนื่อง...');
     }
 
     // Render the HUD immediately, before the first game-data poll.
