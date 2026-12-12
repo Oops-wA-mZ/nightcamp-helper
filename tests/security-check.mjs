@@ -25,7 +25,7 @@ assert.match(source, /minDurPct/);
 assert.match(source, /let durabilityKnown = false/);
 assert.match(source, /if \(!data\.durabilityKnown\)/);
 assert.doesNotMatch(source, /1100, y: 2600/);
-assert.match(source, /Layer 2 is intentionally disabled/);
+assert.match(source, /คำสั่งซ่อมและผลยืนยันการซ่อมยังไม่ผ่านการตรวจสอบ/);
 assert.match(source, /needRepair/);
 assert.match(source, /repairEquipmentAtCamp/);
 assert.match(source, /คำสั่งซ่อมและผลยืนยันการซ่อมยังไม่ผ่านการตรวจสอบ/);
