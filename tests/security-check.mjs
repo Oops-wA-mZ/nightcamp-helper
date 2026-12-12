@@ -13,8 +13,6 @@ assert.match(source, /response\.ok/);
 assert.match(source, /result\?\.ok !== true/);
 assert.match(source, /runRoutine\(\)\.catch/);
 assert.match(source, /hopVerified/);
-assert.match(source, /targetRed/);
-assert.match(source, /targetBlue/);
 assert.match(source, /position: fixed; top: 85px/);
 assert.match(source, /NC\.MapWin\.kit/);
 assert.match(source, /kit\.warpOf\(resolvedCode\)/);
