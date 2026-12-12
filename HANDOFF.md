@@ -398,3 +398,11 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Sale still requires live-game verification; CI checks only static code. If HUD still reports 1.3.7 after installing v1.3.9, the browser is executing a stale/duplicate userscript copy.
 
 - CI verification: GitHub Actions run #352 (`49030539250`) completed successfully; syntax and static security checks passed. This does not replace live-game sale testing.
+
+
+## Experimental Attack Speed Booster — v1.4.2 (2026-12-13)
+- Replaced the old always-on calibration hook with an opt-in booster toggle and 10 selectable levels (1.00× to 1.09×); default state is OFF and persists in localStorage.
+- Hook returns the original game calculation unchanged while OFF; while ON it multiplies the numeric `NC.aspdOf` result by the selected factor. Turning OFF restores the original hook result without uninstalling the chain wrapper.
+- The UI is created on both first HUD render and legacy HUD refresh. No changes were made to Auto Farm, movement, or death recovery.
+- Important limitation: `aspdShown()` already clamps the displayed stat to 190, so the HUD value cannot verify real attack cadence. The `NC.aspdOf` result semantics and actual life-steal/attack-frequency effect are not yet confirmed. This build is experimental; start with a low level and turn it OFF immediately if attacks or movement behave abnormally.
+- Source commits: `c3fe390b94a137806b3297017c277dd0b0331edd`, `aab4ab98362eec83157c4f72f5625884ad73f491`, `ad574171c23f47b8b8df4c4c64fac12bd90881b7`. Live gameplay and CI verification pending. `main` untouched; no PR merged.
