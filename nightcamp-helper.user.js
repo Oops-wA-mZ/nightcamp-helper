@@ -809,7 +809,7 @@
             await sleep(250);
             const candidates = Array.from(document.querySelectorAll('button[data-sellall="1"]'))
                 .filter(button => button.offsetParent !== null && !button.disabled &&
-                    button.textContent.replace(/\\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
+                    button.textContent.replace(/\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
             if (candidates.length === 1) { sellAllButton = candidates[0]; break; }
             if (candidates.length > 1) {
                 setStatus('⚠️ พบปุ่มขายวัสดุทั้งหมดหลายปุ่ม — ไม่กดเพื่อป้องกันขายซ้ำ');
@@ -818,7 +818,7 @@
         }
 
         if (sellAllButton) {
-            const displayedValue = Number((sellAllButton.textContent.replace(/,/g, '').match(/(\\d+)\\s*$/) || [])[1] || 0);
+            const displayedValue = Number((sellAllButton.textContent.replace(/,/g, '').match(/(\d+)\s*$/) || [])[1] || 0);
             if (displayedValue > 0) {
                 const player = NC.game.player;
                 const coinsBefore = Number(player.coins) || 0;
