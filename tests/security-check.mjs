@@ -87,6 +87,8 @@ assert.match(source, /หยุดซื้อยาและไม่วาร�
 assert.match(source, /coinsAfter > coinsBefore \|\| matsAfter < matsBefore/);
 assert.match(source, /Always visit Coco on a camp return/);
 assert.match(source, /const purchased = await visitUncleCocoAndBuy\(needRed, needBlue\)/);
+assert.match(source, /visitUncleCocoAndBuy already reports the exact failed stage/);
+assert.doesNotMatch(source, /ขายวัสดุหรือซื้อยาไม่สำเร็จ\/ยังยืนยันผลไม่ได้/);
 assert.doesNotMatch(source, /data-sellg|data-sellk/);
 
 
