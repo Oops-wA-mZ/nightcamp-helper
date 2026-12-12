@@ -208,3 +208,12 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Ground-drop pickup and dash remain intentionally unimplemented/paused pending narrow evidence for drop schema and dash API.
 - Old notes above that say durability extraction is speculative, repair uses `NC.CraftGo.open('repair')` / `#cg-all`, or Auto depends on `aria-pressed` alone describe earlier revisions and are superseded by the current source/API findings. Do not repeat them as current behavior.
 - Keep reports explicit about the distinction between code present, API observed, CI passed, and gameplay tested.
+
+
+## Temporary durability-check bypass for live testing (2026-12-13)
+- User requested temporarily bypassing durability detection at Start so the rest of the helper can be tested in-game while durability detection is investigated separately.
+- Source commit: `a1ec3e611b11656871c1f84cb28489cb0d3f1f89` on `work/v1.2.1-feature-parity`.
+- Removed the Start preflight hard-stop for `durabilityKnown === false` and removed durability from the camp readiness rejection condition. Character readiness/dead state, camp location, target map/warp API, Auto-OFF verification, and weight checks remain enforced.
+- When durability is unknown, repair is not attempted because the helper cannot safely determine whether repair is needed or identify the equipped weapon. Other preparation/monitoring flows can proceed.
+- This is an explicitly temporary test mode. Do not claim durability monitoring or automatic weapon repair works while the value is unreadable. Restore the durability gate after fixing the live read path.
+- No live gameplay result is claimed yet. `main` remains untouched; PR #2 remains unmerged.
