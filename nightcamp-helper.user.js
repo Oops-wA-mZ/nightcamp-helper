@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.7
+// @version      1.2.8
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -65,8 +65,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.2.7';
-            existingUI.dataset.nchVersion = '1.2.7';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.2.8';
+            existingUI.dataset.nchVersion = '1.2.8';
             return;
         }
 
@@ -86,7 +86,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.7</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.8</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -1085,7 +1085,8 @@
             }
         }
 
-        maybeDashWhileFarming(data);
+        // Do not dash during ordinary farming. Re-enable Shift only after a verified
+        // distant-loot target/distance signal is available from the game's drop system.
         setStatus('✅ กำลังเฝ้าระวังต่อเนื่อง...');
     }
 
