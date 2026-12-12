@@ -46,7 +46,10 @@ assert.doesNotMatch(source, /NC\.Vend\.walkToCamp/);
 assert.match(source, /readGameAutoState/);
 
 
-assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);\nassert.match(source, /travel\.go\(game, target\)/);\nassert.match(source, /NC\.Shop\.canTrade\(NC\.game\)/);\nassert.match(source, /Number\(npc\.x\)/);
+assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
+assert.match(source, /travel\.go\(game, target\)/);
+assert.match(source, /NC\.Shop\.canTrade\(NC\.game\)/);
+assert.match(source, /Number\(npc\.x\)/);
 assert.match(source, /targetRed/);
 assert.match(source, /targetBlue/);
 assert.match(source, /P\.dur && P\.dur\.weapon/);
