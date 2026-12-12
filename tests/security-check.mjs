@@ -78,6 +78,8 @@ assert.match(source, /button\[data-sellall="1"\]/);
 assert.match(source, /sellTabs\.length !== 1/);
 assert.match(source, /sellTabReady/);
 assert.match(source, /if \(!displayedMatch\)/);
+assert.ok(source.includes(String.raw`.match(/(\d+)\s*$/)`), 'sell-all amount parser must use digit/whitespace regex correctly');
+assert.ok(source.includes(String.raw`.replace(/\s+/g, ' ')`), 'sell-all label normalization must use whitespace regex correctly');
 assert.match(source, /if \(!sellAllButton\)/);
 assert.match(source, /sellAllButton\.click\(\)/);
 assert.match(source, /หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม/);
