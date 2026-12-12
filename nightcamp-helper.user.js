@@ -278,7 +278,7 @@
 
                     const campCheck = getGameData();
                     if (!campCheck.isReady || campCheck.isDead || !campCheck.isAtCamp ||
-                        !campCheck.durabilityKnown || campCheck.weightPct >= STATE.maxWeightPct) {
+                        !campCheck.durabilityKnown || !campCheck.weightKnown || campCheck.weightPct >= STATE.maxWeightPct) {
                         STATE.busy = false;
                         setStatus('⛔ Pre-Flight ไม่ผ่าน: สถานะตัวละคร/ค่าย/ความทนทาน/น้ำหนักยังไม่พร้อม — คงปิด Auto ไว้');
                         return;
@@ -410,20 +410,29 @@
             potBlue = (P.spPotions || 0) + (P.spPotionsM || 0) + (P.spPotionsL || 0);
         }
 
-        let weightPct = 0;
-        if (isReady && P.load && typeof P.load.w === 'number' && P.load.cap > 0) {
+        let weightPct = null;
+        let weightKnown = false;
+        if (isReady && P.load && typeof P.load.w === 'number' &&
+            Number.isFinite(P.load.w) && typeof P.load.cap === 'number' && P.load.cap > 0) {
             weightPct = Math.round((P.load.w / P.load.cap) * 100);
+            weightKnown = true;
         } else if (NC.Weight && typeof NC.Weight.of === 'function' && isReady) {
             try {
                 const wInfo = NC.Weight.of(P);
-                if (wInfo && typeof wInfo.pct === 'number') weightPct = wInfo.pct;
+                if (wInfo && typeof wInfo.pct === 'number' && Number.isFinite(wInfo.pct)) {
+                    weightPct = wInfo.pct;
+                    weightKnown = true;
+                }
             } catch (e) {}
         }
-        if (!weightPct) {
+        if (!weightKnown) {
             const wtEl = document.getElementById('iv-weight-t');
             if (wtEl && wtEl.innerText) {
                 const wm = wtEl.innerText.match(/\((\d+)%\)/);
-                if (wm) weightPct = parseInt(wm[1], 10);
+                if (wm) {
+                    weightPct = parseInt(wm[1], 10);
+                    weightKnown = true;
+                }
             }
         }
 
@@ -467,7 +476,7 @@
             }
         } catch (e) {}
 
-        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, minDurPct, durabilityKnown, needRepair };
+        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, weightKnown, minDurPct, durabilityKnown, needRepair };
     }
 
     // ================= วาร์ปด้วย API จริงของเกม และยืนยัน mapId หลังสั่ง =================
