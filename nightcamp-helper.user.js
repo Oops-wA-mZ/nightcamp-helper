@@ -140,8 +140,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.1';
-            existingUI.dataset.nchVersion = '1.3.1';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.2';
+            existingUI.dataset.nchVersion = '1.3.2';
             ensureCollapseControls(existingUI);
             return;
         }
@@ -162,7 +162,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.1</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.2</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
