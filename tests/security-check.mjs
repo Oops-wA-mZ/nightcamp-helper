@@ -52,7 +52,7 @@ assert.match(source, /readGameAutoState/);
 assert.match(source, /function maybeDashWhileFarming\(\)/);
 assert.doesNotMatch(source, /new win\.KeyboardEvent\(['"]keydown/);
 assert.doesNotMatch(source, /maybeDashWhileFarming\(data\);/);
-assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.5'/);
+assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.7'/);
 
 
 assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
@@ -83,6 +83,10 @@ assert.ok(source.includes(String.raw`.match(/(\d+)\s*$/)`), 'sell-all amount par
 assert.ok(source.includes(String.raw`.replace(/\s+/g, ' ')`), 'sell-all label normalization must use whitespace regex correctly');
 assert.match(source, /if \(!sellAllButton\)/);
 assert.match(source, /realClick\(sellAllButton\)/);
+assert.ok(source.includes(String.raw`.replace(/\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด')`), 'fresh sell-all button lookup must normalize whitespace correctly');
+assert.ok(source.includes(String.raw`.match(/(\d+)\s*$/)`), 'fresh sell-all amount parser must use digit/whitespace regex correctly');
+assert.doesNotMatch(source, /replace\(\/\\\\s\+\/g/);
+assert.doesNotMatch(source, /match\(\/\(\\\\d\+\)/);
 assert.doesNotMatch(source, /sellAllButton\.click\(\)/);
 assert.match(source, /หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม/);
 assert.match(source, /coinsAfter > coinsBefore \|\| matsAfter < matsBefore/);
