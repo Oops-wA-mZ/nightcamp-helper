@@ -832,6 +832,7 @@
         }
 
         // Sell eligible materials using the game's own two-click confirmation flow.
+        // v1.3.9: use the exact [data-sellall] selector from the native shopClick handler.
         // Never use equipment-sale controls; only data-sellall is allowed.
         const sellTabs = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
             .filter(button => button.offsetParent !== null && !button.disabled);
