@@ -18,7 +18,7 @@ Previous stacked review: https://github.com/Oops-wA-mZ/nightcamp-helper/pull/1
 - PR #1: open, draft; `work/v1.2.0-security-hardening` -> `main`.
 - PR #2: open, draft; `work/v1.2.1-feature-parity` -> `work/v1.2.0-security-hardening`.
 - Latest PR #2 branch commits now include warp API fix (`97cc819...`), handoff docs (`fb1bd202...`), and pre-flight/return verification hardening (`300057c2...`, tests `8be110d1...`).
-- Workflow run #22 passed on the warp API implementation. Workflow validation for the latest pre-flight/test commits must be checked before claiming a pass.
+- Workflow run #22 passed on the warp API implementation. Workflow run #29 for commit `0421bb1debdcd0a566756c3d675e05e365bfac54` completed successfully; both userscript syntax and static security checks passed.
 - Neither PR is merged. `main` has not been changed by this work.
 
 ## Confirmed live-game findings (read-only inspection)
