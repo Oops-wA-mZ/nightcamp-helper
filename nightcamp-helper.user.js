@@ -553,6 +553,74 @@
         return false;
     }
 
+    async function repairEquipmentAtCamp(data) {
+        if (!data.needRepair) return true;
+        const NC = win.NC || {};
+        const G = NC.game || {};
+
+        // Layer 1: use the game's built-in repair panel.
+        try {
+            if (NC.CraftGo && typeof NC.CraftGo.open === 'function') {
+                NC.CraftGo.open('repair');
+                await sleep(900);
+                const repairAll = document.getElementById('cg-all');
+                if (repairAll && !repairAll.disabled) {
+                    realClick(repairAll);
+                    await sleep(900);
+                }
+                if (typeof NC.CraftGo.close === 'function') NC.CraftGo.close();
+                else {
+                    const close = document.getElementById('cg-close');
+                    if (close) realClick(close);
+                }
+                await sleep(500);
+                if (getGameData().minDurPct >= STATE.minDurPct) return true;
+            }
+        } catch (error) {
+            console.warn('[Night Camp Helper] repair panel failed:', error);
+        }
+
+        // Layer 2: travel to the forge NPC and use its visible repair action.
+        if (NC.Travel && typeof NC.Travel.go === 'function') {
+            let pos = { x: 1100, y: 2600 };
+            const spots = NC.CAMP_SPOT || {};
+            const spot = spots.forge || spots.smith || spots.repair;
+            if (Array.isArray(spot) && Number.isFinite(spot[0]) && Number.isFinite(spot[1])) {
+                pos = { x: spot[0], y: spot[1] };
+            } else {
+                const pool = G.npcs || G.campNpcs || NC.NPCS || NC.CAMP_NPCS || [];
+                const npcs = Array.isArray(pool) ? pool : Object.values(pool);
+                const smith = npcs.find(n => n && /forge|smith|repair|anvil|ตีเหล็ก|ซ่อม/i.test(
+                    String(n.id || '') + String(n.role || '') + String(n.name || '') + String(n.type || '')
+                ));
+                if (smith && Number.isFinite(smith.x) && Number.isFinite(smith.y)) pos = { x: smith.x, y: smith.y };
+            }
+
+            try {
+                setStatus('🏃 ซ่อมชั้นที่ 2: กำลังเดินไปโรงตีเหล็ก...');
+                NC.Travel.go(G, { map: 'camp', x: pos.x, y: pos.y, r: 25, name: 'โรงตีเหล็ก' });
+                for (let i = 0; i < 30; i++) {
+                    await sleep(500);
+                    const forge = document.getElementById('forge');
+                    if (!forge || forge.hidden || forge.offsetParent === null) continue;
+                    const repairBtn = Array.from(forge.querySelectorAll('button'))
+                        .find(btn => /ซ่อมทั้งหมด|ซ่อม/i.test(btn.innerText || '') && !btn.disabled);
+                    if (repairBtn) {
+                        realClick(repairBtn);
+                        await sleep(900);
+                    }
+                    const close = document.getElementById('fg-close');
+                    if (close) realClick(close);
+                    break;
+                }
+                return getGameData().minDurPct >= STATE.minDurPct;
+            } catch (error) {
+                console.warn('[Night Camp Helper] forge repair failed:', error);
+            }
+        }
+        return false;
+    }
+
     // ================= ลำดับการทำงานอัตโนมัติ =================
     async function runRoutine() {
         ensureUI();
@@ -617,19 +685,12 @@
             STATE.busy = true;
 
             setStatus(`🔨 กำลังตรวจ/ซ่อมอุปกรณ์ (เกณฑ์อาวุธ ${STATE.minDurPct}%)...`);
-            const repairTab = Array.from(document.querySelectorAll('.cg-ph, button, span')).find(el => el.innerText.trim() === 'ซ่อมของ');
-            if (win.NC && win.NC.CraftGo && typeof win.NC.CraftGo.open === 'function') {
-                win.NC.CraftGo.open('repair');
-            } else if (repairTab) {
-                realClick(repairTab);
+            const repairOk = await repairEquipmentAtCamp(data);
+            if (!repairOk) {
+                setStatus('⚠️ ซ่อมอาวุธไม่สำเร็จหรือยังยืนยันความทนทานไม่ได้ — หยุดก่อนกลับไปฟาร์ม');
+                STATE.busy = false;
+                return;
             }
-            await sleep(1000);
-            const repairAll = document.getElementById('cg-all');
-            if (repairAll) realClick(repairAll);
-            await sleep(800);
-            const cgClose = document.getElementById('cg-close');
-            if (cgClose) realClick(cgClose);
-            await sleep(600);
 
             const needRed = Math.max(0, STATE.buyQtyRed - data.potRed);
             const needBlue = Math.max(0, STATE.buyQtyBlue - data.potBlue);
