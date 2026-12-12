@@ -186,3 +186,11 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - This is based on a real ON-state snapshot. The OFF interpretation (absence of the `on` class on the verified `autoT` toggle) is a code-level inference and still needs a live ON→OFF→ON test.
 - Durability extraction remains speculative and weapon-only schema is not verified. Do not claim automatic weapon repair is live-tested.
 - Branch only: `work/v1.2.1-feature-parity`; PR #2 remains unmerged; do not touch `main`.
+
+
+## Confirmed durability API and weapon-only repair integration (2026-12-13)
+- Live DevTools inspection confirmed `NC.game.player.dur` is the authoritative durability map keyed by equipment slot. `NC.DurWarn.lows()` reads `self().dur` and joins slot keys against `player.equip`; `NC.DurUI.rows()` returns equipped item rows including `slot`, `pct`, and copy `c.u`.
+- `NC.DurUI.press(g, copyId)` is the supported repair action: when not near the forge it invokes the game's `walkForge('repair')` route and returns false; when near it sends a repair request for that exact item copy. `NC.DurUI.near(g)` confirms forge proximity.
+- Updated helper durability detection to read only `player.dur.weapon` / the `DurUI.rows()` row with `slot === 'weapon'`. Removed guessed `dur/durability/maxDur` properties and generic warning-selector inference.
+- Updated repair flow to identify the equipped weapon copy, use the game's walk-to-forge flow, wait for proximity, repair only that weapon via `DurUI.press(game, copyId)`, and verify the weapon durability reaches the configured threshold before returning to farming.
+- Static/source-level change only. Must live-test one below-threshold weapon case, forge approach, repair request, and post-repair verification. No merge; main remains untouched.
