@@ -362,3 +362,12 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - v1.3.5 ลดเกณฑ์หยุดเดินเป็น `r: 28` เพื่อให้เข้าใกล้จุด NPC มากขึ้น โดยยังใช้พิกัด NPC จาก `NC.Shop.npc` แบบไดนามิก ไม่ hard-code พิกัด
 - เพิ่ม static assertion สำหรับระยะ 28; ยังต้องทดสอบการเดินจริงในเกมก่อนยืนยันว่าระยะเหมาะสมและไม่ติดการชน/เส้นทาง
 - ไม่ได้แก้ลำดับเปิดบทสนทนา/แท็บขายใน commit นี้; `main` ไม่ถูกแก้และ PR ไม่ merge.
+
+
+## 2026-12-13 — v1.3.6 Coco shop + two-click material sale
+- User confirmed by live play that the game's **Sell all materials** action requires two clicks; this is separate from potion purchase, which still uses one explicit `ยืนยันซื้อ` click.
+- Game source evidence in diagnostic `00012.txt`: first `data-sellall` click arms `allArmed`; the second click invokes `b.sellGoods(...)`. The shop refreshes after each click, so the helper must query a fresh DOM button before the second click.
+- v1.3.6 now opens the shop with the same `NC.HUD.panel('shop', true)` call used by the game's native Uncle Coco talk handler, assigning its return value to `game.paused`. Proximity alone (`NC.Shop.canTrade`) is not treated as proof that the shop is open.
+- Sale flow: open shop -> select Sell tab -> first click arms -> re-query the fresh sell-all button and verify tab + displayed amount -> second click -> verify coins increased or materials decreased. If any check fails, stop before buying potions or warping. No equipment-sale buttons are used.
+- Source commit: `aa6decd9222edd26bd29b07e8483fe88191fc777`.
+- Static/CI validation and live test of this exact version are pending. `main` untouched; no PR merged.
