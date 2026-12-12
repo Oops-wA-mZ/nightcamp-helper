@@ -76,3 +76,17 @@ The owner ran diagnostics in the browser DevTools Console on https://play.nightc
 
 ## Instructions for a new ChatGPT chat
 Read this file first, then inspect the active PR #2 branch and current workflow state. Treat the confirmed findings above as established facts. Continue the project from the current branch; do not redo the live-game discovery work unless new evidence contradicts it. Keep the owner informed in Thai, one small diagnostic request at a time, and never merge without explicit approval.
+
+
+## Start/preparation gate update (2026-12-12)
+
+- Updated userscript on `work/v1.2.1-feature-parity`; latest known source commit: `20708be016c3e1f275afd3c41b3eeb2cf7c2587b`; userscript blob: `aae3273a7f2ac51089c928fcaa72c5141f7094ef`.
+- The Start handler is now asynchronous. It no longer clicks the game's Auto control immediately.
+- On Start, it checks that character data is ready, character is not dead, target map resolves through `NC.MAPS`, and the verified warp API is available.
+- If the character is outside camp, it requests the verified camp warp and requires `NC.game.mapId`/camp state to confirm arrival before continuing.
+- It fails closed if weapon durability cannot be read, or if camp weight is at/above the configured limit. In these cases the assistant does not enable itself or release the character to hunt.
+- Once these initial gates pass, it enables the assistant routine but leaves game Auto untouched. The existing camp routine is responsible for repair/potion handling and only calls the Auto toggle after it verifies return to the target map.
+- Confirmed NPC objects/coordinates from the owner's latest read-only diagnostic: Uncle Coco `NC.game.world.shop` at (1604, 2562); forge NPC `NC.game.world.forge` at (2715, 2896); cook NPC `NC.game.world.cook` at (3400, 2076). These are game-world coordinates, not geographic coordinates. Use live object references rather than hard-coded positions. Source: owner-provided diagnostic file `0003(6).txt`.
+- Important remaining caveats: durability field extraction is still unverified; repair panel action `NC.CraftGo.open('repair')` / `#cg-all` is not live-verified; Uncle Coco travel/buy calls are not fully verified. The existing `NC.Shop.called(game)` implementation only checks whether Coco is available/summoned; it is not a travel command. Do not represent the shop route as confirmed.
+- No live-game test has been performed for this update. Do not claim runtime success. Check workflow runs for the new commits before reporting CI status.
+- Next priority: replace speculative shop travel with a confirmed route/interaction using `NC.game.world.shop` and verified game APIs; then verify repair API and Auto button state. Do not request another broad F12 scan.
