@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.3.7
+// @version      1.3.8
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -140,8 +140,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.7';
-            existingUI.dataset.nchVersion = '1.3.7';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.8';
+            existingUI.dataset.nchVersion = '1.3.8';
             ensureCollapseControls(existingUI);
             return;
         }
@@ -162,7 +162,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.7</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.8</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -1082,10 +1082,84 @@
         }
     }
 
-    // v1.3.7 hotfix: dash is deliberately disabled until the game's genuine dash-start
+    // v1.3.8 hotfix: dash is deliberately disabled until the game's genuine dash-start
     // path and target-direction semantics are verified. Never synthesize Shift.
     function maybeDashWhileFarming() {
         return false;
+    }
+
+    function stopAfterDeathRecoveryFailure(message) {
+        STATE.enabled = false;
+        const toggle = document.getElementById('nch-toggle');
+        if (toggle) {
+            toggle.textContent = '▶ เริ่มระบบผู้ช่วย';
+            toggle.style.background = '#38a169';
+        }
+        setStatus(message);
+    }
+
+    // Emergency path: click the actual respawn control once as soon as it appears,
+    // verify the camp map, warp directly to the saved farm map, then restore Auto.
+    async function recoverFromDeath() {
+        setStatus('💀 ตรวจพบว่าตาย — รอปุ่มกลับเมืองเพื่อกดทันที...');
+        playBeep();
+        sendTelegram(`💀 ตัวละครตายที่แมพ "${getGameData().mapName || 'ไม่ทราบชื่อ'}" กำลังกดกลับเมืองและวาร์ปกลับจุดฟาร์ม`);
+
+        let returnClicked = false;
+        let arrivedAtCamp = false;
+        const respawnDeadline = Date.now() + 15000;
+        while (Date.now() < respawnDeadline) {
+            const NC = win.NC || {};
+            const current = getGameData();
+            if (!current.isDead && NC.game && NC.game.mapId === 'camp') {
+                arrivedAtCamp = true;
+                break;
+            }
+
+            const goHome = document.getElementById('p3f-go');
+            if (!returnClicked && goHome && goHome.offsetParent !== null && !goHome.disabled) {
+                setStatus('💀 พบปุ่มกลับเมือง — กดกลับทันที...');
+                realClick(goHome);
+                returnClicked = true;
+            }
+            await sleep(200);
+        }
+
+        if (!arrivedAtCamp) {
+            stopAfterDeathRecoveryFailure('❌ กลับเมืองไม่สำเร็จ: ไม่พบการเกิดใหม่ที่ mapId=camp — หยุดผู้ช่วยไว้ก่อน');
+            return false;
+        }
+
+        const NC = win.NC || {};
+        const targetEntry = Object.entries(NC.MAPS || {}).find(([id, item]) =>
+            id === STATE.targetMap ||
+            (item && typeof item.name === 'string' &&
+                (item.name === STATE.targetMap || item.name.includes(STATE.targetMap)))
+        );
+        if (!STATE.targetMap || !targetEntry) {
+            stopAfterDeathRecoveryFailure('❌ กลับค่ายแล้ว แต่ไม่พบจุดฟาร์มเดิม — เลือกแมพเป้าหมายใหม่ก่อน');
+            return false;
+        }
+
+        const [targetMapId, targetMap] = targetEntry;
+        setStatus(`🚀 กลับค่ายแล้ว — กำลังวาร์ปกลับจุดฟาร์ม "${targetMap.name || STATE.targetMap}" ทันที...`);
+        const warpIssued = await warpToMap(targetMap.name || STATE.targetMap, targetMapId);
+        const farmRestored = Boolean(warpIssued && NC.game && NC.game.mapId === targetMapId);
+        if (!farmRestored) {
+            stopAfterDeathRecoveryFailure('❌ กลับค่ายแล้ว แต่วาร์ปกลับจุดฟาร์มไม่สำเร็จ — หยุดผู้ช่วยไว้ก่อน');
+            return false;
+        }
+
+        setStatus('⚡ ถึงจุดฟาร์มเดิมแล้ว — กำลังเปิด Auto...');
+        const autoEnabled = await setGameAutoEnabled(true);
+        if (!autoEnabled) {
+            setStatus('⚠️ วาร์ปกลับจุดฟาร์มเดิมแล้ว แต่ยืนยันการเปิด Auto ไม่ได้ — โปรดตรวจปุ่ม Auto');
+            return false;
+        }
+
+        setStatus('✅ ฟื้นกลับมาแล้ว: วาร์ปถึงจุดฟาร์มเดิมและเปิด Auto สำเร็จ');
+        sendTelegram(`✅ ฟื้นกลับมาแล้ว: วาร์ปถึงจุดฟาร์ม "${targetMap.name || STATE.targetMap}" และเปิด Auto สำเร็จ`);
+        return true;
     }
 
     // ================= ลำดับการทำงานอัตโนมัติ =================
@@ -1119,39 +1193,11 @@
             setStatus('🧪 โหมดทดสอบ: ข้ามการตรวจความทนทานชั่วคราว — ระบบยา/น้ำหนัก/กลับค่ายยังทำงาน');
         }
 
-        // 1. เช็กสถานะตัวละครหมดแรง (ตาย)
+        // 1. Death recovery has priority: respawn, warp straight back to the saved farm,
+        // then resume Auto. Deliberately skip camp repair/shop/sell on this emergency path.
         if (data.isDead) {
             STATE.busy = true;
-            setStatus('💀 ตัวละครหมดแรง! กำลังรอปุ่มกลับเมือง...');
-            playBeep();
-            sendTelegram(`💀 ตัวละครหมดแรงที่แมพ "${data.mapName || 'ไม่ทราบชื่อ'}" (CH ${data.chId}) กำลังกลับค่าย...`);
-
-            let returned = false;
-            // The death dialog may render after the player-dead flag. Wait for the real game button.
-            for (let attempt = 0; attempt < 30; attempt++) {
-                const current = getGameData();
-                if (!current.isDead) {
-                    returned = current.isAtCamp;
-                    if (returned) break;
-                }
-                const goHome = document.getElementById('p3f-go');
-                if (goHome && goHome.offsetParent !== null && !goHome.disabled) {
-                    realClick(goHome);
-                    await sleep(1000);
-                    const afterClick = getGameData();
-                    if (!afterClick.isDead && afterClick.isAtCamp) {
-                        returned = true;
-                        break;
-                    }
-                } else {
-                    await sleep(500);
-                }
-            }
-            if (returned) {
-                setStatus('✅ กลับค่ายหลังหมดแรงแล้ว');
-            } else {
-                setStatus('❌ ยังกลับเมืองไม่สำเร็จ: เกมไม่แสดงปุ่มกลับเมืองหรือไม่ยืนยันการกลับ โปรดกดกลับเมืองด้วยตนเอง');
-            }
+            await recoverFromDeath();
             STATE.busy = false;
             return;
         }
