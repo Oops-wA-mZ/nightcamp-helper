@@ -88,3 +88,10 @@
 - Corrected `@updateURL` and `@downloadURL` to point to the active feature branch instead of `main`, preventing Tampermonkey update metadata from pulling the wrong branch.
 - Fix commit: `8ad770148d10480cfa04c574cd6cc9609ba05b5c`.
 - `main` remains untouched. Live browser/game verification is still pending.
+
+
+## 2026-12-13 — HUD still missing: version bump and early initialization
+- The prior syntax error is fixed in the branch source. The userscript metadata still said version `1.2.1`, however, so an update flow could retain the same-version installed script instead of replacing it.
+- Bumped userscript version to `1.2.2` and added an explicit guarded `ensureUI()` call before the polling interval. HUD creation no longer waits for the first game-data polling cycle; initialization errors are logged clearly.
+- Commit: `383c418484c752856e90bbfc14257e606a8cece0`.
+- Test branch only; `main` untouched. No live browser verification yet.
