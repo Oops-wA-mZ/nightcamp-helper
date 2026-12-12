@@ -311,3 +311,5 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - ย้ายการเรียกเดินไปลุงโกโก้ให้อยู่ทุกครั้งที่เตรียมตัวจากค่าย แม้ไม่ต้องเติมยา เพื่อให้ขายวัสดุที่ขายได้ก่อนวาร์ปกลับฟาร์ม
 - หลังคลิกขาย รอการเปลี่ยนแปลงยอดเหรียญหรือจำนวนวัสดุ หากยังยืนยันผลไม่ได้จะหยุด ไม่ซื้อยา/ไม่วาร์ปกลับฟาร์ม
 - เวอร์ชัน 1.3.0; static regression checks เพิ่มแล้ว; ต้องยืนยันผลขายจริงในเกมก่อนถือว่า live-tested. `main` ไม่ถูกแก้และ PRs ยังไม่ merge.
+
+- GitHub Actions run #210 (`49013580566`) ผ่านทั้ง Check userscript syntax และ Run static security checks; ยังไม่มีผล live gameplay จากผู้ใช้
