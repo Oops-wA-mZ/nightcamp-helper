@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.3.5
+// @version      1.3.6
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -140,8 +140,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.5';
-            existingUI.dataset.nchVersion = '1.3.5';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.6';
+            existingUI.dataset.nchVersion = '1.3.6';
             ensureCollapseControls(existingUI);
             return;
         }
@@ -162,7 +162,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.5</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.6</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -764,7 +764,8 @@
             !npc || !Number.isFinite(Number(npc.x)) || !Number.isFinite(Number(npc.y)) ||
             !travel || typeof travel.go !== 'function' ||
             !NC.Shop || typeof NC.Shop.canTrade !== 'function' ||
-            typeof NC.Shop.buy !== 'function') {
+            typeof NC.Shop.buy !== 'function' ||
+            !NC.HUD || typeof NC.HUD.panel !== 'function') {
             setStatus('⚠️ ไม่พบข้อมูล NPC/API ซื้อยา — หยุดการเตรียมตัว');
             return false;
         }
@@ -804,9 +805,34 @@
             return false;
         }
 
-        // Sell eligible junk materials at Coco on every camp visit. Fail closed unless the sell tab
-        // are both visible and unambiguous. Never proceed to potion purchases
-        // when the sale UI cannot be verified.
+        // Open the shop through the same game API used by Uncle Coco's native talk handler.
+        // NC.Shop.canTrade only proves proximity; it does not open the shop window.
+        try {
+            game.paused = NC.HUD.panel('shop', true);
+        } catch (error) {
+            console.warn('[Night Camp Helper] opening Coco shop failed:', error);
+            setStatus('⚠️ เปิดหน้าร้านลุงโกโก้ไม่สำเร็จ — หยุดก่อนซื้อยา/วาร์ป');
+            return false;
+        }
+
+        let shopReady = false;
+        for (let attempt = 0; attempt < 40; attempt++) {
+            await sleep(250);
+            const shopTabs = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
+                .filter(button => button.offsetParent !== null && !button.disabled);
+            if (shopTabs.length === 1) { shopReady = true; break; }
+            if (shopTabs.length > 1) {
+                setStatus('⚠️ พบแท็บขายหลายปุ่ม — หยุดเพื่อป้องกันทำรายการผิด');
+                return false;
+            }
+        }
+        if (!shopReady) {
+            setStatus('⚠️ เดินถึงลุงแล้วแต่หน้าร้านไม่เปิด — หยุดก่อนซื้อยา/วาร์ป');
+            return false;
+        }
+
+        // Sell eligible materials using the game's own two-click confirmation flow.
+        // Never use equipment-sale controls; only data-sellall is allowed.
         const sellTabs = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
             .filter(button => button.offsetParent !== null && !button.disabled);
         if (sellTabs.length !== 1) {
@@ -818,7 +844,9 @@
         let sellTabReady = false;
         for (let attempt = 0; attempt < 20; attempt++) {
             await sleep(250);
-            if (sellTabs[0].isConnected && sellTabs[0].classList.contains('on')) {
+            const currentTabs = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
+                .filter(button => button.offsetParent !== null && !button.disabled);
+            if (currentTabs.length === 1 && currentTabs[0].classList.contains('on')) {
                 sellTabReady = true;
                 break;
             }
@@ -856,8 +884,31 @@
             const coinsBefore = Number(player.coins) || 0;
             const matsBefore = Object.values(player.mats || {}).reduce((sum, value) =>
                 sum + (Number.isFinite(Number(value)) ? Number(value) : 0), 0);
-            setStatus('💰 กำลังส่งคลิกขายวัสดุผ่าน Pointer/Mouse ของเกม...');
+            setStatus('💰 คลิกครั้งที่ 1 เพื่อเตรียมยืนยันการขายวัสดุ...');
             realClick(sellAllButton);
+
+            // shopClick() refreshes/rebuilds the shop DOM after arming. Re-query the
+            // live button (never reuse the stale node), verify the tab and amount,
+            // then perform the game's required second click immediately.
+            await sleep(80);
+            const freshSellTabs = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
+                .filter(button => button.offsetParent !== null && !button.disabled);
+            const freshSellButtons = Array.from(document.querySelectorAll('button[data-sellall="1"]'))
+                .filter(button => button.offsetParent !== null && !button.disabled &&
+                    button.textContent.replace(/\\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
+            if (freshSellTabs.length !== 1 || !freshSellTabs[0].classList.contains('on') ||
+                freshSellButtons.length !== 1) {
+                setStatus('⚠️ เกมรีเฟรชหน้าขายหลังคลิกแรก แต่ตรวจปุ่มยืนยันครั้งที่สองไม่ได้ — หยุดโดยไม่คลิกซ้ำ');
+                return false;
+            }
+            const freshMatch = freshSellButtons[0].textContent.replace(/,/g, '').match(/(\\d+)\\s*$/);
+            if (!freshMatch || Number(freshMatch[1]) !== displayedValue) {
+                setStatus('⚠️ มูลค่าขายเปลี่ยนหลังคลิกแรก — หยุดเพื่อป้องกันขายผิดรายการ');
+                return false;
+            }
+
+            setStatus('💰 คลิกครั้งที่ 2 เพื่อขายวัสดุทั้งหมด...');
+            realClick(freshSellButtons[0]);
 
             let saleConfirmed = false;
             for (let attempt = 0; attempt < 24; attempt++) {
@@ -876,7 +927,7 @@
                 }
             }
             if (!saleConfirmed) {
-                setStatus('⚠️ กดขายวัสดุแล้วแต่ยังยืนยันผลไม่ได้ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
+                setStatus('⚠️ คลิกยืนยันขายแล้วแต่ยังยืนยันผลไม่ได้ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
                 return false;
             }
             setStatus('✅ ยืนยันการขายวัสดุแล้ว กำลังเตรียมซื้อยา...');
@@ -1031,7 +1082,7 @@
         }
     }
 
-    // v1.3.5 hotfix: dash is deliberately disabled until the game's genuine dash-start
+    // v1.3.6 hotfix: dash is deliberately disabled until the game's genuine dash-start
     // path and target-direction semantics are verified. Never synthesize Shift.
     function maybeDashWhileFarming() {
         return false;
