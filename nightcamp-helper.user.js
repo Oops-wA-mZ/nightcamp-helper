@@ -448,12 +448,10 @@
 
         // Verified live-game state: class "on" and the [data-f="afon"] ON label.
         const label = button.querySelector('[data-f="afon"]')?.textContent?.trim().toUpperCase();
-        const hasOnClass = button.classList.contains('on');
-        if (hasOnClass || label === 'ON') return true;
-        if (!hasOnClass && label === 'OFF') return false;
-
-        // Legacy button variants may expose an explicit OFF marker.
-        if (button.classList.contains('off')) return false;
+        // The verified autoT control uses the "on" class as its toggle state.
+        if (label === 'ON' || button.classList.contains('on')) return true;
+        if (button.matches('[data-a="autoT"]')) return false;
+        if (label === 'OFF' || button.classList.contains('off')) return false;
         return null;
     }
 
