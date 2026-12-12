@@ -127,3 +127,13 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - Updated `tests/security-check.mjs` to remove those obsolete assertions. Latest code/test commit at the time of validation: `fe3d3a846b6211119ae61f4917e18e952d14fed6`.
 - GitHub Actions run #67 completed successfully on that commit (syntax and static security checks). This validates syntax/static assertions only; it does not validate live game behavior.
 - PR #2 remains open and Draft, based on `work/v1.2.0-security-hardening`. Do not merge or modify `main`.
+
+
+### Restore original documented shop and repair actions with verification
+
+- Source commit: `96ae2a0c82c562c5ebc59c512f812cfe972bd1b4`; test commit: `cc33dff0256c281efac3198591e4c541d343dd66`; README commit: `3a9ef8a1e1efa05cff27e0761307bfab68d49c68`.
+- Audited the uploaded original `nightcamp-helper-v1.1.1.txt` and `README-v1.1.1.txt` in the Library. They explicitly document the Coco route `NC.QUI.press('wc:coco:go')`; restored this known original route. Removed `NC.Shop.called(game)` and `NC.Vend.walkToCamp` as travel fallbacks. The original source also uses `NC.Shop.buy` and the `[data-cart]` / `[data-cgo]` shop controls; the current implementation checks the resulting potion counts before proceeding.
+- The original v1.1.1 source uses `NC.CraftGo.open('repair')` and `#cg-all`. Restored this flow with additional guards: the repair button must exist, be enabled and visible; after clicking, the helper requires a known durability value at/above the configured threshold before returning to the target map. This is based on original project source, but still requires controlled live-game validation.
+- Static test run #74 passed on code/test commit `cc33dff0256c281efac3198591e4c541d343dd66`: userscript syntax and static security assertions passed. This does not prove the live game accepts the shop or repair actions.
+- Auto-state remains fail-closed: only act on a button with explicit `aria-pressed` state, and verify after toggling. If the live game does not expose this attribute, Auto remains untouched and the helper reports the issue.
+- Current branch remains `work/v1.2.1-feature-parity`; PR #2 is still Draft and unmerged; `main` is unchanged.
