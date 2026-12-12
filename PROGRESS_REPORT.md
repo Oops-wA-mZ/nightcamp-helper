@@ -186,3 +186,10 @@
 - หากแท็บขายเปิดสำเร็จและเกมแสดงมูลค่าขาย 0 จึงถือว่าไม่มีวัสดุขายได้ในขณะนั้น
 - หากมีมูลค่าขาย ต้องยืนยันยอดเหรียญเพิ่มหรือจำนวนวัสดุลดลงก่อนซื้อยา
 - ยังรอ CI และทดสอบในเกมจริง
+
+
+## 2026-12-13 — v1.3.2 CI verification update
+- Latest source commit `3f0c36884db0092e869b11af249099d7a2b8a4b1` has a successful GitHub Actions push run: run #268 (`49025449200`), workflow “Validate userscript”, conclusion `success`.
+- This supersedes the earlier failed validation runs (#254, #259, #263), which were caused by stale/mismatched static-test assertions; the latest run is green.
+- v1.3.2 safety state remains: helper-generated Shift dash is disabled; camp return requires the game's sell tab and sell-all control to be uniquely identified; sale confirmation is required before potion purchase when a positive sale amount is shown; explicit zero sale amount is treated as no sellable materials.
+- CI success confirms automated syntax/static checks only. Camp sale, potion purchase, return-to-farm flow, and HUD behavior still need live gameplay confirmation. `main` untouched; no PR merged.
