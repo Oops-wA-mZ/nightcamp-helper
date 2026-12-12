@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.3.9
+// @version      1.4.0
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -50,6 +50,8 @@
         buyQtyBlue: readInt('nc_bot_buy_blue', 30, 0, 9999),
         maxWeightPct: readInt('nc_bot_max_wt', 85, 10, 100),
         minDurPct: readInt('nc_bot_min_dur', 25, 1, 99),
+        aspdTuneLevel: readInt('nc_helper_aspd_level', 1, 1, 10),
+        aspdHookInstalled: false,
         tgToken: gmGet('nc_tg_token', ''),
         tgChatId: gmGet('nc_tg_chatid', localStorage.getItem('nc_tg_chatid') || ''),
         lastHopTime: 0,
@@ -140,8 +142,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.9';
-            existingUI.dataset.nchVersion = '1.3.9';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.0';
+            existingUI.dataset.nchVersion = '1.4.0';
             ensureCollapseControls(existingUI);
             return;
         }
@@ -212,6 +214,20 @@
                         <input id="nch-min-dur" type="number" min="1" max="99" value="${STATE.minDurPct}" style="width:100%; box-sizing:border-box; padding:3px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:3px;">
                     </div>
                     <button id="nch-cfg-save" style="grid-column: span 2; padding:4px; background:#2b6cb0; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:11.5px;">💾 บันทึกค่าตั้งค่ายา</button>
+                </div>
+            </details>
+            <details style="margin-bottom:7px; background:#1a202c; padding:5px 7px; border-radius:5px; border:1px solid #2d3748;">
+                <summary style="cursor:pointer; font-size:12px; color:#9ae6b4;">⚔️ ปรับเทียบความเร็วโจมตี (ทดลอง)</summary>
+                <div style="margin-top:7px; font-size:11.5px;">
+                    <div style="display:flex; justify-content:space-between; gap:8px;">
+                        <label for="nch-aspd-level">ระดับสูตรผู้ช่วย</label>
+                        <b id="nch-aspd-level-value" style="color:#9ae6b4;">ระดับ ${STATE.aspdTuneLevel}/10</b>
+                    </div>
+                    <input id="nch-aspd-level" type="range" min="1" max="10" step="1" value="${STATE.aspdTuneLevel}" style="width:100%; accent-color:#48bb78;">
+                    <div style="display:flex; justify-content:space-between; color:#a0aec0;">
+                        <span>เดิม</span><span id="nch-aspd-mult">${(1 + (STATE.aspdTuneLevel - 1) * 0.01).toFixed(2)}×</span><span>สูงสุด</span>
+                    </div>
+                    <div style="color:#a0aec0; margin-top:4px;">เลื่อนทีละระดับแล้วดูค่า ASPD ในเกม เป้าหมาย 190 เพื่อหาจุดเทียบระดับ</div>
                 </div>
             </details>
             <details style="margin-bottom:7px; background:#1a202c; padding:5px 7px; border-radius:5px; border:1px solid #2d3748;">
@@ -295,6 +311,20 @@
                 STATE.maxPlayers = parseInt(e.target.value, 10);
                 localStorage.setItem('nc_bot_maxp', STATE.maxPlayers);
             });
+        }
+
+        const aspdLevel = document.getElementById('nch-aspd-level');
+        if (aspdLevel) {
+            const updateAspdLevel = () => {
+                STATE.aspdTuneLevel = Math.max(1, Math.min(10, Number.parseInt(aspdLevel.value, 10) || 1));
+                localStorage.setItem('nc_helper_aspd_level', String(STATE.aspdTuneLevel));
+                const label = document.getElementById('nch-aspd-level-value');
+                const mult = document.getElementById('nch-aspd-mult');
+                if (label) label.textContent = `ระดับ ${STATE.aspdTuneLevel}/10`;
+                if (mult) mult.textContent = `${(1 + (STATE.aspdTuneLevel - 1) * 0.01).toFixed(2)}×`;
+            };
+            aspdLevel.addEventListener('input', updateAspdLevel);
+            updateAspdLevel();
         }
 
         const cfgSaveBtn = document.getElementById('nch-cfg-save');
@@ -1326,6 +1356,26 @@
         setStatus('✅ กำลังฟาร์ม — ปิดแดชชั่วคราวเพื่อป้องกันการพุ่งสุ่ม');
     }
 
+    // Add a small, user-adjustable calibration factor to the game's ASPD calculation.
+    // Level 1 is the untouched game result; each level adds 1% (level 10 = +9%).
+    // This is an experimental calibration aid, not a claim about real shots/second.
+    function installAspdCalibrationHook() {
+        const NC = win.NC;
+        if (STATE.aspdHookInstalled || !NC || !NC.aspdOf || typeof NC.aspdOf.around !== 'function') return;
+        try {
+            NC.aspdOf.around('nch-aspd-calibration', function(next, player, weapon) {
+                const base = next(player, weapon);
+                const level = Math.max(1, Math.min(10, Number(STATE.aspdTuneLevel) || 1));
+                const factor = 1 + (level - 1) * 0.01;
+                return typeof base === 'number' && Number.isFinite(base) ? base * factor : base;
+            });
+            STATE.aspdHookInstalled = true;
+            console.info('[Night Camp Helper] ASPD calibration hook ready');
+        } catch (error) {
+            console.warn('[Night Camp Helper] ASPD calibration hook failed:', error);
+        }
+    }
+
     // Render the HUD immediately, before the first game-data poll.
     // This keeps the control panel visible even if a later game API read fails.
     try { ensureUI(); } catch (error) {
@@ -1333,6 +1383,7 @@
     }
 
     setInterval(() => {
+        installAspdCalibrationHook();
         runRoutine().catch(error => {
             STATE.busy = false;
             setStatus('❌ Routine error: ' + (error?.message || String(error)));
