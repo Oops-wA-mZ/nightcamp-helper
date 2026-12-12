@@ -200,3 +200,12 @@
 - Corrected the expressions to use JavaScript regex digit/whitespace classes and added static regression assertions for both patterns.
 - New source commit `1cc4e449d2f7dbd2f869411d57deaae223c259e6`; test commit `e2425217fdf4691096f55e425ffe6c1af6d9b4ba`. Awaiting CI and live in-game verification. This fix addresses the confirmed parser defect; it does not yet prove the sale UI's live text format matches the parser.
 - `main` untouched; no PR merged.
+
+
+## 2026-12-13 — v1.3.4 Coco failure diagnostics
+- User reports the combined status “ขายวัสดุ/ซื้อยาไม่สำเร็จ”; user suspects the sale stage.
+- Confirmed code defect: `visitUncleCocoAndBuy()` sets stage-specific failure messages, but `runRoutine()` overwrote them with one generic sale-or-potion error.
+- v1.3.4 removes that overwrite. The HUD now retains the exact stage message (e.g. sell tab not opened, sell-all button missing, sale result unconfirmed, or potion confirmation failure).
+- This is a diagnostics correction only. It does not prove the underlying sale action works. The sale flow still needs live-game evidence before claiming success.
+- v1.3.3 already changed the sell-all activation to `realClick(sellAllButton)`; that behavior is not yet confirmed in live gameplay.
+- Do not merge to main. Test only on `work/v1.2.1-feature-parity`.
