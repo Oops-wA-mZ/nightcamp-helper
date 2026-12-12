@@ -105,3 +105,9 @@
 ## 2026-12-13 — Auto OFF false-positive fix
 - Corrected `readGameAutoState()` precedence to trust explicit game label ON/OFF before CSS classes; stale `on` class no longer overrides explicit OFF.
 - Live-game test still pending.
+
+
+## 2026-12-13 — Auto hidden-label false positive fix (v1.2.3)
+- DOM evidence: Auto button had class `ghost ay` (no `on`) while its `ON` label was hidden.
+- Updated state reader to ignore hidden/invisible label text and bumped userscript version to 1.2.3.
+- Awaiting live-game verification.
