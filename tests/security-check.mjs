@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const source = readFileSync(new URL('../nightcamp-helper.user.js', import.meta.url), 'utf8');
-assert.match(source, /@version\s+1.3.1/);
+assert.match(source, /@version\s+1.3.2/);
 assert.match(source, /@grant\s+GM_getValue/);
 assert.match(source, /@grant\s+GM_setValue/);
 assert.match(source, /@grant\s+GM_xmlhttpRequest/);
@@ -49,12 +49,9 @@ assert.doesNotMatch(source, /triggerAutoOnce/);
 assert.doesNotMatch(source, /NC\.Shop\.called\(NC\.game\)/);
 assert.doesNotMatch(source, /NC\.Vend\.walkToCamp/);
 assert.match(source, /readGameAutoState/);
-assert.match(source, /function maybeDashWhileFarming\(data\)/);
-assert.match(source, /^\s*maybeDashWhileFarming\(data\);/m);
-assert.match(source, /Keep Shift dash active during farming/);
-assert.match(source, /whether the dropped item is nearby or far away/);
-assert.match(source, /key: 'Shift', code: 'ShiftLeft'/);
-assert.match(source, /now - STATE\.lastDashTime < 1500/);
+assert.match(source, /function maybeDashWhileFarming\(\)/);
+assert.doesNotMatch(source, /new win\.KeyboardEvent\(['"]keydown/);
+assert.doesNotMatch(source, /maybeDashWhileFarming\(data\);/);
 assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.1'/);
 
 
@@ -78,7 +75,11 @@ assert.doesNotMatch(source, /getElementById\('cg-all'\)/);
 assert.match(source, /Sell eligible junk materials at Coco on every camp visit/);
 assert.match(source, /button\[data-tab="sell"\]/);
 assert.match(source, /button\[data-sellall="1"\]/);
+assert.match(source, /sellTabs\.length !== 1/);
+assert.match(source, /sellTabReady/);
+assert.match(source, /if \(!sellAllButton\)/);
 assert.match(source, /sellAllButton\.click\(\)/);
+assert.match(source, /หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม/);
 assert.match(source, /coinsAfter > coinsBefore \|\| matsAfter < matsBefore/);
 assert.match(source, /Always visit Coco on a camp return/);
 assert.match(source, /const purchased = await visitUncleCocoAndBuy\(needRed, needBlue\)/);
@@ -86,7 +87,6 @@ assert.doesNotMatch(source, /data-sellg|data-sellk/);
 
 
 assert.match(source, /Match the 1\.5s helper poll/);
-assert.match(source, /now - STATE\.lastDashTime < 1500/);
 assert.match(source, /maybeDashWhileFarming\(data\);/);
 assert.match(source, /whether the dropped item is nearby or far away/);
 
