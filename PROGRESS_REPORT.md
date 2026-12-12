@@ -73,3 +73,10 @@
 - ยังไม่มีผล live gameplay จากการเปลี่ยนแปลงนี้; `main` ไม่ถูกแก้และ PR #2 ยังไม่ merge
 
 - ปรับข้อความแจ้งเตือนเมื่ออ่านความทนทานไม่ได้ให้ระบุชัดว่าเป็นโหมดทดสอบชั่วคราว และระบบยา/น้ำหนัก/กลับค่ายยังทำงาน; ข้อความนี้เป็นการแจ้งสถานะ ไม่ใช่เงื่อนไขหยุดระบบ (commit `6992e85a7ec66bc512253ed0a682c9e6ba3ef756`)
+
+
+## 2026-12-13 — stale durability warning fix
+- Found a second, older durability warning in the HUD refresh path (`durabilityEl && !data.durabilityKnown`) that still displayed the pre-test-mode wording even after the routine status was updated.
+- Removed that stale status write. The temporary test-mode status remains responsible for explaining that durability checks/repair are skipped while other readiness and automation steps continue.
+- Auto safety gate is unchanged: Start requires the in-game Auto toggle to be OFF and verified before preparation. This prevents the character from moving before readiness checks. User must turn Auto OFF in the game once before pressing Start.
+- Commit: `9a2c77427d00e9e8dca05f30a6ced2d3e2415281`. Live gameplay still requires user verification.
