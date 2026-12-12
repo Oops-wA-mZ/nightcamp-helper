@@ -176,3 +176,5 @@
 - ลด helper cooldown 3 วินาทีเป็น 1.5 วินาทีตามรอบ polling; เกมยังควบคุมคูลดาวน์แดชจริง
 - ตรวจพบว่า userscript ไม่มีระบบสั่งโจมตี/สกิลแยก การโจมตีและสกิลเป็นหน้าที่ Auto ของเกม จึงยังไม่แก้ delay ภายในเกมโดยไม่มี API ที่ยืนยัน
 - เพิ่ม static regression checks; รอ CI และผลทดสอบจริง; `main` ไม่ถูกแก้และ PR ไม่ merge.
+
+- GitHub Actions run #226 (`49014237362`) ผ่าน Check userscript syntax และ Run static security checks; ยังไม่ได้ยืนยันผลในเกมจริง
