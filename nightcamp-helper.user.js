@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.1
+// @version      1.2.2
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -975,6 +975,12 @@
         }
 
         setStatus('✅ กำลังเฝ้าระวังต่อเนื่อง...');
+    }
+
+    // Render the HUD immediately, before the first game-data poll.
+    // This keeps the control panel visible even if a later game API read fails.
+    try { ensureUI(); } catch (error) {
+        console.error('[Night Camp Helper] HUD initialization failed:', error);
     }
 
     setInterval(() => {
