@@ -550,27 +550,31 @@
             }
         }
 
+        // The game exposes authoritative durability in player.dur, keyed by slot.
+        // DurUI.rows() supplies the equipped item's copy ID for a weapon-only repair.
         let minDurPct = null;
         let durabilityKnown = false;
+        let weaponCopyId = null;
         try {
-            const equipment = P.equip || P.equipped || P.gear || {};
-            for (const item of Object.values(equipment)) {
-                if (!item || typeof item !== 'object') continue;
-                const current = item.dur ?? item.durability;
-                const maximum = item.maxDur ?? item.maxDurability;
-                if (typeof current === 'number' && Number.isFinite(current) &&
-                    typeof maximum === 'number' && Number.isFinite(maximum) && maximum > 0) {
-                    const pct = Math.max(0, Math.min(100, Math.round(current / maximum * 100)));
-                    minDurPct = durabilityKnown ? Math.min(minDurPct, pct) : pct;
-                    durabilityKnown = true;
-                }
-            }
-            const warning = document.querySelector('[class*="dur-low"], [class*="broken"], #dur-warn');
-            if (warning && warning.offsetParent !== null) {
-                minDurPct = durabilityKnown ? Math.min(minDurPct, 10) : 10;
+            const durUI = NC.DurUI;
+            const weaponPct = P.dur && P.dur.weapon;
+            if (typeof weaponPct === 'number' && Number.isFinite(weaponPct)) {
+                minDurPct = Math.max(0, Math.min(100, weaponPct));
                 durabilityKnown = true;
             }
-        } catch (_) {}
+            if (durUI && typeof durUI.rows === 'function') {
+                const weaponRow = durUI.rows().find(row => row && row.slot === 'weapon');
+                if (weaponRow) {
+                    if (typeof weaponRow.pct === 'number' && Number.isFinite(weaponRow.pct)) {
+                        minDurPct = Math.max(0, Math.min(100, weaponRow.pct));
+                        durabilityKnown = true;
+                    }
+                    if (weaponRow.c && weaponRow.c.u != null) weaponCopyId = weaponRow.c.u;
+                }
+            }
+        } catch (error) {
+            console.warn('[Night Camp Helper] weapon durability read failed:', error);
+        }
         const needRepair = durabilityKnown && minDurPct < STATE.minDurPct;
 
         const goHomeBtn = document.getElementById('p3f-go');
@@ -590,7 +594,7 @@
             }
         } catch (e) {}
 
-        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, weightKnown, minDurPct, durabilityKnown, needRepair };
+        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, weightKnown, minDurPct, durabilityKnown, weaponCopyId, needRepair };
     }
 
     // ================= วาร์ปด้วย API จริงของเกม และยืนยัน mapId หลังสั่ง =================
@@ -726,41 +730,63 @@
     async function repairEquipmentAtCamp(data) {
         if (!data.needRepair) return true;
         const NC = win.NC || {};
-        if (!NC.CraftGo || typeof NC.CraftGo.open !== 'function') {
-            setStatus('⚠️ ไม่พบคำสั่งเปิดหน้าซ่อมของ');
+        const G = NC.game || {};
+        const durUI = NC.DurUI;
+        if (!durUI || typeof durUI.rows !== 'function' ||
+            typeof durUI.press !== 'function' || typeof durUI.near !== 'function') {
+            setStatus('⚠️ ไม่พบ API ซ่อมอุปกรณ์ของเกม');
             return false;
         }
 
-        setStatus('🔨 เปิดหน้าซ่อมอุปกรณ์...');
         try {
-            NC.CraftGo.open('repair');
-            await sleep(900);
-            const repairAll = document.getElementById('cg-all');
-            if (!repairAll || repairAll.disabled || repairAll.offsetParent === null) {
-                if (typeof NC.CraftGo.close === 'function') NC.CraftGo.close();
-                else document.getElementById('cg-close')?.click();
-                setStatus('⚠️ ไม่พบปุ่มซ่อมทั้งหมดที่พร้อมใช้งาน');
+            let rows = durUI.rows();
+            let weapon = rows.find(row => row && row.slot === 'weapon');
+            if (!weapon || !weapon.c || weapon.c.u == null) {
+                setStatus('⚠️ ไม่พบสำเนาธนูที่สวมอยู่ในรายการซ่อม');
+                return false;
+            }
+            if (typeof weapon.pct === 'number' && weapon.pct >= STATE.minDurPct) return true;
+
+            setStatus('🔨 กำลังไปหาป๋าหมูหริ่งเพื่อซ่อมธนู...');
+            // DurUI.press starts the game's verified walk-to-forge route when not nearby.
+            if (!durUI.near(G)) {
+                durUI.press(G, weapon.c.u);
+                const nearDeadline = Date.now() + 45000;
+                while (Date.now() < nearDeadline && !durUI.near(G)) await sleep(500);
+            }
+            if (!durUI.near(G)) {
+                setStatus('⚠️ เดินไปหาช่างไม่สำเร็จหรือยังไม่อยู่ในระยะซ่อม');
                 return false;
             }
 
-            realClick(repairAll);
-            await sleep(1200);
-            if (typeof NC.CraftGo.close === 'function') NC.CraftGo.close();
-            else {
-                const closeButton = document.getElementById('cg-close');
-                if (closeButton) realClick(closeButton);
+            // Refresh the equipped copy ID in case the inventory changed during travel.
+            rows = durUI.rows();
+            weapon = rows.find(row => row && row.slot === 'weapon');
+            if (!weapon || !weapon.c || weapon.c.u == null) {
+                setStatus('⚠️ ไม่พบธนูที่สวมอยู่หลังเดินถึงช่าง');
+                return false;
             }
-            await sleep(500);
+            setStatus('🔧 ส่งคำสั่งซ่อมธนู...');
+            const accepted = durUI.press(G, weapon.c.u);
+            if (!accepted) {
+                setStatus('⚠️ เกมยังไม่รับคำสั่งซ่อมธนู');
+                return false;
+            }
 
-            const after = getGameData();
-            const repaired = after.durabilityKnown && after.minDurPct >= STATE.minDurPct;
-            if (!repaired) setStatus('⚠️ สั่งซ่อมแล้วแต่ยังยืนยันความทนทานหลังซ่อมไม่ได้');
-            return repaired;
+            const repairDeadline = Date.now() + 12000;
+            while (Date.now() < repairDeadline) {
+                await sleep(500);
+                const after = getGameData();
+                if (after.durabilityKnown && after.minDurPct >= STATE.minDurPct) {
+                    setStatus(`✅ ซ่อมธนูแล้ว ความทนทาน ${after.minDurPct}%`);
+                    return true;
+                }
+            }
+            setStatus('⚠️ ส่งคำสั่งซ่อมแล้ว แต่ค่าความทนทานธนูยังไม่ถึงเกณฑ์');
+            return false;
         } catch (error) {
-            console.warn('[Night Camp Helper] repair panel failed:', error);
-            try {
-                if (typeof NC.CraftGo.close === 'function') NC.CraftGo.close();
-            } catch (_) {}
+            console.warn('[Night Camp Helper] weapon repair failed:', error);
+            setStatus('⚠️ เกิดข้อผิดพลาดระหว่างซ่อมธนู');
             return false;
         }
     }
