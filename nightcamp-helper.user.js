@@ -804,7 +804,7 @@
 
         if (chEl) chEl.textContent = `CH: ${data.chId}`;
         const durabilityEl = document.getElementById('nch-status');
-        if (durabilityEl && !data.durabilityKnown) setStatus('⚠️ ยังอ่านค่าความทนทานอาวุธไม่ได้ — ระบบจะไม่เดาค่าแทน');
+        // Durability warning is handled by the temporary test-mode status below; avoid restoring the old blocking-sounding message.
         else if (durabilityEl && data.needRepair) setStatus(`⚠️ อาวุธเหลือ ${data.minDurPct}% (เกณฑ์ ${STATE.minDurPct}%)`);
         if (curMapEl) curMapEl.textContent = data.mapName || 'ไม่พบชื่อแมพ';
         if (plEl) plEl.textContent = data.playerCount;
