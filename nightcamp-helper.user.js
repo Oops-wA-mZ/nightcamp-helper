@@ -745,7 +745,7 @@
                     }
                     const candidates = Array.from(document.querySelectorAll('button[data-cgo="1"]'))
                         .filter(button => button.offsetParent !== null && !button.disabled &&
-                            button.textContent.replace(/\\s+/g, ' ').trim() === 'ยืนยันซื้อ');
+                            button.textContent.replace(/\s+/g, ' ').trim() === 'ยืนยันซื้อ');
                     if (candidates.length === 1) {
                         confirmButton = candidates[0];
                         break;
