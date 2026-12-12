@@ -378,3 +378,13 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Fixed both expressions in v1.3.7. Added explicit regression assertions for the fresh button label normalization and fresh amount parser, plus negative checks against the double-escaped forms.
 - Source commit: `522e71725eb753138879115d6ab6793eac78a086`; regression-test commit: `4b7614b18dfec7ca47e78fc5aac29bdab7325c9f`.
 - Scope remains limited to the two regexes and test coverage. The sale still uses the game's two-click flow, re-queries the refreshed DOM, and verifies coin/material changes before continuing. No live-game verification has yet been performed.
+
+
+## Emergency death recovery — v1.3.8 (2026-12-13)
+- Death is now handled as a priority path: wait for the real visible #p3f-go control and click it exactly once as soon as it appears.
+- Require the player to be alive and NC.game.mapId === 'camp' before proceeding.
+- Resolve the saved STATE.targetMap through NC.MAPS, call the confirmed NC.MapWin.kit.warpOf/warpTo path, and require the exact target map ID before restoring Auto.
+- This emergency path deliberately bypasses the normal camp repair / Uncle Coco sell / potion routine so the player can return to the previous farm map quickly after death. It does not claim repairs or potion supplies were refreshed.
+- If respawn, target resolution, or warp verification fails, stop the helper rather than falling through into the normal camp routine.
+- Added static regression assertions for one-click respawn, camp verification, direct farm warp, Auto restoration, and bypassing camp services.
+- Live gameplay remains unverified until the owner tests death recovery in-game. main untouched; PRs not merged.
