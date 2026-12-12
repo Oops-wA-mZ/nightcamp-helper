@@ -320,3 +320,5 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - ลดคูลดาวน์ฝั่งผู้ช่วยจาก 3,000ms เป็น 1,500ms ให้ตรงกับรอบ polling; คูลดาวน์จริงของเกมยังเป็นตัวกำหนดการแดชที่ทำงานได้
 - ตรวจโค้ดแล้ว userscript ไม่มีระบบออกคำสั่งโจมตีหรือสกิลแยก; การตี/สกิลทำโดย Auto ของเกม จึงไม่ปรับ delay ฝั่งเกมโดยเดา/ฝืนคูลดาวน์
 - CI และ live gameplay verification สำหรับ v1.3.1 ยังรอผล; `main` ไม่ถูกแก้และ PR ยังไม่ merge.
+
+- GitHub Actions run #226 (`49014237362`) ผ่าน Check userscript syntax และ Run static security checks; ยังไม่ได้ยืนยันผลในเกมจริง
