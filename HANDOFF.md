@@ -353,3 +353,12 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - This is a diagnostics correction only. It does not prove the underlying sale action works. The sale flow still needs live-game evidence before claiming success.
 - v1.3.3 already changed the sell-all activation to `realClick(sellAllButton)`; that behavior is not yet confirmed in live gameplay.
 - Do not merge to main. Test only on `work/v1.2.1-feature-parity`.
+
+
+## 2026-12-13 — v1.3.5 เข้าใกล้ลุงโกโก้มากขึ้น
+- ผู้ใช้แจ้งว่าระยะยืนเดิมห่างลุงโกโก้เกินไป ต้องการให้เดินเข้าไปประชิดมากขึ้นก่อนคุย/ขาย
+- ข้อมูล DevTools เดิม: `NC.Shop.talk = 240` คือระยะสูงสุดที่ `canTrade` ยอมรับ; `NC.Travel.go` ใช้ `target.r` เป็นเกณฑ์หยุดเดิน (ค่าเริ่มต้น 90; `clickMove` 12)
+- v1.3.4 ตั้ง `r` เป็น `talk - 20` หรือประมาณ 220 หน่วย จึงยืนห่างเกินความต้องการ
+- v1.3.5 ลดเกณฑ์หยุดเดินเป็น `r: 28` เพื่อให้เข้าใกล้จุด NPC มากขึ้น โดยยังใช้พิกัด NPC จาก `NC.Shop.npc` แบบไดนามิก ไม่ hard-code พิกัด
+- เพิ่ม static assertion สำหรับระยะ 28; ยังต้องทดสอบการเดินจริงในเกมก่อนยืนยันว่าระยะเหมาะสมและไม่ติดการชน/เส้นทาง
+- ไม่ได้แก้ลำดับเปิดบทสนทนา/แท็บขายใน commit นี้; `main` ไม่ถูกแก้และ PR ไม่ merge.
