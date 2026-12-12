@@ -6,8 +6,8 @@
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
 // @match        *://*.nightcamp.app/*
-// @updateURL    https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/main/nightcamp-helper.user.js
-// @downloadURL  https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/main/nightcamp-helper.user.js
+// @updateURL    https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/work/v1.2.1-feature-parity/nightcamp-helper.user.js
+// @downloadURL  https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/work/v1.2.1-feature-parity/nightcamp-helper.user.js
 // @grant        unsafeWindow
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -804,8 +804,8 @@
 
         if (chEl) chEl.textContent = `CH: ${data.chId}`;
         const durabilityEl = document.getElementById('nch-status');
-        // Durability warning is handled by the temporary test-mode status below; avoid restoring the old blocking-sounding message.
-        else if (durabilityEl && data.needRepair) setStatus(`⚠️ อาวุธเหลือ ${data.minDurPct}% (เกณฑ์ ${STATE.minDurPct}%)`);
+        // Durability-unavailable warning is intentionally suppressed during temporary test mode.
+        if (durabilityEl && data.durabilityKnown && data.needRepair) setStatus(`⚠️ อาวุธเหลือ ${data.minDurPct}% (เกณฑ์ ${STATE.minDurPct}%)`);
         if (curMapEl) curMapEl.textContent = data.mapName || 'ไม่พบชื่อแมพ';
         if (plEl) plEl.textContent = data.playerCount;
         if (potEl) potEl.textContent = data.potRed;
