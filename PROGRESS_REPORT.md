@@ -209,3 +209,11 @@
 - This is a diagnostics correction only. It does not prove the underlying sale action works. The sale flow still needs live-game evidence before claiming success.
 - v1.3.3 already changed the sell-all activation to `realClick(sellAllButton)`; that behavior is not yet confirmed in live gameplay.
 - Do not merge to main. Test only on `work/v1.2.1-feature-parity`.
+
+
+## 2026-12-13 — v1.3.5 ปรับระยะเข้าหาลุงโกโก้
+- ปรับ `NC.Travel.go` target radius จาก `NC.Shop.talk - 20` (ประมาณ 220) เหลือ `28` หน่วย เพื่อให้ตัวละครเดินเข้าใกล้ NPC มากกว่าเดิมอย่างชัดเจน
+- ยังคงใช้พิกัด `NC.Shop.npc` ที่อ่านจากเกม ไม่กำหนดพิกัด NPC เอง
+- เพิ่ม static regression assertion ตรวจ `r: 28` และอัปเดตเลขเวอร์ชันเป็น 1.3.5
+- เป็นการปรับระยะเดินเท่านั้น ยังไม่ใช่การยืนยันว่าคลิกคุย NPC/ขายวัสดุสำเร็จในเกมจริง
+- `main` ไม่ถูกแก้; ทำงานเฉพาะ `work/v1.2.1-feature-parity`.
