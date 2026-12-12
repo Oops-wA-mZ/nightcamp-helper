@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const source = readFileSync(new URL('../nightcamp-helper.user.js', import.meta.url), 'utf8');
-assert.match(source, /@version\s+1.3.0/);
+assert.match(source, /@version\s+1.3.1/);
 assert.match(source, /@grant\s+GM_getValue/);
 assert.match(source, /@grant\s+GM_setValue/);
 assert.match(source, /@grant\s+GM_xmlhttpRequest/);
@@ -55,7 +55,7 @@ assert.match(source, /Do not dash during ordinary farming/);
 assert.match(source, /distant-loot target\/distance signal/);
 assert.match(source, /key: 'Shift', code: 'ShiftLeft'/);
 assert.match(source, /now - STATE\.lastDashTime < 3000/);
-assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.0'/);
+assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.1'/);
 
 
 assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
@@ -83,5 +83,11 @@ assert.match(source, /coinsAfter > coinsBefore \|\| matsAfter < matsBefore/);
 assert.match(source, /Always visit Coco on a camp return/);
 assert.match(source, /const purchased = await visitUncleCocoAndBuy\(needRed, needBlue\)/);
 assert.doesNotMatch(source, /data-sellg|data-sellk/);
+
+
+assert.match(source, /Match the 1\.5s helper poll/);
+assert.match(source, /now - STATE\.lastDashTime < 1500/);
+assert.match(source, /maybeDashWhileFarming\(data\);/);
+assert.match(source, /whether the dropped item is nearby or far away/);
 
 console.log('Static security checks passed.');
