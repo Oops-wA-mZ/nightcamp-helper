@@ -273,3 +273,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Purchases are serialized because the game rejects a second transaction while `shopBuy` is pending. Each batch is capped at the API limit of 100 and the helper waits for the authoritative inventory total to increase by the requested amount before sending the next batch.
 - A `true` return from `Shop.buy` is treated only as request acceptance, not purchase success. If inventory does not confirm within 30 seconds, the helper stops without retrying to prevent duplicate purchases and does not return to farming.
 - Bumped userscript version to 1.2.5. Static review only; actual server acknowledgement and inventory update still require in-game confirmation. `main` untouched; PRs not merged.
+
+
+## 2026-12-13 — One-click shop confirmation after game update (v1.2.6)
+- User confirmed the updated game no longer uses the former two-step OK + confirm flow; purchase now requires only one final confirmation click.
+- Live DOM evidence identifies the purchase confirmation control as the visible, enabled `button[data-cgo="1"]` with exact text `ยืนยันซื้อ`.
+- v1.2.6 waits for exactly one matching visible confirmation button after `NC.Shop.buy()`, clicks it once, then waits for the authoritative potion inventory increase before continuing. It stops safely if the button is missing or ambiguous and never retries a purchase automatically.
+- Bumped userscript metadata and visible version labels to 1.2.6. Static review only; in-game purchase and server inventory update still require user verification. Branch `work/v1.2.1-feature-parity` only; `main` untouched and PRs not merged.
