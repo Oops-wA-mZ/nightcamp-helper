@@ -14,6 +14,11 @@ assert.match(source, /result\?\.ok !== true/);
 assert.match(source, /runRoutine\(\)\.catch/);
 assert.match(source, /hopVerified/);
 assert.match(source, /position: fixed; top: 85px/);
+assert.match(source, /function ensureCollapseControls\(ui\)/);
+assert.match(source, /nch-mini/);
+assert.match(source, /nc_helper_ui_collapsed/);
+assert.match(source, /⚡ ถึงแมพฟาร์มแล้ว — กำลังเปิด Auto ทันที/);
+assert.doesNotMatch(source, /const issued = await warpToMap\(returnMap, null\);\s*await sleep\(4500\)/);
 assert.match(source, /NC\.MapWin\.kit/);
 assert.match(source, /kit\.warpOf\(resolvedCode\)/);
 assert.match(source, /kit\.warpTo\(resolvedCode\)/);
@@ -49,7 +54,7 @@ assert.match(source, /Do not dash during ordinary farming/);
 assert.match(source, /distant-loot target\/distance signal/);
 assert.match(source, /key: 'Shift', code: 'ShiftLeft'/);
 assert.match(source, /now - STATE\.lastDashTime < 3000/);
-assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.2\.8'/);
+assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.2\.9'/);
 
 
 assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
