@@ -1,0 +1,519 @@
+// ==UserScript==
+// @name         Night Camp Smart Assistant
+// @namespace    http://tampermonkey.net/
+// @version      1.1.1
+// @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
+// @author       Oops-wA-mZ
+// @match        *://play.nightcamp.app/*
+// @match        *://*.nightcamp.app/*
+// @updateURL    https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/main/nightcamp-helper.user.js
+// @downloadURL  https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/main/nightcamp-helper.user.js
+// @grant        unsafeWindow
+// @run-at       document-idle
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    if (window.top !== window.self) return;
+
+    const win = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
+
+    const STATE = {
+        enabled: false,
+        targetMap: localStorage.getItem('nc_bot_map') || '',
+        maxPlayers: parseInt(localStorage.getItem('nc_bot_maxp') || '3', 10),
+        minPotRed: parseInt(localStorage.getItem('nc_bot_min_red') || '10', 10),
+        minPotBlue: parseInt(localStorage.getItem('nc_bot_min_blue') || '10', 10),
+        buyQtyRed: parseInt(localStorage.getItem('nc_bot_buy_red') || '50', 10),
+        buyQtyBlue: parseInt(localStorage.getItem('nc_bot_buy_blue') || '30', 10),
+        maxWeightPct: parseInt(localStorage.getItem('nc_bot_max_wt') || '85', 10),
+        tgToken: localStorage.getItem('nc_tg_token') || '',
+        tgChatId: localStorage.getItem('nc_tg_chatid') || '',
+        lastHopTime: 0,
+        busy: false,
+        statusText: 'รอกดเริ่มทำงาน'
+    };
+
+    // ================= สร้างกล่องควบคุม (Floating UI) =================
+    function ensureUI() {
+        if (!document.body) return;
+        if (document.getElementById('nc-helper-ui')) return;
+
+        const ui = document.createElement('div');
+        ui.id = 'nc-helper-ui';
+        ui.style.cssText = `
+            position: fixed; bottom: 135px; left: 14px; z-index: 2147483647;
+            background: rgba(18, 22, 28, 0.94); color: #f0f4f8;
+            border: 2px solid #4299e1; border-radius: 10px;
+            padding: 10px 12px; font-family: sans-serif; font-size: 12.5px;
+            width: 275px; box-shadow: 0 4px 15px rgba(0,0,0,0.75);
+            user-select: none; pointer-events: auto;
+        `;
+        ui.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #2c3545; padding-bottom:5px;">
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.1.1</strong>
+                <span id="nch-ch" style="font-size:11px; background:#2d3748; padding:2px 6px; border-radius:4px;">CH: -</span>
+            </div>
+            <div style="margin-bottom:6px; line-height:1.45;">
+                <div>🗺️ ปัจจุบัน: <b id="nch-curmap" style="color:#9ae6b4;">-</b></div>
+                <div>📍 เป้าหมาย: <b id="nch-map" style="color:#fbd38d;">${STATE.targetMap || 'ยังไม่บันทึก'}</b></div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span>🧪 ยา: <b id="nch-pots" style="color:#feb2b2;">0</b> / <b id="nch-sppots" style="color:#90cdf4;">0</b></span>
+                    <span>🎒 หนัก: <b id="nch-wt" style="color:#faf089;">0%</b></span>
+                </div>
+                <div>👥 คนในแมพ: <b id="nch-players">1</b> คน</div>
+                <div style="font-size:11.5px; color:#a0aec0; margin-top:2px;">สถานะ: <span id="nch-status">${STATE.statusText}</span></div>
+            </div>
+            <div style="display:flex; gap:5px; margin-bottom:6px;">
+                <button id="nch-setmap" style="flex:1; padding:4px; background:#3182ce; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">📌 จำแมพนี้</button>
+                <select id="nch-maxp" style="padding:4px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:4px; font-size:12px;">
+                    <option value="2" ${STATE.maxPlayers === 2 ? 'selected' : ''}>หนีเมื่อ > 2 คน</option>
+                    <option value="3" ${STATE.maxPlayers === 3 ? 'selected' : ''}>หนีเมื่อ > 3 คน</option>
+                    <option value="4" ${STATE.maxPlayers === 4 ? 'selected' : ''}>หนีเมื่อ > 4 คน</option>
+                    <option value="99" ${STATE.maxPlayers === 99 ? 'selected' : ''}>ไม่ย้าย CH</option>
+                </select>
+            </div>
+            <details style="margin-bottom:6px; background:#1a202c; padding:5px 7px; border-radius:5px; border:1px solid #2d3748;">
+                <summary style="cursor:pointer; font-size:12px; color:#fbd38d;">⚙️ ตั้งค่ายา & น้ำหนักกระเป๋า</summary>
+                <div style="margin-top:6px; display:grid; grid-template-columns: 1fr 1fr; gap:5px; font-size:11.5px;">
+                    <div>
+                        <label>กลับเมื่อยาแดง <</label>
+                        <input id="nch-min-red" type="number" value="${STATE.minPotRed}" style="width:100%; box-sizing:border-box; padding:3px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:3px;">
+                    </div>
+                    <div>
+                        <label>ซื้อยาแดง (ขวด)</label>
+                        <input id="nch-buy-red" type="number" value="${STATE.buyQtyRed}" style="width:100%; box-sizing:border-box; padding:3px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:3px;">
+                    </div>
+                    <div>
+                        <label>กลับเมื่อยาฟ้า <</label>
+                        <input id="nch-min-blue" type="number" value="${STATE.minPotBlue}" style="width:100%; box-sizing:border-box; padding:3px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:3px;">
+                    </div>
+                    <div>
+                        <label>ซื้อยาฟ้า (ขวด)</label>
+                        <input id="nch-buy-blue" type="number" value="${STATE.buyQtyBlue}" style="width:100%; box-sizing:border-box; padding:3px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:3px;">
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <label>กลับค่ายเมื่อน้ำหนักเกิน (%)</label>
+                        <input id="nch-max-wt" type="number" value="${STATE.maxWeightPct}" style="width:100%; box-sizing:border-box; padding:3px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:3px;">
+                    </div>
+                    <button id="nch-cfg-save" style="grid-column: span 2; padding:4px; background:#2b6cb0; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:11.5px;">💾 บันทึกค่าตั้งค่ายา</button>
+                </div>
+            </details>
+            <details style="margin-bottom:7px; background:#1a202c; padding:5px 7px; border-radius:5px; border:1px solid #2d3748;">
+                <summary style="cursor:pointer; font-size:12px; color:#90cdf4;">🔔 ตั้งค่าแจ้งเตือน Telegram</summary>
+                <div style="margin-top:6px; display:flex; flex-direction:column; gap:5px;">
+                    <input id="nch-tg-token" type="password" placeholder="ใส่ Bot Token" value="${STATE.tgToken}" style="padding:4px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:4px; font-size:12px;">
+                    <input id="nch-tg-chat" type="text" placeholder="ใส่ Chat ID" value="${STATE.tgChatId}" style="padding:4px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:4px; font-size:12px;">
+                    <button id="nch-tg-save" style="padding:4px; background:#319795; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">💾 บันทึก & ทดสอบส่งข้อความ</button>
+                </div>
+            </details>
+            <button id="nch-toggle" style="width:100%; padding:7px; font-weight:bold; background:${STATE.enabled ? '#e53e3e' : '#38a169'}; color:#fff; border:none; border-radius:5px; cursor:pointer;">
+                ${STATE.enabled ? '⏹ หยุดระบบผู้ช่วย' : '▶ เริ่มระบบผู้ช่วย'}
+            </button>
+        `;
+        document.body.appendChild(ui);
+        bindUIEvents();
+    }
+
+    function bindUIEvents() {
+        const setMapBtn = document.getElementById('nch-setmap');
+        if (setMapBtn) {
+            setMapBtn.addEventListener('click', () => {
+                const data = getGameData();
+                if (data.mapName) {
+                    STATE.targetMap = data.mapName;
+                    localStorage.setItem('nc_bot_map', data.mapName);
+                    const mapEl = document.getElementById('nch-map');
+                    if (mapEl) mapEl.textContent = data.mapName;
+                    setStatus(`📌 บันทึกแมพ "${data.mapName}" แล้ว`);
+                } else {
+                    setStatus('⚠️ ยังไม่เห็นชื่อแมพ');
+                }
+            });
+        }
+
+        const maxpSel = document.getElementById('nch-maxp');
+        if (maxpSel) {
+            maxpSel.addEventListener('change', (e) => {
+                STATE.maxPlayers = parseInt(e.target.value, 10);
+                localStorage.setItem('nc_bot_maxp', STATE.maxPlayers);
+            });
+        }
+
+        const cfgSaveBtn = document.getElementById('nch-cfg-save');
+        if (cfgSaveBtn) {
+            cfgSaveBtn.addEventListener('click', () => {
+                STATE.minPotRed = parseInt(document.getElementById('nch-min-red').value, 10) || 10;
+                STATE.buyQtyRed = parseInt(document.getElementById('nch-buy-red').value, 10) || 50;
+                STATE.minPotBlue = parseInt(document.getElementById('nch-min-blue').value, 10) || 10;
+                STATE.buyQtyBlue = parseInt(document.getElementById('nch-buy-blue').value, 10) || 30;
+                STATE.maxWeightPct = parseInt(document.getElementById('nch-max-wt').value, 10) || 85;
+                localStorage.setItem('nc_bot_min_red', STATE.minPotRed);
+                localStorage.setItem('nc_bot_buy_red', STATE.buyQtyRed);
+                localStorage.setItem('nc_bot_min_blue', STATE.minPotBlue);
+                localStorage.setItem('nc_bot_buy_blue', STATE.buyQtyBlue);
+                localStorage.setItem('nc_bot_max_wt', STATE.maxWeightPct);
+                setStatus('💾 บันทึกตั้งค่ายาและน้ำหนักแล้ว');
+            });
+        }
+
+        const tgSaveBtn = document.getElementById('nch-tg-save');
+        if (tgSaveBtn) {
+            tgSaveBtn.addEventListener('click', () => {
+                STATE.tgToken = document.getElementById('nch-tg-token').value.trim();
+                STATE.tgChatId = document.getElementById('nch-tg-chat').value.trim();
+                localStorage.setItem('nc_tg_token', STATE.tgToken);
+                localStorage.setItem('nc_tg_chatid', STATE.tgChatId);
+                sendTelegram('✅ เชื่อมต่อระบบแจ้งเตือน Night Camp Helper v1.1.1 สำเร็จ!');
+                setStatus('💾 บันทึก Telegram และส่งทดสอบแล้ว');
+            });
+        }
+
+        const toggleBtn = document.getElementById('nch-toggle');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', (e) => {
+                STATE.enabled = !STATE.enabled;
+                if (STATE.enabled) {
+                    const data = getGameData();
+                    if ((!STATE.targetMap || STATE.targetMap.includes('เวอร์ชัน')) && data.mapName && !data.isAtCamp) {
+                        STATE.targetMap = data.mapName;
+                        localStorage.setItem('nc_bot_map', data.mapName);
+                        const mapEl = document.getElementById('nch-map');
+                        if (mapEl) mapEl.textContent = data.mapName;
+                    }
+                    e.target.textContent = '⏹ หยุดระบบผู้ช่วย';
+                    e.target.style.background = '#e53e3e';
+                    setStatus('เริ่มทำงาน...');
+                    triggerAutoOnce();
+                } else {
+                    e.target.textContent = '▶ เริ่มระบบผู้ช่วย';
+                    e.target.style.background = '#38a169';
+                    setStatus('หยุดทำงานชั่วคราว');
+                }
+            });
+        }
+    }
+
+    function sendTelegram(msg) {
+        if (!STATE.tgToken || !STATE.tgChatId) return;
+        const url = `https://api.telegram.org/bot${STATE.tgToken}/sendMessage`;
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: STATE.tgChatId, text: `⛺ [Night Camp]\n${msg}` })
+        }).catch(() => {});
+    }
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const setStatus = txt => {
+        STATE.statusText = txt;
+        const el = document.getElementById('nch-status');
+        if (el) el.textContent = txt;
+    };
+
+    function playBeep() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, ctx.currentTime);
+            osc.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.3);
+        } catch (e) {}
+    }
+
+    function realClick(el) {
+        if (!el) return;
+        const opts = { bubbles: true, cancelable: true, view: win };
+        el.dispatchEvent(new PointerEvent('pointerdown', opts));
+        el.dispatchEvent(new MouseEvent('mousedown', opts));
+        el.dispatchEvent(new PointerEvent('pointerup', opts));
+        el.dispatchEvent(new MouseEvent('mouseup', opts));
+        el.click();
+    }
+
+    function triggerAutoOnce() {
+        const afBtn = document.getElementById('af-onoff');
+        const mbAuto = document.getElementById('mb-auto');
+        if (afBtn) realClick(afBtn);
+        else if (mbAuto) realClick(mbAuto);
+    }
+
+    // ================= อ่านข้อมูลจริงจาก NC.game.player & DOM =================
+    function getGameData() {
+        const NC = win.NC || {};
+        const G = NC.game || {};
+        const P = G.player || {};
+        const isReady = Boolean(P && typeof P.lv === 'number' && P.lv > 0);
+
+        let chId = '-';
+        let mapName = '';
+
+        const chBtn = document.querySelector('.chb');
+        if (chBtn) {
+            const m = (chBtn.innerText || '').match(/CH\s*(\d+)/i);
+            if (m) chId = m[1];
+            if (chBtn.parentElement) {
+                const fullText = chBtn.parentElement.innerText || '';
+                const cleaned = fullText.replace(/CH\s*\d+/gi, '').trim();
+                if (cleaned && !cleaned.includes('เวอร์ชัน')) mapName = cleaned;
+            }
+        }
+        if (!mapName) {
+            const mwWhere = document.getElementById('mw-where');
+            if (mwWhere && mwWhere.innerText) {
+                mapName = mwWhere.innerText.replace('ตอนนี้อยู่ที่', '').trim();
+            }
+        }
+
+        const isAtCamp = G.mapId === 'camp' || mapName.includes('ค่ายกลางป่า') || mapName === 'ค่าย';
+
+        let potRed = 0;
+        let potBlue = 0;
+        if (isReady) {
+            potRed = (P.potions || 0) + (P.potionsM || 0) + (P.potionsL || 0);
+            potBlue = (P.spPotions || 0) + (P.spPotionsM || 0) + (P.spPotionsL || 0);
+        }
+
+        let weightPct = 0;
+        if (isReady && P.load && typeof P.load.w === 'number' && P.load.cap > 0) {
+            weightPct = Math.round((P.load.w / P.load.cap) * 100);
+        } else if (NC.Weight && typeof NC.Weight.of === 'function' && isReady) {
+            try {
+                const wInfo = NC.Weight.of(P);
+                if (wInfo && typeof wInfo.pct === 'number') weightPct = wInfo.pct;
+            } catch (e) {}
+        }
+        if (!weightPct) {
+            const wtEl = document.getElementById('iv-weight-t');
+            if (wtEl && wtEl.innerText) {
+                const wm = wtEl.innerText.match(/\((\d+)%\)/);
+                if (wm) weightPct = parseInt(wm[1], 10);
+            }
+        }
+
+        const goHomeBtn = document.getElementById('p3f-go');
+        const fallWin = document.getElementById('p3fall');
+        const isDead = Boolean(
+            (P.dead > 0) ||
+            (goHomeBtn && goHomeBtn.offsetParent !== null) ||
+            (fallWin && getComputedStyle(fallWin).display !== 'none' && getComputedStyle(fallWin).visibility !== 'hidden')
+        );
+
+        let playerCount = 1;
+        try {
+            if (NC.Net && Array.isArray(NC.Net.remotes)) {
+                playerCount = NC.Net.remotes.length + 1;
+            } else if (NC.Online && NC.Online.remotes) {
+                playerCount = Object.keys(NC.Online.remotes).length + 1;
+            }
+        } catch (e) {}
+
+        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct };
+    }
+
+    // ================= ฟังก์ชันวาร์ปไปแมพที่ต้องการ =================
+    async function warpToMap(targetKeyword, mapCode) {
+        const NC = win.NC || {};
+        if (NC.Maps && typeof NC.Maps.go === 'function' && NC.game && mapCode) {
+            try {
+                NC.Maps.go(NC.game, mapCode);
+                return;
+            } catch (e) {}
+        }
+
+        const mapWin = document.getElementById('mapwin');
+        if (mapWin && getComputedStyle(mapWin).display === 'none') {
+            const mapBtn = Array.from(document.querySelectorAll('button, div, span')).find(el => el.innerText && el.innerText.trim() === 'แผนที่');
+            if (mapBtn) realClick(mapBtn);
+            await sleep(1000);
+        }
+        const pin = Array.from(document.querySelectorAll('.mw-pin, [data-map], button')).find(el =>
+            (el.innerText && el.innerText.includes(targetKeyword)) ||
+            (mapCode && el.getAttribute('data-map') === mapCode) ||
+            (el.getAttribute('data-map') && el.getAttribute('data-map').includes(targetKeyword))
+        );
+        if (pin) realClick(pin);
+        else if (typeof NC.mapGo === 'function') NC.mapGo(targetKeyword);
+    }
+
+    // ================= ฟังก์ชันเดินไปหาลุงโกโก้ & ซื้อยาตามจำนวนที่ตั้งไว้ =================
+    async function visitUncleCocoAndBuy(needRed, needBlue) {
+        const NC = win.NC || {};
+        setStatus('🏃 กำลังวิ่งไปหาร้านลุงโกโก้...');
+
+        if (NC.QUI && typeof NC.QUI.press === 'function') {
+            NC.QUI.press('wc:coco:go');
+        } else if (NC.Shop && typeof NC.Shop.called === 'function' && NC.game) {
+            NC.Shop.called(NC.game);
+        } else if (NC.Vend && typeof NC.Vend.walkToCamp === 'function' && NC.game) {
+            NC.Vend.walkToCamp(NC.game);
+        }
+
+        let shopWin = null;
+        for (let i = 0; i < 24; i++) {
+            await sleep(500);
+            const coco = document.getElementById('qu-bcoco');
+            if (coco && coco.offsetParent !== null) {
+                shopWin = coco;
+                break;
+            }
+        }
+
+        if (!shopWin) {
+            setStatus('⚠️ เดินไม่ถึงร้านลุงโกโก้ ข้ามไปวาร์ปกลับ...');
+            return;
+        }
+
+        setStatus(`🧪 ถึงร้านแล้ว! กำลังซื้อยาแดง ${needRed} / ยาฟ้า ${needBlue}...`);
+        if (NC.Shop && typeof NC.Shop.buy === 'function' && NC.game) {
+            if (needRed > 0) NC.Shop.buy(NC.game, 'potion', needRed);
+            await sleep(600);
+            if (needBlue > 0) NC.Shop.buy(NC.game, 'sppotion', needBlue);
+            await sleep(600);
+        } else {
+            const addRed = shopWin.querySelector('[data-cart="red"]');
+            const addBlue = shopWin.querySelector('[data-cart="blue"]');
+            if (addRed && needRed > 0) {
+                const clicks = Math.ceil(needRed / 10);
+                for (let c = 0; c < clicks; c++) { realClick(addRed); await sleep(100); }
+            }
+            if (addBlue && needBlue > 0) {
+                const clicks = Math.ceil(needBlue / 10);
+                for (let c = 0; c < clicks; c++) { realClick(addBlue); await sleep(100); }
+            }
+            await sleep(400);
+            const buyBtn = shopWin.querySelector('[data-cgo="1"]');
+            if (buyBtn && !buyBtn.disabled) realClick(buyBtn);
+            await sleep(800);
+        }
+    }
+
+    // ================= ลำดับการทำงานอัตโนมัติ =================
+    async function runRoutine() {
+        ensureUI();
+        const data = getGameData();
+
+        const chEl = document.getElementById('nch-ch');
+        const curMapEl = document.getElementById('nch-curmap');
+        const plEl = document.getElementById('nch-players');
+        const potEl = document.getElementById('nch-pots');
+        const spEl = document.getElementById('nch-sppots');
+        const wtEl = document.getElementById('nch-wt');
+
+        if (chEl) chEl.textContent = `CH: ${data.chId}`;
+        if (curMapEl) curMapEl.textContent = data.mapName || 'ไม่พบชื่อแมพ';
+        if (plEl) plEl.textContent = data.playerCount;
+        if (potEl) potEl.textContent = data.potRed;
+        if (spEl) spEl.textContent = data.potBlue;
+        if (wtEl) wtEl.textContent = `${data.weightPct}%`;
+
+        if (!STATE.enabled || STATE.busy) return;
+
+        // 1. เช็กสถานะตัวละครหมดแรง (ตาย)
+        if (data.isDead) {
+            STATE.busy = true;
+            setStatus('💀 ตัวละครหมดแรง! กำลังแจ้งเตือนและกดกลับค่าย...');
+            playBeep();
+            sendTelegram(`💀 ตัวละครหมดแรงที่แมพ "${data.mapName || 'ไม่ทราบชื่อ'}" (CH ${data.chId}) กำลังกลับค่าย...`);
+            await sleep(1500);
+            if (data.goHomeBtn) realClick(data.goHomeBtn);
+            await sleep(4000);
+            STATE.busy = false;
+            return;
+        }
+
+        // 2. เช็กเงื่อนไขยาหมด (รวมถึงเป็น 0) หรือ น้ำหนักเกิน ขณะอยู่ที่แมพฟาร์ม -> วาร์ปกลับค่าย
+        if (data.isReady && !data.isAtCamp && STATE.targetMap && data.mapName === STATE.targetMap) {
+            const lowRed = data.potRed < STATE.minPotRed;
+            const lowBlue = data.potBlue < STATE.minPotBlue;
+            const overWeight = data.weightPct >= STATE.maxWeightPct;
+
+            if (lowRed || lowBlue || overWeight) {
+                STATE.busy = true;
+                const reason = overWeight ? `น้ำหนักเกิน (${data.weightPct}%)` : `ยาเหลือน้อย (แดง ${data.potRed} / ฟ้า ${data.potBlue})`;
+                setStatus(`📦 ${reason} กำลังวาร์ปกลับค่าย...`);
+                sendTelegram(`📦 ${reason} กำลังวาร์ปกลับค่ายเพื่อจัดการของและเติมยา`);
+
+                await warpToMap('ค่ายกลางป่า', 'camp');
+                await sleep(4500);
+                STATE.busy = false;
+                return;
+            }
+        }
+
+        // 3. ถ้าอยู่ที่ค่ายกลางป่า -> ซ่อมของ + วิ่งไปหาลุงโกโก้ซื้อยา + วาร์ปกลับแมพเดิม
+        if (data.isAtCamp && STATE.targetMap && !STATE.targetMap.includes('ค่ายกลางป่า') && !STATE.targetMap.includes('เวอร์ชัน')) {
+            STATE.busy = true;
+
+            setStatus('🔨 กำลังซ่อมอุปกรณ์...');
+            const repairTab = Array.from(document.querySelectorAll('.cg-ph, button, span')).find(el => el.innerText.trim() === 'ซ่อมของ');
+            if (win.NC && win.NC.CraftGo && typeof win.NC.CraftGo.open === 'function') {
+                win.NC.CraftGo.open('repair');
+            } else if (repairTab) {
+                realClick(repairTab);
+            }
+            await sleep(1000);
+            const repairAll = document.getElementById('cg-all');
+            if (repairAll) realClick(repairAll);
+            await sleep(800);
+            const cgClose = document.getElementById('cg-close');
+            if (cgClose) realClick(cgClose);
+            await sleep(600);
+
+            const needRed = Math.max(0, STATE.buyQtyRed - data.potRed);
+            const needBlue = Math.max(0, STATE.buyQtyBlue - data.potBlue);
+            if (needRed > 0 || needBlue > 0) {
+                await visitUncleCocoAndBuy(needRed, needBlue);
+            }
+
+            setStatus(`🚀 กำลังวาร์ปกลับ "${STATE.targetMap}"...`);
+            await warpToMap(STATE.targetMap, null);
+
+            await sleep(4500);
+            triggerAutoOnce();
+            STATE.busy = false;
+            return;
+        }
+
+        // 4. ถ้าอยู่แมพฟาร์ม -> เช็กจำนวนคนเพื่อย้าย CH
+        if (data.mapName === STATE.targetMap && STATE.maxPlayers < 99) {
+            const now = Date.now();
+            const canHop = (now - STATE.lastHopTime) > 305000;
+
+            if (data.playerCount > STATE.maxPlayers) {
+                if (canHop) {
+                    STATE.busy = true;
+                    setStatus(`🏃 คนเกิน (${data.playerCount} คน) กำลังย้าย CH...`);
+                    const chBadge = document.querySelector('.chb');
+                    if (chBadge) realClick(chBadge);
+                    await sleep(1000);
+                    const chItems = Array.from(document.querySelectorAll('#chw-list button, #chw-list .chw-row'));
+                    const targetCh = chItems.find(el => !el.classList.contains('on') && !el.classList.contains('cur'));
+                    if (targetCh) {
+                        realClick(targetCh);
+                        STATE.lastHopTime = Date.now();
+                        sendTelegram(`🏃 พบผู้เล่น ${data.playerCount} คนในแมพ "${data.mapName}" สลับแชนแนลใหม่แล้ว`);
+                    }
+                    await sleep(1000);
+                    const closeCh = document.getElementById('chw-x');
+                    if (closeCh) realClick(closeCh);
+                    await sleep(3500);
+                    triggerAutoOnce();
+                    STATE.busy = false;
+                    return;
+                } else {
+                    const waitSec = Math.ceil((305000 - (now - STATE.lastHopTime)) / 1000);
+                    setStatus(`⏳ คนเยอะ รอคูลดาวน์ย้าย CH (${waitSec} วิ)`);
+                    return;
+                }
+            }
+        }
+
+        setStatus('✅ กำลังเฝ้าระวังต่อเนื่อง...');
+    }
+
+    setInterval(runRoutine, 1500);
+})();
