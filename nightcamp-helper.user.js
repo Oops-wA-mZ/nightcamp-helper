@@ -535,8 +535,8 @@
         }
 
         if (!shopWin) {
-            setStatus('⚠️ เดินไม่ถึงร้านลุงโกโก้ ข้ามไปวาร์ปกลับ...');
-            return;
+            setStatus('⚠️ ไม่พบหน้าร้านลุงโกโก้หลังสั่งเดินทาง — ยกเลิกขั้นตอนซื้อยาและไม่รายงานว่าสำเร็จ');
+            return false;
         }
 
         setStatus(`🧪 ถึงร้านแล้ว! กำลังซื้อยาแดง ${needRed} / ยาฟ้า ${needBlue}...`);
@@ -626,10 +626,10 @@
 
         if (!STATE.enabled || STATE.busy) return;
 
+        // Unknown durability must not disable emergency return or potion management.
+        // Repair remains conditional on a positively detected low-durability state.
         if (!data.durabilityKnown) {
-            setStatus('⛔ หยุดอัตโนมัติ: ยังยืนยันค่าความทนทานอาวุธไม่ได้ เพื่อป้องกันการฟาร์มต่อโดยไม่ตรวจพบอาวุธใกล้พัง');
-            STATE.enabled = false;
-            return;
+            setStatus('⚠️ อ่านค่าความทนทานไม่ได้ — ข้ามการตัดสินใจเรื่องซ่อม แต่ยังตรวจยา/น้ำหนักและกลับค่ายได้');
         }
 
         // 1. เช็กสถานะตัวละครหมดแรง (ตาย)
