@@ -154,3 +154,13 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - Required next evidence: one read-only snapshot while a ground item is visible containing player coordinates, the drop object/DOM representation and coordinates, and the game's dash method/state. Prefer a narrow scan of known world collections and visible drop nodes rather than a broad dump.
 - Dash interval requested by user: 3 seconds (3000 ms minimum).
 - New diagnostic result 0003(7).txt confirms #af-onoff exists but has no aria-pressed, aria-label, or data-state; #mb-auto is absent. Therefore the current fail-closed Auto helper will not click the game Auto button. Need inspect the button's actual class/state transitions or game-side Auto state API before enabling it; do not weaken the guard by blindly toggling.
+
+
+## HUD usability update (2026-12-13)
+- Updated `nightcamp-helper.user.js` on the existing PR #2 branch.
+- HUD now uses a lighter translucent background with backdrop blur, can be dragged from its header, can be resized with the browser's native resize handle, and persists left/top/width/height in localStorage (`nc_helper_ui_bounds`).
+- Dragging is clamped so at least part of the window remains reachable within the viewport. Stored bounds are clamped on restore.
+- Source commit: `83b61e12a8f1134b8bbf3a59e1bb10e28f97368a`.
+- No live-game test or CI run has yet been performed for this commit.
+- Durability caveat remains: current extraction scans all equipped items, not a confirmed weapon-only slot/schema. Do not claim weapon-specific detection is fixed. Existing below-threshold return/repair path only works when the current extraction reports a known value; repair API and completion still need live verification.
+- Auto toggle remains fail-closed because the latest user diagnostic showed `#af-onoff` without a verified state attribute. Do not instruct the owner to expect automatic Auto activation until this is resolved.
