@@ -426,69 +426,59 @@
         return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, minDurPct, needRepair };
     }
 
-    // ================= ฟังก์ชันวาร์ปไปแมพที่ต้องการ =================
+    // ================= วาร์ปด้วย API จริงของเกม และยืนยัน mapId หลังสั่ง =================
     async function warpToMap(targetKeyword, mapCode) {
         const NC = win.NC || {};
         const G = NC.game || {};
         let resolvedCode = mapCode || '';
-        if (!resolvedCode && targetKeyword) {
-            if (/ค่ายกลางป่า|^ค่าย$/.test(targetKeyword)) resolvedCode = 'camp';
-            else if (NC.MAPS) {
+
+        if (!resolvedCode && targetKeyword && NC.MAPS) {
+            if (/ค่ายกลางป่า|^ค่าย$/.test(targetKeyword)) {
+                resolvedCode = 'camp';
+            } else {
                 const entry = Object.entries(NC.MAPS).find(([, item]) =>
-                    item && typeof item.name === 'string' && (item.name === targetKeyword || item.name.includes(targetKeyword))
+                    item && typeof item.name === 'string' &&
+                    (item.name === targetKeyword || item.name.includes(targetKeyword))
                 );
                 if (entry) resolvedCode = entry[0];
             }
         }
 
-        // Primary: open map window, select the target pin, then press its warp button.
-        if (resolvedCode) {
-            try {
-                if (NC.MapWin && typeof NC.MapWin.open === 'function') NC.MapWin.open();
-                else {
-                    const mapLauncher = document.querySelector('.sh');
-                    if (mapLauncher) realClick(mapLauncher);
-                }
-                await sleep(450);
-                if (NC.MapWin && typeof NC.MapWin.select === 'function') {
-                    try { NC.MapWin.select(resolvedCode); } catch (_) {}
-                }
-                const pin = Array.from(document.querySelectorAll('.mw-pin[data-map]'))
-                    .find(el => el.getAttribute('data-map') === String(resolvedCode));
-                if (pin) realClick(pin);
-                await sleep(350);
-                const warpButtons = Array.from(document.querySelectorAll('.mw-warp[data-warp], .mw-warp'));
-                const warpBtn = warpButtons.find(el =>
-                    (!el.getAttribute('data-warp') || el.getAttribute('data-warp') === String(resolvedCode)) &&
-                    !el.disabled && el.offsetParent !== null
-                );
-                if (warpBtn) {
-                    realClick(warpBtn);
-                    await sleep(350);
-                    const close = document.getElementById('mw-close');
-                    if (close) realClick(close);
-                    return true;
-                }
-                const close = document.getElementById('mw-close');
-                if (close) realClick(close);
-            } catch (error) {
-                console.warn('[Night Camp Helper] map UI warp failed:', error);
-            }
+        const mapInfo = resolvedCode && NC.MAPS && NC.MAPS[resolvedCode];
+        const kit = NC.MapWin && NC.MapWin.kit;
+        if (!mapInfo || !kit || typeof kit.warpOf !== 'function' || typeof kit.warpTo !== 'function') {
+            setStatus('⚠️ ไม่พบ API วาร์ปจริงของเกม หรือไม่รู้จักแผนที่เป้าหมาย');
+            return false;
         }
 
-        // Fallbacks are issued only when the direct map UI did not expose a usable warp button.
-        if (resolvedCode && NC.Maps && typeof NC.Maps.go === 'function') {
-            try { NC.Maps.go(G, resolvedCode); return true; } catch (_) {}
+        if (G.mapId === resolvedCode) return true;
+
+        let warpInfo;
+        try {
+            warpInfo = kit.warpOf(resolvedCode);
+        } catch (error) {
+            console.warn('[Night Camp Helper] warp eligibility check failed:', error);
+            return false;
         }
-        if (resolvedCode && NC.Travel && typeof NC.Travel.go === 'function') {
-            try {
-                const def = (NC.MAPS && NC.MAPS[resolvedCode]) || {};
-                const x = def.spawn && Number.isFinite(def.spawn.x) ? def.spawn.x : 500;
-                const y = def.spawn && Number.isFinite(def.spawn.y) ? def.spawn.y : 500;
-                NC.Travel.go(G, { map: resolvedCode, x, y, r: 150, name: targetKeyword || resolvedCode });
-                return true;
-            } catch (_) {}
+        if (!warpInfo || warpInfo.cost == null) {
+            setStatus('⚠️ เกมยังไม่อนุญาตให้วาร์ปไปแผนที่นี้ หรือยังไม่ได้รับราคาจากเซิร์ฟเวอร์');
+            return false;
         }
+
+        try {
+            kit.warpTo(resolvedCode);
+        } catch (error) {
+            console.warn('[Night Camp Helper] game warp API failed:', error);
+            setStatus('❌ เรียกคำสั่งวาร์ปของเกมไม่สำเร็จ');
+            return false;
+        }
+
+        for (let attempt = 0; attempt < 24; attempt++) {
+            await sleep(500);
+            if (NC.game && NC.game.mapId === resolvedCode) return true;
+        }
+
+        setStatus(`⚠️ ส่งคำสั่งวาร์ปไป "${mapInfo.name || resolvedCode}" แล้ว แต่ยังไม่พบการเปลี่ยน mapId`);
         return false;
     }
 
