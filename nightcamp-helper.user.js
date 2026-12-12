@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.3.8
+// @version      1.3.9
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -140,8 +140,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.8';
-            existingUI.dataset.nchVersion = '1.3.8';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.9';
+            existingUI.dataset.nchVersion = '1.3.9';
             ensureCollapseControls(existingUI);
             return;
         }
@@ -162,7 +162,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.8</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.9</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -859,9 +859,9 @@
         let sellAllButton = null;
         for (let attempt = 0; attempt < 20; attempt++) {
             await sleep(250);
-            const candidates = Array.from(document.querySelectorAll('button[data-sellall="1"]'))
+            const candidates = Array.from(document.querySelectorAll('[data-sellall]'))
                 .filter(button => button.offsetParent !== null && !button.disabled &&
-                    button.textContent.replace(/\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
+                    true);
             if (candidates.length === 1) { sellAllButton = candidates[0]; break; }
             if (candidates.length > 1) {
                 setStatus('⚠️ พบปุ่มขายวัสดุทั้งหมดหลายปุ่ม — หยุดเพื่อป้องกันทำรายการผิด');
@@ -873,12 +873,12 @@
             return false;
         }
 
-        const displayedMatch = sellAllButton.textContent.replace(/,/g, '').match(/(\d+)\s*$/);
-        if (!displayedMatch) {
-            setStatus('⚠️ อ่านมูลค่าปุ่มขายวัสดุไม่ได้ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
+        const displayedNumbers = sellAllButton.textContent.replace(/,/g, '').match(/\d+/g);
+        if (!displayedNumbers || !displayedNumbers.length) {
+            setStatus('⚠️ อ่านมูลค่าจากปุ่ม data-sellall ไม่ได้ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
             return false;
         }
-        const displayedValue = Number(displayedMatch[1]);
+        const displayedValue = Number(displayedNumbers[displayedNumbers.length - 1]);
         if (displayedValue > 0) {
             const player = NC.game.player;
             const coinsBefore = Number(player.coins) || 0;
@@ -887,22 +887,22 @@
             setStatus('💰 คลิกครั้งที่ 1 เพื่อเตรียมยืนยันการขายวัสดุ...');
             realClick(sellAllButton);
 
-            // shopClick() refreshes/rebuilds the shop DOM after arming. Re-query the
-            // live button (never reuse the stale node), verify the tab and amount,
-            // then perform the game's required second click immediately.
-            await sleep(80);
+            // shopClick() refreshes the shop after arming. Wait for the refreshed UI,
+            // then re-query the exact native data-sellall control and confirm its amount.
+            await sleep(250);
             const freshSellTabs = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
                 .filter(button => button.offsetParent !== null && !button.disabled);
-            const freshSellButtons = Array.from(document.querySelectorAll('button[data-sellall="1"]'))
+            const freshSellButtons = Array.from(document.querySelectorAll('[data-sellall]'))
                 .filter(button => button.offsetParent !== null && !button.disabled &&
-                    button.textContent.replace(/\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
+                    true);
             if (freshSellTabs.length !== 1 || !freshSellTabs[0].classList.contains('on') ||
                 freshSellButtons.length !== 1) {
                 setStatus('⚠️ เกมรีเฟรชหน้าขายหลังคลิกแรก แต่ตรวจปุ่มยืนยันครั้งที่สองไม่ได้ — หยุดโดยไม่คลิกซ้ำ');
                 return false;
             }
-            const freshMatch = freshSellButtons[0].textContent.replace(/,/g, '').match(/(\d+)\s*$/);
-            if (!freshMatch || Number(freshMatch[1]) !== displayedValue) {
+            const freshNumbers = freshSellButtons[0].textContent.replace(/,/g, '').match(/\d+/g);
+            if (!freshNumbers || !freshNumbers.length ||
+                Number(freshNumbers[freshNumbers.length - 1]) !== displayedValue) {
                 setStatus('⚠️ มูลค่าขายเปลี่ยนหลังคลิกแรก — หยุดเพื่อป้องกันขายผิดรายการ');
                 return false;
             }
@@ -1082,7 +1082,7 @@
         }
     }
 
-    // v1.3.8 hotfix: dash is deliberately disabled until the game's genuine dash-start
+    // v1.3.9 hotfix: dash is deliberately disabled until the game's genuine dash-start
     // path and target-direction semantics are verified. Never synthesize Shift.
     function maybeDashWhileFarming() {
         return false;
