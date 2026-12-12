@@ -1,0 +1,61 @@
+# Project Handoff — Night Camp Helper
+
+Last updated: 2026-12-12
+Repository: https://github.com/Oops-wA-mZ/nightcamp-helper
+Active work branch: `work/v1.2.1-feature-parity`
+Active review: https://github.com/Oops-wA-mZ/nightcamp-helper/pull/2
+Previous stacked review: https://github.com/Oops-wA-mZ/nightcamp-helper/pull/1
+
+## Rules for continuing work
+- Continue from PR #2 branch `work/v1.2.1-feature-parity`; do not start over from `main`.
+- Do not merge PR #1 or #2, and do not push changes to `main`, unless the owner explicitly asks.
+- The owner expects the assistant to convert supplied .txt specifications into appropriate project files, inspect code for defects in every submitted batch, and perform the implementation. Do not ask the owner to write code.
+- Minimize live-game scans. Reuse confirmed findings below; request only the smallest read-only diagnostic needed for an unresolved issue.
+- Never claim runtime behavior is verified when only static checks passed.
+- Do not expose or commit Telegram bot tokens, credentials, or other secrets.
+
+## Current GitHub state
+- PR #1: open, draft; `work/v1.2.0-security-hardening` -> `main`.
+- PR #2: open, draft; `work/v1.2.1-feature-parity` -> `work/v1.2.0-security-hardening`.
+- Latest PR #2 branch commit: `aa01b0699c158f6446307d4cf3924e7ba900c8f9`.
+- Previous implementation commit: `97cc819471e2e05d1f04105c4e5b050313d36c60`.
+- GitHub Actions run #22 for latest commit completed successfully. Job `syntax-and-security`: userscript syntax check and static security checks both passed.
+- Neither PR is merged. `main` has not been changed by this work.
+
+## Confirmed live-game findings (read-only inspection)
+The owner ran diagnostics in the browser DevTools Console on https://play.nightcamp.app/.
+
+1. `window.NC` exists. `NC.MapWin`, `NC.Maps`, `NC.Travel`, and `NC.CraftGo` are objects.
+2. Opening the in-game map window reveals 50 `.mw-pin[data-map]` elements. There are zero `.mw-warp[data-warp]` elements.
+3. `NC.MapWin` exposes keys including `select`, `open`, `render`, `pins`, and `kit`.
+4. `NC.Maps` exposes `go`, `enter`, etc.; `NC.Travel` exposes `go`, `target`, `path`, etc. Do not assume these are direct warp APIs.
+5. `NC.MapWin.pins()` returns a plain Object, not an Array. Its keys include `camp`, `farm`, `farm2`, `cornmaze`, `pens`, `homefarm`, `meadow`, `woods`, `marsh`, etc. Do not call `.slice()` on its return value.
+6. `NC.MapWin.kit` exposes `warpOf`, `warpTo`, and `walkTo`.
+7. The observed `warpOf(id)` implementation checks current map, map existence, discovered-map eligibility, and obtains warp cost from online/server state or the warp tab.
+8. The observed `warpTo(id)` implementation checks eligibility, dead state, and available coins, then calls `NC.Econ.warp(g, id)`. It does not return a documented success value.
+9. This confirms the in-game warp API. Do not search for `.mw-warp` or use speculative `NC.Maps.go` / `NC.Travel.go` fallbacks for instant warp.
+
+## Changes already made in PR #2
+- Replaced the incorrect DOM-based `.mw-warp` search and speculative travel fallbacks in `warpToMap`.
+- The helper now resolves the destination through `NC.MAPS`, checks `NC.MapWin.kit.warpOf(id)`, calls `NC.MapWin.kit.warpTo(id)`, and waits for `NC.game.mapId` to equal the target before returning success.
+- If eligibility/cost is unavailable or the map does not change within the wait window, the helper returns false and reports that it could not verify the transition.
+- Updated static tests to assert use of the confirmed API and absence of `.mw-warp`.
+- Latest workflow passed; this is static validation only, not a live in-game warp test.
+
+## Important caveats / outstanding work
+- The updated warp code has NOT yet been exercised in a live game session. It needs one controlled test to confirm the mapId transition is observed and that the game API call is compatible with the helper's call context.
+- The durability data extraction in `getGameData()` (`P.equip/equipped/gear`, `dur/durability`, `maxDur/maxDurability`) is speculative and unverified against actual player data.
+- Both repair layers are speculative. `NC.CraftGo.open('repair')`, `#cg-all`, forge selectors, NPC discovery, and repair completion checks need verification before calling the repair feature reliable.
+- UI requirements still need audit against the original v1.1.1 source/spec: minimized circular dot/button, drag and persisted panel position, viewport boundary behavior, Uncle Coco travel/purchase flow, exact repair threshold behavior, and complete Pre-Flight behavior.
+- The existing static tests mainly check source patterns. Passing them does not prove game DOM/API behavior.
+- The README previously described warp as `MapWin/.mw-pin/.mw-warp` with fallbacks. That statement is obsolete; the corrected description must refer to `NC.MapWin.kit.warpOf/warpTo` and mapId verification.
+
+## Recommended next steps (minimize scans)
+1. Do not run another broad scan. First audit the current userscript and tests offline.
+2. For warp, request only one controlled in-game test after the owner installs the updated branch build: attempt a destination already discovered and affordable; confirm the actual destination and resulting `NC.game.mapId`. Never trigger a warp during a read-only diagnostic.
+3. Audit durability/repair code against source/API evidence. If a field or selector is not confirmed, make the feature fail-safe and clearly report unverified status rather than pretending repair succeeded.
+4. Audit UI parity and Uncle Coco purchase path against the original v1.1.1 source and owner requirements.
+5. Update this handoff after every meaningful implementation or test milestone so a new chat can resume without repeating scans.
+
+## Instructions for a new ChatGPT chat
+Read this file first, then inspect the active PR #2 branch and current workflow state. Treat the confirmed findings above as established facts. Continue the project from the current branch; do not redo the live-game discovery work unless new evidence contradicts it. Keep the owner informed in Thai, one small diagnostic request at a time, and never merge without explicit approval.
