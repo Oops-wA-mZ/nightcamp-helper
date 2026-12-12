@@ -313,3 +313,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - เวอร์ชัน 1.3.0; static regression checks เพิ่มแล้ว; ต้องยืนยันผลขายจริงในเกมก่อนถือว่า live-tested. `main` ไม่ถูกแก้และ PRs ยังไม่ merge.
 
 - GitHub Actions run #210 (`49013580566`) ผ่านทั้ง Check userscript syntax และ Run static security checks; ยังไม่มีผล live gameplay จากผู้ใช้
+
+
+## v1.3.1 — ใช้แดชต่อเนื่องระหว่างฟาร์ม
+- เรียก Shift dash ในรอบเฝ้าระวังฟาร์มทุกครั้งที่เข้าเงื่อนไข enabled, target map, alive และ Auto ON; ไม่ต้องตรวจระยะของตกใกล้/ไกล
+- ลดคูลดาวน์ฝั่งผู้ช่วยจาก 3,000ms เป็น 1,500ms ให้ตรงกับรอบ polling; คูลดาวน์จริงของเกมยังเป็นตัวกำหนดการแดชที่ทำงานได้
+- ตรวจโค้ดแล้ว userscript ไม่มีระบบออกคำสั่งโจมตีหรือสกิลแยก; การตี/สกิลทำโดย Auto ของเกม จึงไม่ปรับ delay ฝั่งเกมโดยเดา/ฝืนคูลดาวน์
+- CI และ live gameplay verification สำหรับ v1.3.1 ยังรอผล; `main` ไม่ถูกแก้และ PR ยังไม่ merge.
