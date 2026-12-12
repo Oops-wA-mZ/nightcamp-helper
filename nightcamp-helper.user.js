@@ -635,12 +635,36 @@
         // 1. เช็กสถานะตัวละครหมดแรง (ตาย)
         if (data.isDead) {
             STATE.busy = true;
-            setStatus('💀 ตัวละครหมดแรง! กำลังแจ้งเตือนและกดกลับค่าย...');
+            setStatus('💀 ตัวละครหมดแรง! กำลังรอปุ่มกลับเมือง...');
             playBeep();
             sendTelegram(`💀 ตัวละครหมดแรงที่แมพ "${data.mapName || 'ไม่ทราบชื่อ'}" (CH ${data.chId}) กำลังกลับค่าย...`);
-            await sleep(1500);
-            if (data.goHomeBtn) realClick(data.goHomeBtn);
-            await sleep(4000);
+
+            let returned = false;
+            // The death dialog may render after the player-dead flag. Wait for the real game button.
+            for (let attempt = 0; attempt < 30; attempt++) {
+                const current = getGameData();
+                if (!current.isDead) {
+                    returned = current.isAtCamp;
+                    if (returned) break;
+                }
+                const goHome = document.getElementById('p3f-go');
+                if (goHome && goHome.offsetParent !== null && !goHome.disabled) {
+                    realClick(goHome);
+                    await sleep(1000);
+                    const afterClick = getGameData();
+                    if (!afterClick.isDead && afterClick.isAtCamp) {
+                        returned = true;
+                        break;
+                    }
+                } else {
+                    await sleep(500);
+                }
+            }
+            if (returned) {
+                setStatus('✅ กลับค่ายหลังหมดแรงแล้ว');
+            } else {
+                setStatus('❌ ยังกลับเมืองไม่สำเร็จ: เกมไม่แสดงปุ่มกลับเมืองหรือไม่ยืนยันการกลับ โปรดกดกลับเมืองด้วยตนเอง');
+            }
             STATE.busy = false;
             return;
         }
