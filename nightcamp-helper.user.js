@@ -189,7 +189,7 @@
 
         const tgSaveBtn = document.getElementById('nch-tg-save');
         if (tgSaveBtn) {
-            tgSaveBtn.addEventListener('click', () => {
+            tgSaveBtn.addEventListener('click', async () => {
                 STATE.tgToken = document.getElementById('nch-tg-token').value.trim();
                 STATE.tgChatId = document.getElementById('nch-tg-chat').value.trim();
                 if (!STATE.tgToken || !/^[-0-9]+$/.test(STATE.tgChatId)) {
@@ -197,8 +197,8 @@
                     return;
                 }
                 try {
-                    gmSet('nc_tg_token', STATE.tgToken);
-                    gmSet('nc_tg_chatid', STATE.tgChatId);
+                    await gmSet('nc_tg_token', STATE.tgToken);
+                    await gmSet('nc_tg_chatid', STATE.tgChatId);
                     localStorage.removeItem('nc_tg_token');
                     localStorage.removeItem('nc_tg_chatid');
                     sendTelegram('✅ ทดสอบการแจ้งเตือน Night Camp Helper v1.2.0');
