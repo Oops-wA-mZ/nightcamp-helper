@@ -70,9 +70,9 @@
             collapse.type = 'button';
             collapse.textContent = '—';
             collapse.title = 'ย่อ HUD เป็นปุ่มวงกลม';
-            collapse.style.cssText = 'flex:0 0 22px;width:22px;height:22px;padding:0;border:1px solid rgba(160,174,192,.55);border-radius:50%;background:rgba(45,55,72,.9);color:#fff;cursor:pointer;font-weight:bold;line-height:18px;';
-            const ch = header.querySelector('#nch-ch');
-            header.insertBefore(collapse, ch || null);
+            collapse.style.cssText = 'position:absolute;top:5px;right:42px;z-index:2;width:22px;height:22px;padding:0;border:1px solid rgba(160,174,192,.55);border-radius:50%;background:rgba(45,55,72,.9);color:#fff;cursor:pointer;font-weight:bold;line-height:18px;';
+            // Keep the control outside the drag header so legacy HUD drag handlers cannot capture its pointer.
+            ui.appendChild(collapse);
         }
 
         let mini = document.getElementById('nch-mini');
