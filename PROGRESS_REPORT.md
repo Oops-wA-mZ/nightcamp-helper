@@ -95,3 +95,8 @@
 - Bumped userscript version to `1.2.2` and added an explicit guarded `ensureUI()` call before the polling interval. HUD creation no longer waits for the first game-data polling cycle; initialization errors are logged clearly.
 - Commit: `383c418484c752856e90bbfc14257e606a8cece0`.
 - Test branch only; `main` untouched. No live browser verification yet.
+
+
+## 2026-12-13 — HUD version label correction
+- Fixed stale hard-coded `v1.2.1` text in the HUD heading and Telegram test notification; both now show `v1.2.2`.
+- No gameplay logic changed; live HUD display still requires user-side refresh verification.
