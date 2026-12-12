@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.3.1
+// @version      1.3.2
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -804,61 +804,79 @@
             return false;
         }
 
-        // Sell eligible junk materials at Coco on every camp visit before buying potions.
-        // Use the game's own "sell all materials" control; never click individual gear-sale buttons.
-        const sellTab = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
+        // Fail closed unless the sell tab and its authoritative sell-all control
+        // are both visible and unambiguous. Never proceed to potion purchases
+        // when the sale UI cannot be verified.
+        const sellTabs = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
             .filter(button => button.offsetParent !== null && !button.disabled);
-        if (sellTab.length === 1 && !sellTab[0].classList.contains('on')) sellTab[0].click();
+        if (sellTabs.length !== 1) {
+            setStatus('⚠️ ตรวจสอบแท็บขายวัสดุไม่ได้ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
+            return false;
+        }
+        if (!sellTabs[0].classList.contains('on')) sellTabs[0].click();
+
+        let sellTabReady = false;
+        for (let attempt = 0; attempt < 20; attempt++) {
+            await sleep(250);
+            if (sellTabs[0].isConnected && sellTabs[0].classList.contains('on')) {
+                sellTabReady = true;
+                break;
+            }
+        }
+        if (!sellTabReady) {
+            setStatus('⚠️ เปิดแท็บขายวัสดุไม่สำเร็จ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
+            return false;
+        }
 
         let sellAllButton = null;
         for (let attempt = 0; attempt < 20; attempt++) {
             await sleep(250);
             const candidates = Array.from(document.querySelectorAll('button[data-sellall="1"]'))
                 .filter(button => button.offsetParent !== null && !button.disabled &&
-                    button.textContent.replace(/\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
+                    button.textContent.replace(/\\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
             if (candidates.length === 1) { sellAllButton = candidates[0]; break; }
             if (candidates.length > 1) {
-                setStatus('⚠️ พบปุ่มขายวัสดุทั้งหมดหลายปุ่ม — ไม่กดเพื่อป้องกันขายซ้ำ');
+                setStatus('⚠️ พบปุ่มขายวัสดุทั้งหมดหลายปุ่ม — หยุดเพื่อป้องกันทำรายการผิด');
                 return false;
             }
         }
+        if (!sellAllButton) {
+            setStatus('⚠️ ไม่พบปุ่มขายวัสดุทั้งหมด — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
+            return false;
+        }
 
-        if (sellAllButton) {
-            const displayedValue = Number((sellAllButton.textContent.replace(/,/g, '').match(/(\d+)\s*$/) || [])[1] || 0);
-            if (displayedValue > 0) {
-                const player = NC.game.player;
-                const coinsBefore = Number(player.coins) || 0;
-                const matsBefore = Object.values(player.mats || {}).reduce((sum, value) =>
-                    sum + (Number.isFinite(Number(value)) ? Number(value) : 0), 0);
-                setStatus('💰 กำลังขายวัสดุขยะที่ขายได้ทั้งหมดก่อนซื้อยา...');
-                sellAllButton.click();
+        const displayedValue = Number((sellAllButton.textContent.replace(/,/g, '').match(/(\\d+)\\s*$/) || [])[1] || 0);
+        if (displayedValue > 0) {
+            const player = NC.game.player;
+            const coinsBefore = Number(player.coins) || 0;
+            const matsBefore = Object.values(player.mats || {}).reduce((sum, value) =>
+                sum + (Number.isFinite(Number(value)) ? Number(value) : 0), 0);
+            setStatus('💰 กำลังขายวัสดุขยะที่ขายได้ทั้งหมดก่อนซื้อยา...');
+            sellAllButton.click();
 
-                let saleConfirmed = false;
-                for (let attempt = 0; attempt < 24; attempt++) {
-                    await sleep(250);
-                    if (!NC.game || NC.game.mapId !== target.map) {
-                        setStatus('⚠️ แผนที่เปลี่ยนระหว่างขายวัสดุ — ยกเลิกการซื้อยา');
-                        return false;
-                    }
-                    const currentPlayer = NC.game.player || {};
-                    const coinsAfter = Number(currentPlayer.coins) || 0;
-                    const matsAfter = Object.values(currentPlayer.mats || {}).reduce((sum, value) =>
-                        sum + (Number.isFinite(Number(value)) ? Number(value) : 0), 0);
-                    if (coinsAfter > coinsBefore || matsAfter < matsBefore) {
-                        saleConfirmed = true;
-                        break;
-                    }
-                }
-                if (!saleConfirmed) {
-                    setStatus('⚠️ กดขายวัสดุแล้วแต่ยังยืนยันยอดขาย/จำนวนวัสดุไม่ได้ — หยุดก่อนซื้อยา');
+            let saleConfirmed = false;
+            for (let attempt = 0; attempt < 24; attempt++) {
+                await sleep(250);
+                if (!NC.game || NC.game.mapId !== target.map) {
+                    setStatus('⚠️ แผนที่เปลี่ยนระหว่างขายวัสดุ — ยกเลิกการซื้อยา');
                     return false;
                 }
-                setStatus('✅ ขายวัสดุที่ขายได้แล้ว กำลังเตรียมซื้อยา...');
-            } else {
-                setStatus('ℹ️ ไม่มีวัสดุขายได้ในกระเป๋า — ดำเนินการซื้อยาต่อ');
+                const currentPlayer = NC.game.player || {};
+                const coinsAfter = Number(currentPlayer.coins) || 0;
+                const matsAfter = Object.values(currentPlayer.mats || {}).reduce((sum, value) =>
+                    sum + (Number.isFinite(Number(value)) ? Number(value) : 0), 0);
+                if (coinsAfter > coinsBefore || matsAfter < matsBefore) {
+                    saleConfirmed = true;
+                    break;
+                }
             }
+            if (!saleConfirmed) {
+                setStatus('⚠️ กดขายวัสดุแล้วแต่ยังยืนยันผลไม่ได้ — หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม');
+                return false;
+            }
+            setStatus('✅ ยืนยันการขายวัสดุแล้ว กำลังเตรียมซื้อยา...');
         } else {
-            setStatus('ℹ️ ไม่พบรายการวัสดุที่ขายได้ — ดำเนินการซื้อยาต่อ');
+            setStatus('ℹ️ แท็บขายพร้อมและเกมแสดงมูลค่าขาย 0 — ไม่มีวัสดุที่ขายได้ จึงดำเนินการซื้อยาต่อ');
         }
 
         // Catalog IDs are red/blue. "potions"/"spPotions" are inventory field names.
@@ -1008,39 +1026,10 @@
         }
     }
 
-    // Dash only while Auto is moving toward a live target or a dropped item.
-    // The game's Auto movement determines direction; the mouse cursor is never used.
-    // A 3s helper cooldown prevents repeated taps between routine polls.
-    function maybeDashWhileFarming(data) {
-        if (!STATE.enabled || STATE.busy || !data || data.isDead ||
-            !STATE.targetMap || data.mapName !== STATE.targetMap) return false;
-
-        const autoButton = getGameAutoButton();
-        if (readGameAutoState(autoButton) !== true) return false;
-        if (!data.gameTarget && data.lootCount <= 0) return false;
-        if (!data.isMoving || data.isDashing) return false;
-
-        const now = Date.now();
-        if (now - STATE.lastDashTime < 3000) return false;
-
-        const active = document.activeElement;
-        if (active && (active.matches('input, textarea, select') || active.isContentEditable)) return false;
-        if (typeof win.KeyboardEvent !== 'function') return false;
-
-        const eventOptions = {
-            key: 'Shift', code: 'ShiftLeft', keyCode: 16, which: 16,
-            shiftKey: true, bubbles: true, cancelable: true
-        };
-        document.dispatchEvent(new win.KeyboardEvent('keydown', eventOptions));
-        setTimeout(() => {
-            try {
-                document.dispatchEvent(new win.KeyboardEvent('keyup', eventOptions));
-            } catch (error) {
-                console.warn('[Night Camp Helper] Shift key release failed:', error);
-            }
-        }, 90);
-        STATE.lastDashTime = now;
-        return true;
+    // Dash is deliberately disabled until the game's genuine dash-start
+    // path and target-direction semantics are verified. Never synthesize Shift.
+    function maybeDashWhileFarming() {
+        return false;
     }
 
     // ================= ลำดับการทำงานอัตโนมัติ =================
@@ -1228,9 +1217,9 @@
             }
         }
 
-        // Target/loot-aware dash; no dash during ordinary idle farming.
-        maybeDashWhileFarming(data);
-        setStatus('✅ กำลังฟาร์ม — Dash เฉพาะตอน Auto เคลื่อนที่ไปหาเป้าหมาย/ของดรอป');
+        // Dash is temporarily disabled: no synthetic Shift until the game's real
+        // target-directed dash activation path has been verified.
+        setStatus('✅ กำลังฟาร์ม — ปิดแดชชั่วคราวเพื่อป้องกันการพุ่งสุ่ม');
     }
 
     // Render the HUD immediately, before the first game-data poll.
