@@ -23,7 +23,6 @@ assert.match(source, /minDurPct/);
 assert.match(source, /let durabilityKnown = false/);
 assert.match(source, /if \(!data\.durabilityKnown\)/);
 assert.doesNotMatch(source, /1100, y: 2600/);
-assert.match(source, /คำสั่งซ่อมและผลยืนยันการซ่อมยังไม่ผ่านการตรวจสอบ/);
 assert.match(source, /needRepair/);
 assert.match(source, /repairEquipmentAtCamp/);
 assert.match(source, /คำสั่งซ่อมและผลยืนยันการซ่อมยังไม่ผ่านการตรวจสอบ/);
@@ -46,7 +45,14 @@ assert.match(source, /await setGameAutoEnabled\(true\)/);
 assert.doesNotMatch(source, /triggerAutoOnce/);
 assert.doesNotMatch(source, /NC\.Shop\.called\(NC\.game\)/);
 assert.doesNotMatch(source, /NC\.Vend\.walkToCamp/);
-assert.match(source, /เส้นทางไปลุงโกโก้\/คำสั่งซื้อยายังไม่ยืนยัน/);
 assert.match(source, /aria-pressed ที่ยืนยันสถานะได้/);
+
+
+assert.match(source, /NC\.QUI\.press\('wc:coco:go'\)/);
+assert.match(source, /targetRed/);
+assert.match(source, /targetBlue/);
+assert.match(source, /NC\.CraftGo\.open\('repair'\)/);
+assert.match(source, /getElementById\('cg-all'\)/);
+assert.match(source, /after\.minDurPct >= STATE\.minDurPct/);
 
 console.log('Static security checks passed.');
