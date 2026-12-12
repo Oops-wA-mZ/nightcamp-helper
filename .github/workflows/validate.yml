@@ -1,0 +1,19 @@
+name: Validate userscript
+
+on:
+  push:
+    branches: [main, "work/**"]
+  pull_request:
+
+jobs:
+  syntax-and-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check userscript syntax
+        run: node --check nightcamp-helper.user.js
+      - name: Run static security checks
+        run: node tests/security-check.mjs
