@@ -111,3 +111,12 @@
 - DOM evidence: Auto button had class `ghost ay` (no `on`) while its `ON` label was hidden.
 - Updated state reader to ignore hidden/invisible label text and bumped userscript version to 1.2.3.
 - Awaiting live-game verification.
+
+
+## 2026-12-13 — แก้เส้นทางเดินไปลุงโกโก้ (v1.2.4)
+- ตรวจจาก DevTools พบว่า `NC.QUI.press(ev, o)` เป็นตัวจัดการ Pointer Event ไม่ใช่คำสั่งเดินทาง การส่งข้อความ `wc:coco:go` จึงไม่ทำให้ตัวละครเดิน
+- ยืนยันข้อมูลเกม: `NC.Shop.npc` คือลุงโกโก้ พิกัดค่าย X=1604, Y=2562; ระยะซื้อขาย `NC.Shop.talk=240); `NC.Shop.canTrade(game)` ใช้ยืนยันว่าอยู่ในระยะซื้อขาย; `NC.Travel.go(game,target)` เป็น API เดินทาง
+- v1.2.4 เปลี่ยนไปใช้ `NC.Travel.go` ด้วยพิกัด NPC จริง รอ `canTrade` สูงสุด 60 วินาที ก่อนซื้อยาและตรวจจำนวนยาอีกครั้ง
+- ป้องกันไม่ให้เริ่มเดินทางหาก Auto ยังเปิด และยกเลิกเมื่อ map เปลี่ยนหรือเดินไม่ถึงระยะซื้อขาย
+- ปรับ static regression checks ให้ตรวจเส้นทางใหม่ และเอาการเรียก `QUI.press('wc:coco:go')` ออก
+- สถานะ: ยืนยัน API จาก DevTools และแก้โค้ดแล้ว แต่ยังต้องทดสอบการเดินจริง/ซื้อยา/กลับไปฟาร์มในเกม ไม่ถือว่า live-tested; `main` ไม่ถูกแก้และ PR #2 ยังไม่ merge.
