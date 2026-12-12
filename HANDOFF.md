@@ -217,3 +217,5 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - When durability is unknown, repair is not attempted because the helper cannot safely determine whether repair is needed or identify the equipped weapon. Other preparation/monitoring flows can proceed.
 - This is an explicitly temporary test mode. Do not claim durability monitoring or automatic weapon repair works while the value is unreadable. Restore the durability gate after fixing the live read path.
 - No live gameplay result is claimed yet. `main` remains untouched; PR #2 remains unmerged.
+
+- Follow-up status-message fix: source commit `6992e85a7ec66bc512253ed0a682c9e6ba3ef756` changes the recurring unknown-durability warning to an explicit temporary-test-mode message. It is informational; routine continues, while repair is skipped when durability is unknown.
