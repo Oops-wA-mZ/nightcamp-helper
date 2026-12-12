@@ -100,3 +100,8 @@
 ## 2026-12-13 — HUD version label correction
 - Fixed stale hard-coded `v1.2.1` text in the HUD heading and Telegram test notification; both now show `v1.2.2`.
 - No gameplay logic changed; live HUD display still requires user-side refresh verification.
+
+
+## 2026-12-13 — Auto OFF false-positive fix
+- Corrected `readGameAutoState()` precedence to trust explicit game label ON/OFF before CSS classes; stale `on` class no longer overrides explicit OFF.
+- Live-game test still pending.
