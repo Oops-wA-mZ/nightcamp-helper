@@ -164,3 +164,10 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - No live-game test or CI run has yet been performed for this commit.
 - Durability caveat remains: current extraction scans all equipped items, not a confirmed weapon-only slot/schema. Do not claim weapon-specific detection is fixed. Existing below-threshold return/repair path only works when the current extraction reports a known value; repair API and completion still need live verification.
 - Auto toggle remains fail-closed because the latest user diagnostic showed `#af-onoff` without a verified state attribute. Do not instruct the owner to expect automatic Auto activation until this is resolved.
+
+
+## Auto toggle fallback update (2026-12-13)
+- Updated `nightcamp-helper.user.js` commit `fb74249f4a23c1dfe1bd1165b7828c69fbf51a73`.
+- The game Auto button diagnostic found `#af-onoff` but no `aria-pressed` state. Start now requires the user to ensure the game's Auto is OFF; if state is unknown, it asks for explicit confirmation before proceeding. It then tracks the helper-controlled state and checks for a DOM signature change after each toggle rather than blindly clicking from an unknown initial state.
+- This is a best-effort DOM-state fallback, not live-game verified. If the game's button does not visibly change its DOM signature on toggle, helper reports that it could not verify the command and stops that action. Weapon-only durability extraction remains unresolved.
+- Branch only: `work/v1.2.1-feature-parity`; do not merge PR or touch `main` without explicit user approval.
