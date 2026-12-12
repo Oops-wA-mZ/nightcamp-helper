@@ -1026,7 +1026,7 @@
         }
     }
 
-    // Dash is deliberately disabled until the game's genuine dash-start
+    // v1.3.2 safety hotfix: dash is deliberately disabled until the game's genuine dash-start
     // path and target-direction semantics are verified. Never synthesize Shift.
     function maybeDashWhileFarming() {
         return false;
