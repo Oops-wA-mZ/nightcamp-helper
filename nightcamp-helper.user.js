@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.2
+// @version      1.2.3
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -445,14 +445,19 @@
         const aria = button.getAttribute('aria-pressed');
         if (aria === 'true' || aria === 'false') return aria === 'true';
 
-        // Prefer the game's explicit ON/OFF label over CSS classes.
-        // Some UI states can retain the "on" styling class while the label says OFF.
-        const label = button.querySelector('[data-f="afon"]')?.textContent?.trim().toUpperCase();
-        if (label === 'ON') return true;
-        if (label === 'OFF') return false;
-        // Fall back to classes only when the explicit label is unavailable.
-        if (button.classList.contains('on')) return true;
-        if (button.classList.contains('off')) return false;
+        // Ignore the game's hidden label: it can retain the text "ON" even while Auto is OFF.
+        const labelEl = button.querySelector('[data-f="afon"]');
+        const labelVisible = Boolean(labelEl && !labelEl.hidden &&
+            labelEl.getAttribute('aria-hidden') !== 'true' &&
+            getComputedStyle(labelEl).display !== 'none' &&
+            getComputedStyle(labelEl).visibility !== 'hidden');
+        const label = labelVisible ? labelEl.textContent.trim().toUpperCase() : '';
+
+        // On this game, the visible "ON" label / on class indicate enabled.
+        if (label === 'ON' || button.classList.contains('on')) return true;
+        if (label === 'OFF' || button.classList.contains('off')) return false;
+
+        // The autoT control with no "on" state and a hidden ON label is OFF.
         if (button.matches('[data-a="autoT"]')) return false;
         return null;
     }
