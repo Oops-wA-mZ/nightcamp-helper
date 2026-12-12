@@ -142,3 +142,5 @@
 - Added guarded Shift keydown/keyup dispatch while the helper is enabled, the player is alive on the selected farm map, and the game's Auto control is confirmed ON. Dash requests are throttled to one every 3000 ms; the Shift key is released after 90 ms. It avoids dispatch while an input/select/textarea/contenteditable control has focus.
 - Fixed stale HUD heading behavior: if an older `#nc-helper-ui` already exists when the new script initializes, its title is refreshed to v1.2.7 instead of returning without updating it. New HUD instances also show v1.2.7.
 - Updated static checks for Shift/cooldown and HUD refresh. Synthetic keyboard events may be ignored by game code that requires trusted physical input; live dash behavior still needs in-game verification. Branch `work/v1.2.1-feature-parity` only; `main` untouched and PRs not merged.
+
+- CI validation run 176 completed successfully: userscript syntax check and static security checks passed after removing two obsolete potion-target assertions from the test file. This is not a live-game dash test.
