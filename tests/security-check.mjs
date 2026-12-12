@@ -78,7 +78,7 @@ assert.match(source, /button\[data-tab="sell"\]/);
 assert.match(source, /\[data-sellall\]/);
 assert.match(source, /sellTabs\.length !== 1/);
 assert.match(source, /sellTabReady/);
-assert.match(source, /if \\(!displayedNumbers \\|\\| !displayedNumbers.length\\)/);
+assert.match(source, /if \(!displayedNumbers \|\| !displayedNumbers.length\)/);
 assert.ok(source.includes('const displayedNumbers = sellAllButton.textContent'), 'sell-all amount parser must read numeric groups');
 assert.ok(source.includes("querySelectorAll('[data-sellall]')"), 'sell-all lookup must use the native data-sellall selector');
 assert.match(source, /if \(!sellAllButton\)/);
