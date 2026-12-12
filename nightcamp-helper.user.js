@@ -66,16 +66,20 @@
         ui.id = 'nc-helper-ui';
         ui.style.cssText = `
             position: fixed; top: 85px; left: 14px; z-index: 2147483647;
-            background: rgba(18, 22, 28, 0.94); color: #f0f4f8;
-            border: 2px solid #4299e1; border-radius: 10px;
-            padding: 10px 12px; font-family: sans-serif; font-size: 12.5px;
-            width: 275px; box-shadow: 0 4px 15px rgba(0,0,0,0.75);
+            background: rgba(18, 22, 28, 0.68); color: #f0f4f8;
+            border: 1px solid rgba(99, 179, 237, 0.72); border-radius: 10px;
+            padding: 9px 10px; font-family: sans-serif; font-size: 12.5px;
+            width: 275px; min-width: 230px; min-height: 120px;
+            max-width: min(92vw, 620px); max-height: 85vh; overflow: auto;
+            resize: both; box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+            backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
             user-select: none; pointer-events: auto;
         `;
         ui.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #2c3545; padding-bottom:5px;">
+            <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
                 <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.1</strong>
-                <span id="nch-ch" style="font-size:11px; background:#2d3748; padding:2px 6px; border-radius:4px;">CH: -</span>
+                <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
                 <div>🗺️ ปัจจุบัน: <b id="nch-curmap" style="color:#9ae6b4;">-</b></div>
@@ -143,6 +147,47 @@
     }
 
     function bindUIEvents() {
+        const ui = document.getElementById('nc-helper-ui');
+        const dragHandle = document.getElementById('nch-drag-handle');
+        if (ui) {
+            try {
+                const saved = JSON.parse(localStorage.getItem('nc_helper_ui_bounds') || 'null');
+                if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+                    ui.style.left = Math.max(0, Math.min(window.innerWidth - 80, saved.left)) + 'px';
+                    ui.style.top = Math.max(0, Math.min(window.innerHeight - 60, saved.top)) + 'px';
+                }
+                if (saved && Number.isFinite(saved.width) && saved.width >= 230) ui.style.width = Math.min(saved.width, window.innerWidth * 0.92) + 'px';
+                if (saved && Number.isFinite(saved.height) && saved.height >= 120) ui.style.height = Math.min(saved.height, window.innerHeight * 0.85) + 'px';
+            } catch (_) {}
+            const saveBounds = () => {
+                const r = ui.getBoundingClientRect();
+                localStorage.setItem('nc_helper_ui_bounds', JSON.stringify({
+                    left: Math.round(r.left), top: Math.round(r.top),
+                    width: Math.round(r.width), height: Math.round(r.height)
+                }));
+            };
+            ui.addEventListener('pointerup', saveBounds);
+            ui.addEventListener('mouseup', saveBounds);
+            if (dragHandle) {
+                let drag = null;
+                dragHandle.addEventListener('pointerdown', event => {
+                    if (event.button !== 0) return;
+                    drag = { x: event.clientX, y: event.clientY, left: ui.offsetLeft, top: ui.offsetTop };
+                    dragHandle.setPointerCapture(event.pointerId);
+                    event.preventDefault();
+                });
+                dragHandle.addEventListener('pointermove', event => {
+                    if (!drag) return;
+                    const maxLeft = Math.max(0, window.innerWidth - 80);
+                    const maxTop = Math.max(0, window.innerHeight - 60);
+                    ui.style.left = Math.max(0, Math.min(maxLeft, drag.left + event.clientX - drag.x)) + 'px';
+                    ui.style.top = Math.max(0, Math.min(maxTop, drag.top + event.clientY - drag.y)) + 'px';
+                });
+                const stopDrag = () => { if (drag) { drag = null; saveBounds(); } };
+                dragHandle.addEventListener('pointerup', stopDrag);
+                dragHandle.addEventListener('pointercancel', stopDrag);
+            }
+        }
         const setMapBtn = document.getElementById('nch-setmap');
         if (setMapBtn) {
             setMapBtn.addEventListener('click', () => {
