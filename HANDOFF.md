@@ -226,3 +226,11 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Removed that stale status write. The temporary test-mode status remains responsible for explaining that durability checks/repair are skipped while other readiness and automation steps continue.
 - Auto safety gate is unchanged: Start requires the in-game Auto toggle to be OFF and verified before preparation. This prevents the character from moving before readiness checks. User must turn Auto OFF in the game once before pressing Start.
 - Commit: `9a2c77427d00e9e8dca05f30a6ced2d3e2415281`. Live gameplay still requires user verification.
+
+
+## 2026-12-13 — HUD missing after test-mode warning edit
+- Root cause: the previous edit removed the `if` condition but accidentally left an `else if` in `runRoutine()`, causing a JavaScript parse error. The whole userscript therefore failed to load, so the HUD disappeared.
+- Fixed the conditional and suppressed the old durability warning during temporary test mode.
+- Corrected `@updateURL` and `@downloadURL` to point to the active feature branch instead of `main`, preventing Tampermonkey update metadata from pulling the wrong branch.
+- Fix commit: `8ad770148d10480cfa04c574cd6cc9609ba05b5c`.
+- `main` remains untouched. Live browser/game verification is still pending.
