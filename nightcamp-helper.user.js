@@ -277,9 +277,10 @@
                     }
 
                     const campCheck = getGameData();
-                    if (!campCheck.isReady || campCheck.isDead || !campCheck.isAtCamp || !campCheck.durabilityKnown) {
+                    if (!campCheck.isReady || campCheck.isDead || !campCheck.isAtCamp ||
+                        !campCheck.durabilityKnown || campCheck.weightPct >= STATE.maxWeightPct) {
                         STATE.busy = false;
-                        setStatus('⛔ Pre-Flight ไม่ผ่าน: สถานะตัวละคร/ค่าย/ความทนทานยังยืนยันไม่ได้ — คงปิด Auto ไว้');
+                        setStatus('⛔ Pre-Flight ไม่ผ่าน: สถานะตัวละคร/ค่าย/ความทนทาน/น้ำหนักยังไม่พร้อม — คงปิด Auto ไว้');
                         return;
                     }
 
