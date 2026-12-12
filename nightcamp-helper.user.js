@@ -78,7 +78,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.1</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.2</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -252,7 +252,7 @@
                     await gmSet('nc_tg_chatid', STATE.tgChatId);
                     localStorage.removeItem('nc_tg_token');
                     localStorage.removeItem('nc_tg_chatid');
-                    sendTelegram('✅ ทดสอบการแจ้งเตือน Night Camp Helper v1.2.1');
+                    sendTelegram('✅ ทดสอบการแจ้งเตือน Night Camp Helper v1.2.2');
                     setStatus('💾 บันทึกค่า Telegram แล้ว กำลังส่งข้อความทดสอบ');
                 } catch (error) {
                     setStatus('❌ บันทึก Token ไม่สำเร็จ: ' + error.message);
