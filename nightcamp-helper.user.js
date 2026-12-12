@@ -265,7 +265,13 @@
 
                     const startButton = e.currentTarget;
                     STATE.busy = true;
-                    setStatus('🛡️ เตรียมตัวก่อนล่า: กำลังกลับค่ายเพื่อตรวจยา/อุปกรณ์...');
+                    setStatus('🛡️ เตรียมตัวก่อนล่า: ปิด Auto และกลับค่ายเพื่อตรวจยา/อุปกรณ์...');
+                    const autoOff = await setGameAutoEnabled(false);
+                    if (!autoOff) {
+                        STATE.busy = false;
+                        setStatus('⛔ ไม่สามารถยืนยันว่า Auto ปิดอยู่ได้ — หยุดการเตรียมตัวไว้ก่อน');
+                        return;
+                    }
                     if (!data.isAtCamp) {
                         const campIssued = await warpToMap('ค่ายกลางป่า', 'camp');
                         const campData = getGameData();
@@ -367,11 +373,38 @@
         el.click();
     }
 
-    function triggerAutoOnce() {
-        const afBtn = document.getElementById('af-onoff');
-        const mbAuto = document.getElementById('mb-auto');
-        if (afBtn) realClick(afBtn);
-        else if (mbAuto) realClick(mbAuto);
+    function getGameAutoButton() {
+        return document.getElementById('af-onoff') || document.getElementById('mb-auto');
+    }
+
+    // Only interact with a toggle whose standard aria-pressed state is explicit.
+    // Unknown state must never be treated as OFF because clicking a toggle could turn Auto off.
+    async function setGameAutoEnabled(enabled) {
+        const button = getGameAutoButton();
+        if (!button) {
+            setStatus('⚠️ ไม่พบปุ่ม Auto ของเกม — ไม่สั่งคลิกแบบคาดเดา');
+            return false;
+        }
+        const readState = () => {
+            const value = button.getAttribute('aria-pressed');
+            if (value === 'true') return true;
+            if (value === 'false') return false;
+            return null;
+        };
+        const current = readState();
+        if (current === null) {
+            setStatus('⚠️ ปุ่ม Auto ไม่มี aria-pressed ที่ยืนยันสถานะได้ — คงไม่คลิกเพื่อความปลอดภัย');
+            return false;
+        }
+        if (current === enabled) return true;
+
+        realClick(button);
+        for (let attempt = 0; attempt < 20; attempt++) {
+            await sleep(150);
+            if (readState() === enabled) return true;
+        }
+        setStatus('⚠️ คลิกปุ่ม Auto แล้ว แต่สถานะไม่เปลี่ยนตามที่ยืนยันได้');
+        return false;
     }
 
     // ================= อ่านข้อมูลจริงจาก NC.game.player & DOM =================
@@ -535,110 +568,19 @@
         return false;
     }
 
-    // ================= ฟังก์ชันเดินไปหาลุงโกโก้ & ซื้อยาตามจำนวนที่ตั้งไว้ =================
+    // Shop travel/buy is deliberately fail-closed until the game's NPC route
+    // and purchase interaction are verified. NC.Shop.called only reports availability;
+    // it is not a travel command.
     async function visitUncleCocoAndBuy(needRed, needBlue) {
-        const NC = win.NC || {};
-        const before = getGameData();
-        const targetRed = before.potRed + needRed;
-        const targetBlue = before.potBlue + needBlue;
-        setStatus('🏃 กำลังวิ่งไปหาร้านลุงโกโก้...');
-
-        let travelStarted = false;
-        try {
-            if (NC.QUI && typeof NC.QUI.press === 'function') {
-                NC.QUI.press('wc:coco:go');
-                travelStarted = true;
-            } else if (NC.Shop && typeof NC.Shop.called === 'function' && NC.game) {
-                NC.Shop.called(NC.game);
-                travelStarted = true;
-            } else if (NC.Vend && typeof NC.Vend.walkToCamp === 'function' && NC.game) {
-                NC.Vend.walkToCamp(NC.game);
-                travelStarted = true;
-            }
-        } catch (error) {
-            console.warn('[Night Camp Helper] Uncle Coco travel request failed:', error);
-            return false;
-        }
-        if (!travelStarted) {
-            setStatus('⚠️ ไม่พบคำสั่งเดินทางไปหาร้านลุงโกโก้');
-            return false;
-        }
-
-        let shopWin = null;
-        for (let i = 0; i < 24; i++) {
-            await sleep(500);
-            const coco = document.getElementById('qu-bcoco');
-            if (coco && coco.offsetParent !== null) {
-                shopWin = coco;
-                break;
-            }
-        }
-
-        if (!shopWin) {
-            setStatus('⚠️ ไม่พบหน้าร้านลุงโกโก้หลังสั่งเดินทาง — ยกเลิกขั้นตอนซื้อยาและไม่รายงานว่าสำเร็จ');
-            return false;
-        }
-
-        setStatus(`🧪 ถึงร้านแล้ว! กำลังซื้อยาแดง ${needRed} / ยาฟ้า ${needBlue}...`);
-        if (NC.Shop && typeof NC.Shop.buy === 'function' && NC.game) {
-            if (needRed > 0) NC.Shop.buy(NC.game, 'potion', needRed);
-            await sleep(600);
-            if (needBlue > 0) NC.Shop.buy(NC.game, 'sppotion', needBlue);
-            await sleep(900);
-            const after = getGameData();
-            return after.potRed >= targetRed && after.potBlue >= targetBlue;
-        } else {
-            const addRed = shopWin.querySelector('[data-cart="red"]');
-            const addBlue = shopWin.querySelector('[data-cart="blue"]');
-            if (addRed && needRed > 0) {
-                const clicks = Math.ceil(needRed / 10);
-                for (let c = 0; c < clicks; c++) { realClick(addRed); await sleep(100); }
-            }
-            if (addBlue && needBlue > 0) {
-                const clicks = Math.ceil(needBlue / 10);
-                for (let c = 0; c < clicks; c++) { realClick(addBlue); await sleep(100); }
-            }
-            await sleep(400);
-            const buyBtn = shopWin.querySelector('[data-cgo="1"]');
-            if (!buyBtn || buyBtn.disabled) return false;
-            realClick(buyBtn);
-            await sleep(1000);
-            const after = getGameData();
-            return after.potRed >= targetRed && after.potBlue >= targetBlue;
-        }
+        setStatus('⛔ เส้นทางไปลุงโกโก้/คำสั่งซื้อยายังไม่ยืนยัน — ไม่สั่งเดินทางหรือซื้อแบบคาดเดา');
         return false;
     }
 
     async function repairEquipmentAtCamp(data) {
         if (!data.needRepair) return true;
-        const NC = win.NC || {};
-        const G = NC.game || {};
-
-        // Layer 1: use the game's built-in repair panel.
-        try {
-            if (NC.CraftGo && typeof NC.CraftGo.open === 'function') {
-                NC.CraftGo.open('repair');
-                await sleep(900);
-                const repairAll = document.getElementById('cg-all');
-                if (repairAll && !repairAll.disabled) {
-                    realClick(repairAll);
-                    await sleep(900);
-                }
-                if (typeof NC.CraftGo.close === 'function') NC.CraftGo.close();
-                else {
-                    const close = document.getElementById('cg-close');
-                    if (close) realClick(close);
-                }
-                await sleep(500);
-                if (getGameData().minDurPct >= STATE.minDurPct) return true;
-            }
-        } catch (error) {
-            console.warn('[Night Camp Helper] repair panel failed:', error);
-        }
-
-        // Layer 2 is intentionally disabled until the game's forge NPC coordinates/API
-        // and repair dialog are verified. Never navigate to a guessed camp position.
-        setStatus('⚠️ ยังยืนยันตำแหน่ง/คำสั่งโรงตีเหล็กไม่ได้ จึงปิดการซ่อมชั้นที่ 2 ไว้');
+        // Neither the repair-panel selectors nor the forge interaction have been
+        // verified in a live game. Do not open/click a guessed repair control.
+        setStatus('⛔ คำสั่งซ่อมและผลยืนยันการซ่อมยังไม่ผ่านการตรวจสอบ — ไม่สั่งซ่อมแบบคาดเดา');
         return false;
     }
 
@@ -767,8 +709,10 @@
             )?.[0];
             const returned = Boolean(returnCode && NC.game && NC.game.mapId === returnCode);
             if (issued && returned) {
-                triggerAutoOnce();
-                setStatus('✅ กลับถึงแมพเป้าหมายแล้ว');
+                const autoEnabled = await setGameAutoEnabled(true);
+                setStatus(autoEnabled
+                    ? '✅ เตรียมตัวเสร็จ กลับถึงแมพเป้าหมายและยืนยันว่า Auto เปิดแล้ว'
+                    : '⚠️ กลับถึงแมพเป้าหมายแล้ว แต่ยังยืนยันการเปิด Auto ไม่ได้ — โปรดตรวจด้วยตนเอง');
             } else {
                 setStatus('⚠️ กลับแมพเป้าหมายไม่สำเร็จหรือยังยืนยันไม่ได้');
             }
@@ -784,6 +728,11 @@
             if (data.playerCount > STATE.maxPlayers) {
                 if (canHop) {
                     STATE.busy = true;
+                    if (!(await setGameAutoEnabled(false))) {
+                        setStatus('⚠️ ย้าย CH ไม่ได้ เพราะยังยืนยันการปิด Auto ไม่สำเร็จ');
+                        STATE.busy = false;
+                        return;
+                    }
                     setStatus(`🏃 คนเกิน (${data.playerCount} คน) กำลังย้าย CH...`);
                     const chBadge = document.querySelector('.chb');
                     if (chBadge) realClick(chBadge);
@@ -804,7 +753,10 @@
                     const closeCh = document.getElementById('chw-x');
                     if (closeCh) realClick(closeCh);
                     await sleep(3500);
-                    triggerAutoOnce();
+                    if (hopVerified) {
+                        const autoEnabled = await setGameAutoEnabled(true);
+                        if (!autoEnabled) setStatus('⚠️ ย้าย CH แล้ว แต่ยังยืนยันการเปิด Auto ไม่ได้');
+                    }
                     STATE.busy = false;
                     return;
                 } else {
