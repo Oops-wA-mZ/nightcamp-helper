@@ -302,4 +302,4 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Added a header minimize control that hides the panel and leaves a floating circular ⛺ button; clicking the circle restores the panel. Collapse state persists in localStorage, and the existing draggable/resizable panel bounds remain unchanged.
 - Fixed the post-preparation return sequence: after `warpToMap()` confirms the target farm `mapId`, the helper requests game Auto immediately. Removed the fixed 4.5-second wait that previously left the character idle and exposed on high-level maps.
 - Auto is still held OFF during camp preparation; it is enabled only after the target map is confirmed. If the map is not confirmed, Auto is not enabled.
-- Added static regression checks. CI and live gameplay verification are pending. Branch `work/v1.2.1-feature-parity`; `main` untouched and PRs not merged.
+- Added static regression checks. GitHub Actions run #201 passed syntax and static security checks after the final source change; live gameplay verification is still pending. Branch `work/v1.2.1-feature-parity`; `main` untouched and PRs not merged.
