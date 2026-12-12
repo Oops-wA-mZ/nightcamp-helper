@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.4.1
+// @version      1.4.2
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -51,6 +51,7 @@
         maxWeightPct: readInt('nc_bot_max_wt', 85, 10, 100),
         minDurPct: readInt('nc_bot_min_dur', 25, 1, 99),
         aspdTuneLevel: readInt('nc_helper_aspd_level', 1, 1, 10),
+        aspdBoosterEnabled: localStorage.getItem('nc_helper_aspd_enabled') === '1',
         aspdHookInstalled: false,
         tgToken: gmGet('nc_tg_token', ''),
         tgChatId: gmGet('nc_tg_chatid', localStorage.getItem('nc_tg_chatid') || ''),
@@ -141,14 +142,15 @@
         if (!panel) {
             panel = document.createElement('details');
             panel.id = 'nch-aspd-panel';
+            panel.open = true;
             panel.style.cssText = 'margin-bottom:7px;background:#1a202c;padding:5px 7px;border-radius:5px;border:1px solid #2d3748;';
-            panel.innerHTML = '<summary style="cursor:pointer;font-size:12px;color:#9ae6b4;">⚔️ ปรับเทียบความเร็วโจมตี (ทดลอง)</summary><div style="margin-top:7px;font-size:11.5px;"><div style="display:flex;justify-content:space-between;gap:8px;"><label for="nch-aspd-level">ระดับสูตรผู้ช่วย</label><b id="nch-aspd-level-value" style="color:#9ae6b4;"></b></div><input id="nch-aspd-level" type="range" min="1" max="10" step="1" style="width:100%;accent-color:#48bb78;"><div style="display:flex;justify-content:space-between;color:#a0aec0;"><span>เดิม</span><span id="nch-aspd-mult"></span><span>สูงสุด</span></div><div id="nch-aspd-hook-state" style="color:#fbd38d;margin-top:4px;">กำลังตรวจสูตรเกม...</div><div style="color:#a0aec0;margin-top:4px;">ระดับ 1 = สูตรเดิม; ระดับ 2–10 เพิ่มตัวคูณทีละ 1%</div></div>';
-            const tg = ui.querySelector('summary');
+            panel.innerHTML = '<summary style="cursor:pointer;font-size:12px;color:#9ae6b4;">⚔️ Attack Speed Booster (ทดลอง)</summary><div style="margin-top:7px;font-size:11.5px;"><button id="nch-aspd-toggle" type="button" style="width:100%;padding:6px;border:0;border-radius:4px;background:#4a5568;color:#fff;font-weight:bold;cursor:pointer;">ปิดบูสเตอร์</button><div style="display:flex;justify-content:space-between;gap:8px;margin-top:7px;"><label for="nch-aspd-level">ระดับบูสเตอร์</label><b id="nch-aspd-level-value" style="color:#9ae6b4;"></b></div><input id="nch-aspd-level" type="range" min="1" max="10" step="1" style="width:100%;accent-color:#48bb78;"><div style="display:flex;justify-content:space-between;color:#a0aec0;"><span>ระดับ 1</span><span id="nch-aspd-mult"></span><span>ระดับ 10</span></div><div id="nch-aspd-hook-state" style="color:#fbd38d;margin-top:5px;">กำลังตรวจสูตรเกม...</div><div style="color:#a0aec0;margin-top:4px;">เปิดใช้เฉพาะตอนต้องการสู้บอส • ปิดแล้วคืนสูตรเดิม • ระดับสูงสุด 10</div></div>';
             const telegram = Array.from(ui.querySelectorAll('details')).find(d => /Telegram/.test(d.textContent));
             if (telegram) ui.insertBefore(panel, telegram); else ui.appendChild(panel);
         }
         const slider = panel.querySelector('#nch-aspd-level');
-        if (!slider) return;
+        const toggle = panel.querySelector('#nch-aspd-toggle');
+        if (!slider || !toggle) return;
         slider.value = String(STATE.aspdTuneLevel);
         const update = () => {
             STATE.aspdTuneLevel = Math.max(1, Math.min(10, Number.parseInt(slider.value, 10) || 1));
@@ -157,14 +159,40 @@
             const mult = panel.querySelector('#nch-aspd-mult');
             if (label) label.textContent = 'ระดับ ' + STATE.aspdTuneLevel + '/10';
             if (mult) mult.textContent = (1 + (STATE.aspdTuneLevel - 1) * 0.01).toFixed(2) + '×';
+            renderBoosterState(panel);
         };
         if (slider.dataset.bound !== '1') {
             slider.dataset.bound = '1';
             slider.addEventListener('input', update);
         }
+        if (toggle.dataset.bound !== '1') {
+            toggle.dataset.bound = '1';
+            toggle.addEventListener('click', () => {
+                STATE.aspdBoosterEnabled = !STATE.aspdBoosterEnabled;
+                try { localStorage.setItem('nc_helper_aspd_enabled', STATE.aspdBoosterEnabled ? '1' : '0'); } catch (_) {}
+                renderBoosterState(panel);
+            });
+        }
         update();
-        const hookState = panel.querySelector('#nch-aspd-hook-state');
-        if (hookState) hookState.textContent = STATE.aspdHookInstalled ? 'เชื่อมสูตรเกมแล้ว (รอเกมคำนวณรอบถัดไป)' : 'ยังไม่พบจุดเชื่อมสูตรเกม';
+        renderBoosterState(panel);
+    }
+
+    function renderBoosterState(panel) {
+        if (!panel) return;
+        const toggle = panel.querySelector('#nch-aspd-toggle');
+        const state = panel.querySelector('#nch-aspd-hook-state');
+        if (toggle) {
+            toggle.textContent = STATE.aspdBoosterEnabled ? '⚡ เปิดบูสเตอร์อยู่ — กดเพื่อปิด' : 'ปิดบูสเตอร์ — กดเพื่อเปิด';
+            toggle.style.background = STATE.aspdBoosterEnabled ? '#276749' : '#4a5568';
+        }
+        if (state) {
+            state.textContent = !STATE.aspdHookInstalled
+                ? 'กำลังรอจุดเชื่อมสูตรโจมตีของเกม...'
+                : STATE.aspdBoosterEnabled
+                    ? 'เชื่อมสูตรแล้ว • เปิดทดลองระดับ ' + STATE.aspdTuneLevel + '/10'
+                    : 'เชื่อมสูตรแล้ว • ปิดอยู่ ใช้สูตรเดิม';
+            state.style.color = STATE.aspdBoosterEnabled && STATE.aspdHookInstalled ? '#9ae6b4' : '#fbd38d';
+        }
     }
 
     // ================= สร้างกล่องควบคุม (Floating UI) =================
@@ -174,8 +202,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.1';
-            existingUI.dataset.nchVersion = '1.4.1';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.2';
+            existingUI.dataset.nchVersion = '1.4.2';
             ensureCollapseControls(existingUI);
             ensureAspdControl(existingUI);
             return;
@@ -1403,10 +1431,7 @@
                 return typeof base === 'number' && Number.isFinite(base) ? base * factor : base;
             });
             STATE.aspdHookInstalled = true;
-            document.querySelectorAll('#nch-aspd-hook-state').forEach(el => {
-                el.textContent = 'เชื่อมสูตรเกมแล้ว (รอเกมคำนวณรอบถัดไป)';
-                el.style.color = '#9ae6b4';
-            });
+            document.querySelectorAll('#nch-aspd-panel').forEach(panel => renderBoosterState(panel));
             console.info('[Night Camp Helper] ASPD calibration hook ready');
         } catch (error) {
             console.warn('[Night Camp Helper] ASPD calibration hook failed:', error);
