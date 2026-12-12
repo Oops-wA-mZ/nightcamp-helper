@@ -301,13 +301,9 @@
                         return;
                     }
 
-                    // Fail closed: never release the character to hunt when weapon durability
-                    // cannot be read. The value must come from a supported live field/UI signal.
-                    if (!data.durabilityKnown) {
-                        setStatus('⛔ Pre-Flight: อ่านความทนทานอาวุธไม่ได้ — ยังไม่เปิด Auto และไม่ออกล่า');
-                        return;
-                    }
-
+                    // TEMP TEST MODE: durability detection is bypassed so other
+                    // helper systems can be live-tested. Repair automation is skipped
+                    // whenever durability is unknown; restore this gate after detection is fixed.
                     const startButton = e.currentTarget;
                     const autoButton = getGameAutoButton();
                     if (!autoButton) {
@@ -344,10 +340,13 @@
 
                     const campCheck = getGameData();
                     if (!campCheck.isReady || campCheck.isDead || !campCheck.isAtCamp ||
-                        !campCheck.durabilityKnown || !campCheck.weightKnown || campCheck.weightPct >= STATE.maxWeightPct) {
+                        !campCheck.weightKnown || campCheck.weightPct >= STATE.maxWeightPct) {
                         STATE.busy = false;
-                        setStatus('⛔ Pre-Flight ไม่ผ่าน: สถานะตัวละคร/ค่าย/ความทนทาน/น้ำหนักยังไม่พร้อม — คงปิด Auto ไว้');
+                        setStatus('⛔ Pre-Flight ไม่ผ่าน: สถานะตัวละคร/ค่าย/น้ำหนักยังไม่พร้อม — คงปิด Auto ไว้');
                         return;
+                    }
+                    if (!campCheck.durabilityKnown) {
+                        setStatus('⚠️ โหมดทดสอบ: ข้ามการตรวจความทนทานชั่วคราว — ระบบซ่อมอาวุธจะไม่ทำงานจนกว่าจะอ่านค่าได้');
                     }
 
                     // Do not toggle the game's Auto here. runRoutine() performs camp
