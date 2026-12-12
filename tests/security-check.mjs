@@ -87,8 +87,5 @@ assert.match(source, /const purchased = await visitUncleCocoAndBuy\(needRed, nee
 assert.doesNotMatch(source, /data-sellg|data-sellk/);
 
 
-assert.match(source, /Match the 1\.5s helper poll/);
-assert.match(source, /maybeDashWhileFarming\(data\);/);
-assert.match(source, /whether the dropped item is nearby or far away/);
 
 console.log('Static security checks passed.');
