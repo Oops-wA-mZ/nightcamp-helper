@@ -388,3 +388,11 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - If respawn, target resolution, or warp verification fails, stop the helper rather than falling through into the normal camp routine.
 - Added static regression assertions for one-click respawn, camp verification, direct farm warp, Auto restoration, and bypassing camp services.
 - Live gameplay remains unverified until the owner tests death recovery in-game. main untouched; PRs not merged.
+
+
+## Sale control selector + version refresh — v1.3.9 (2026-12-13)
+- Confirmed from game diagnostic 00012.txt that the native handler resolves the sale-all action with [data-sellall], not the narrower button[data-sellall="1"].
+- Updated helper lookup to use the game's exact [data-sellall] selector; only this native materials-sale control is clicked, not equipment/gift/kind sale controls.
+- Waits 250 ms after the first arm click before re-querying the live sale control; reads the last numeric amount from the control text rather than requiring digits to be the final characters.
+- Bumped metadata and HUD to v1.3.9 to force the userscript manager to recognize the new build.
+- Sale still requires live-game verification; CI checks only static code. If HUD still reports 1.3.7 after installing v1.3.9, the browser is executing a stale/duplicate userscript copy.
