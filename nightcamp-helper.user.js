@@ -291,6 +291,7 @@
         `;
         document.body.appendChild(ui);
         ensureCollapseControls(ui);
+        ensureAspdControl(ui);
         bindUIEvents();
     }
 
@@ -1416,7 +1417,7 @@
                 const level = Math.max(1, Math.min(10, Number(STATE.aspdTuneLevel) || 1));
                 const factor = 1 + (level - 1) * 0.01;
                 return typeof base === 'number' && Number.isFinite(base) ? base * factor : base;
-            });;
+            });
             STATE.aspdHookInstalled = true;
             document.querySelectorAll('#nch-aspd-panel').forEach(panel => renderBoosterState(panel));
             console.info('[Night Camp Helper] ASPD calibration hook ready');
