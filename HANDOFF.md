@@ -371,3 +371,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Sale flow: open shop -> select Sell tab -> first click arms -> re-query the fresh sell-all button and verify tab + displayed amount -> second click -> verify coins increased or materials decreased. If any check fails, stop before buying potions or warping. No equipment-sale buttons are used.
 - Source commit: `aa6decd9222edd26bd29b07e8483fe88191fc777`.
 - Static/CI validation and live test of this exact version are pending. `main` untouched; no PR merged.
+
+
+## Sell-all refresh regression — 2026-12-13
+- Root cause confirmed in v1.3.6: after the first click, the fresh-button lookup used double-escaped regular expressions `/\\\\s+/g` and `/(\\\\d+)\\\\s*$/`. These match literal backslash sequences rather than whitespace/digits, so the refreshed sell-all button could not be recognized and the routine stopped with the refresh diagnostic.
+- Fixed both expressions in v1.3.7. Added explicit regression assertions for the fresh button label normalization and fresh amount parser, plus negative checks against the double-escaped forms.
+- Source commit: `522e71725eb753138879115d6ab6793eac78a086`; regression-test commit: `4b7614b18dfec7ca47e78fc5aac29bdab7325c9f`.
+- Scope remains limited to the two regexes and test coverage. The sale still uses the game's two-click flow, re-queries the refreshed DOM, and verifies coin/material changes before continuing. No live-game verification has yet been performed.
