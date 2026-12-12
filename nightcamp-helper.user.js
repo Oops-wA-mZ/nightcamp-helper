@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.1.1
+// @version      1.2.0
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -9,6 +9,10 @@
 // @updateURL    https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/main/nightcamp-helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/main/nightcamp-helper.user.js
 // @grant        unsafeWindow
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_xmlhttpRequest
+// @connect      api.telegram.org
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -19,17 +23,34 @@
 
     const win = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
 
+    const readInt = (key, fallback, min, max) => {
+        const raw = localStorage.getItem(key);
+        const value = raw === null || raw.trim() === '' ? fallback : Number.parseInt(raw, 10);
+        return Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+    };
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+    const gmGet = (key, fallback = '') => {
+        try { return typeof GM_getValue === 'function' ? GM_getValue(key, fallback) : fallback; }
+        catch (_) { return fallback; }
+    };
+    const gmSet = (key, value) => {
+        if (typeof GM_setValue !== 'function') throw new Error('Tampermonkey storage API unavailable');
+        return GM_setValue(key, value);
+    };
+
     const STATE = {
         enabled: false,
         targetMap: localStorage.getItem('nc_bot_map') || '',
-        maxPlayers: parseInt(localStorage.getItem('nc_bot_maxp') || '3', 10),
-        minPotRed: parseInt(localStorage.getItem('nc_bot_min_red') || '10', 10),
-        minPotBlue: parseInt(localStorage.getItem('nc_bot_min_blue') || '10', 10),
-        buyQtyRed: parseInt(localStorage.getItem('nc_bot_buy_red') || '50', 10),
-        buyQtyBlue: parseInt(localStorage.getItem('nc_bot_buy_blue') || '30', 10),
-        maxWeightPct: parseInt(localStorage.getItem('nc_bot_max_wt') || '85', 10),
-        tgToken: localStorage.getItem('nc_tg_token') || '',
-        tgChatId: localStorage.getItem('nc_tg_chatid') || '',
+        maxPlayers: readInt('nc_bot_maxp', 3, 2, 99),
+        minPotRed: readInt('nc_bot_min_red', 10, 0, 9999),
+        minPotBlue: readInt('nc_bot_min_blue', 10, 0, 9999),
+        buyQtyRed: readInt('nc_bot_buy_red', 50, 0, 9999),
+        buyQtyBlue: readInt('nc_bot_buy_blue', 30, 0, 9999),
+        maxWeightPct: readInt('nc_bot_max_wt', 85, 1, 1000),
+        tgToken: gmGet('nc_tg_token', ''),
+        tgChatId: gmGet('nc_tg_chatid', localStorage.getItem('nc_tg_chatid') || ''),
         lastHopTime: 0,
         busy: false,
         statusText: 'รอกดเริ่มทำงาน'
@@ -57,13 +78,13 @@
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
                 <div>🗺️ ปัจจุบัน: <b id="nch-curmap" style="color:#9ae6b4;">-</b></div>
-                <div>📍 เป้าหมาย: <b id="nch-map" style="color:#fbd38d;">${STATE.targetMap || 'ยังไม่บันทึก'}</b></div>
+                <div>📍 เป้าหมาย: <b id="nch-map" style="color:#fbd38d;">${escapeHtml(STATE.targetMap || 'ยังไม่บันทึก')}</b></div>
                 <div style="display:flex; justify-content:space-between;">
                     <span>🧪 ยา: <b id="nch-pots" style="color:#feb2b2;">0</b> / <b id="nch-sppots" style="color:#90cdf4;">0</b></span>
                     <span>🎒 หนัก: <b id="nch-wt" style="color:#faf089;">0%</b></span>
                 </div>
                 <div>👥 คนในแมพ: <b id="nch-players">1</b> คน</div>
-                <div style="font-size:11.5px; color:#a0aec0; margin-top:2px;">สถานะ: <span id="nch-status">${STATE.statusText}</span></div>
+                <div style="font-size:11.5px; color:#a0aec0; margin-top:2px;">สถานะ: <span id="nch-status">${escapeHtml(STATE.statusText)}</span></div>
             </div>
             <div style="display:flex; gap:5px; margin-bottom:6px;">
                 <button id="nch-setmap" style="flex:1; padding:4px; background:#3182ce; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">📌 จำแมพนี้</button>
@@ -103,8 +124,8 @@
             <details style="margin-bottom:7px; background:#1a202c; padding:5px 7px; border-radius:5px; border:1px solid #2d3748;">
                 <summary style="cursor:pointer; font-size:12px; color:#90cdf4;">🔔 ตั้งค่าแจ้งเตือน Telegram</summary>
                 <div style="margin-top:6px; display:flex; flex-direction:column; gap:5px;">
-                    <input id="nch-tg-token" type="password" placeholder="ใส่ Bot Token" value="${STATE.tgToken}" style="padding:4px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:4px; font-size:12px;">
-                    <input id="nch-tg-chat" type="text" placeholder="ใส่ Chat ID" value="${STATE.tgChatId}" style="padding:4px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:4px; font-size:12px;">
+                    <input id="nch-tg-token" type="password" placeholder="ใส่ Bot Token" value="${escapeHtml(STATE.tgToken)}" style="padding:4px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:4px; font-size:12px;">
+                    <input id="nch-tg-chat" type="text" placeholder="ใส่ Chat ID" value="${escapeHtml(STATE.tgChatId)}" style="padding:4px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:4px; font-size:12px;">
                     <button id="nch-tg-save" style="padding:4px; background:#319795; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">💾 บันทึก & ทดสอบส่งข้อความ</button>
                 </div>
             </details>
@@ -144,17 +165,25 @@
         const cfgSaveBtn = document.getElementById('nch-cfg-save');
         if (cfgSaveBtn) {
             cfgSaveBtn.addEventListener('click', () => {
-                STATE.minPotRed = parseInt(document.getElementById('nch-min-red').value, 10) || 10;
-                STATE.buyQtyRed = parseInt(document.getElementById('nch-buy-red').value, 10) || 50;
-                STATE.minPotBlue = parseInt(document.getElementById('nch-min-blue').value, 10) || 10;
-                STATE.buyQtyBlue = parseInt(document.getElementById('nch-buy-blue').value, 10) || 30;
-                STATE.maxWeightPct = parseInt(document.getElementById('nch-max-wt').value, 10) || 85;
+                try {
+                const values = [
+                    ['nch-min-red', 0, 9999], ['nch-buy-red', 0, 9999],
+                    ['nch-min-blue', 0, 9999], ['nch-buy-blue', 0, 9999],
+                    ['nch-max-wt', 1, 1000]
+                ].map(([id, min, max]) => {
+                    const raw = document.getElementById(id).value.trim();
+                    const value = Number(raw);
+                    if (raw === '' || !Number.isInteger(value) || value < min || value > max) throw new Error('ค่าตั้งค่าไม่ถูกต้อง: ' + id);
+                    return value;
+                });
+                [STATE.minPotRed, STATE.buyQtyRed, STATE.minPotBlue, STATE.buyQtyBlue, STATE.maxWeightPct] = values;
                 localStorage.setItem('nc_bot_min_red', STATE.minPotRed);
                 localStorage.setItem('nc_bot_buy_red', STATE.buyQtyRed);
                 localStorage.setItem('nc_bot_min_blue', STATE.minPotBlue);
                 localStorage.setItem('nc_bot_buy_blue', STATE.buyQtyBlue);
                 localStorage.setItem('nc_bot_max_wt', STATE.maxWeightPct);
                 setStatus('💾 บันทึกตั้งค่ายาและน้ำหนักแล้ว');
+                } catch (error) { setStatus('⚠️ ' + error.message); }
             });
         }
 
@@ -163,10 +192,20 @@
             tgSaveBtn.addEventListener('click', () => {
                 STATE.tgToken = document.getElementById('nch-tg-token').value.trim();
                 STATE.tgChatId = document.getElementById('nch-tg-chat').value.trim();
-                localStorage.setItem('nc_tg_token', STATE.tgToken);
-                localStorage.setItem('nc_tg_chatid', STATE.tgChatId);
-                sendTelegram('✅ เชื่อมต่อระบบแจ้งเตือน Night Camp Helper v1.1.1 สำเร็จ!');
-                setStatus('💾 บันทึก Telegram และส่งทดสอบแล้ว');
+                if (!STATE.tgToken || !/^[-0-9]+$/.test(STATE.tgChatId)) {
+                    setStatus('⚠️ กรุณาตรวจสอบ Bot Token และ Chat ID');
+                    return;
+                }
+                try {
+                    gmSet('nc_tg_token', STATE.tgToken);
+                    gmSet('nc_tg_chatid', STATE.tgChatId);
+                    localStorage.removeItem('nc_tg_token');
+                    localStorage.removeItem('nc_tg_chatid');
+                    sendTelegram('✅ ทดสอบการแจ้งเตือน Night Camp Helper v1.2.0');
+                    setStatus('💾 บันทึกค่า Telegram แล้ว กำลังส่งข้อความทดสอบ');
+                } catch (error) {
+                    setStatus('❌ บันทึก Token ไม่สำเร็จ: ' + error.message);
+                }
             });
         }
 
@@ -195,14 +234,39 @@
         }
     }
 
-    function sendTelegram(msg) {
-        if (!STATE.tgToken || !STATE.tgChatId) return;
-        const url = `https://api.telegram.org/bot${STATE.tgToken}/sendMessage`;
-        fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: STATE.tgChatId, text: `⛺ [Night Camp]\n${msg}` })
-        }).catch(() => {});
+    async function sendTelegram(msg) {
+        if (!STATE.tgToken || !STATE.tgChatId) return false;
+        if (!/^[-0-9]+$/.test(STATE.tgChatId) || !/^[0-9]+:[A-Za-z0-9_-]+$/.test(STATE.tgToken)) {
+            setStatus('⚠️ รูปแบบ Telegram Token/Chat ID ไม่ถูกต้อง');
+            return false;
+        }
+        try {
+            const url = `https://api.telegram.org/bot${STATE.tgToken}/sendMessage`;
+            const body = JSON.stringify({ chat_id: STATE.tgChatId, text: `⛺ [Night Camp]\n${String(msg).slice(0, 3500)}` });
+            let result;
+            if (typeof GM_xmlhttpRequest === 'function') {
+                result = await new Promise((resolve, reject) => GM_xmlhttpRequest({
+                    method: 'POST', url, headers: { 'Content-Type': 'application/json' }, data: body, timeout: 10000,
+                    onload: response => {
+                        let parsed;
+                        try { parsed = JSON.parse(response.responseText); } catch (_) { return reject(new Error('Invalid Telegram response')); }
+                        if (response.status < 200 || response.status >= 300) return reject(new Error(parsed?.description || `HTTP ${response.status}`));
+                        resolve(parsed);
+                    },
+                    onerror: () => reject(new Error('Telegram network error')),
+                    ontimeout: () => reject(new Error('Telegram request timed out'))
+                }));
+                if (result?.ok !== true) throw new Error(result?.description || 'Telegram rejected the message');
+            } else {
+                const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+                result = await response.json().catch(() => null);
+                if (!response.ok || result?.ok !== true) throw new Error(result?.description || `HTTP ${response.status}`);
+            }
+            return true;
+        } catch (error) {
+            setStatus('⚠️ Telegram ส่งไม่สำเร็จ: ' + error.message);
+            return false;
+        }
     }
 
     const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -227,9 +291,11 @@
     function realClick(el) {
         if (!el) return;
         const opts = { bubbles: true, cancelable: true, view: win };
-        el.dispatchEvent(new PointerEvent('pointerdown', opts));
+        if (typeof PointerEvent === 'function') {
+            el.dispatchEvent(new PointerEvent('pointerdown', opts));
+            el.dispatchEvent(new PointerEvent('pointerup', opts));
+        }
         el.dispatchEvent(new MouseEvent('mousedown', opts));
-        el.dispatchEvent(new PointerEvent('pointerup', opts));
         el.dispatchEvent(new MouseEvent('mouseup', opts));
         el.click();
     }
@@ -320,7 +386,7 @@
         if (NC.Maps && typeof NC.Maps.go === 'function' && NC.game && mapCode) {
             try {
                 NC.Maps.go(NC.game, mapCode);
-                return;
+                return true;
             } catch (e) {}
         }
 
@@ -335,13 +401,17 @@
             (mapCode && el.getAttribute('data-map') === mapCode) ||
             (el.getAttribute('data-map') && el.getAttribute('data-map').includes(targetKeyword))
         );
-        if (pin) realClick(pin);
-        else if (typeof NC.mapGo === 'function') NC.mapGo(targetKeyword);
+        if (pin) { realClick(pin); return true; }
+        if (typeof NC.mapGo === 'function') { NC.mapGo(targetKeyword); return true; }
+        return false;
     }
 
     // ================= ฟังก์ชันเดินไปหาลุงโกโก้ & ซื้อยาตามจำนวนที่ตั้งไว้ =================
     async function visitUncleCocoAndBuy(needRed, needBlue) {
         const NC = win.NC || {};
+        const before = getGameData();
+        const targetRed = before.potRed + needRed;
+        const targetBlue = before.potBlue + needBlue;
         setStatus('🏃 กำลังวิ่งไปหาร้านลุงโกโก้...');
 
         if (NC.QUI && typeof NC.QUI.press === 'function') {
@@ -372,7 +442,9 @@
             if (needRed > 0) NC.Shop.buy(NC.game, 'potion', needRed);
             await sleep(600);
             if (needBlue > 0) NC.Shop.buy(NC.game, 'sppotion', needBlue);
-            await sleep(600);
+            await sleep(900);
+            const after = getGameData();
+            return after.potRed >= targetRed && after.potBlue >= targetBlue;
         } else {
             const addRed = shopWin.querySelector('[data-cart="red"]');
             const addBlue = shopWin.querySelector('[data-cart="blue"]');
@@ -386,9 +458,13 @@
             }
             await sleep(400);
             const buyBtn = shopWin.querySelector('[data-cgo="1"]');
-            if (buyBtn && !buyBtn.disabled) realClick(buyBtn);
-            await sleep(800);
+            if (!buyBtn || buyBtn.disabled) return false;
+            realClick(buyBtn);
+            await sleep(1000);
+            const after = getGameData();
+            return after.potRed >= targetRed && after.potBlue >= targetBlue;
         }
+        return false;
     }
 
     // ================= ลำดับการทำงานอัตโนมัติ =================
@@ -437,8 +513,11 @@
                 setStatus(`📦 ${reason} กำลังวาร์ปกลับค่าย...`);
                 sendTelegram(`📦 ${reason} กำลังวาร์ปกลับค่ายเพื่อจัดการของและเติมยา`);
 
-                await warpToMap('ค่ายกลางป่า', 'camp');
+                const issued = await warpToMap('ค่ายกลางป่า', 'camp');
                 await sleep(4500);
+                const arrived = getGameData().isAtCamp;
+                if (!issued || !arrived) setStatus('⚠️ สั่งกลับค่ายแล้ว แต่ยังยืนยันการเดินทางไม่ได้');
+                else setStatus('✅ กลับถึงค่ายแล้ว');
                 STATE.busy = false;
                 return;
             }
@@ -466,14 +545,21 @@
             const needRed = Math.max(0, STATE.buyQtyRed - data.potRed);
             const needBlue = Math.max(0, STATE.buyQtyBlue - data.potBlue);
             if (needRed > 0 || needBlue > 0) {
-                await visitUncleCocoAndBuy(needRed, needBlue);
+                const purchased = await visitUncleCocoAndBuy(needRed, needBlue);
+                if (!purchased) setStatus('⚠️ ซื้อยาไม่สำเร็จหรือยังยืนยันจำนวนยาไม่ได้');
             }
 
-            setStatus(`🚀 กำลังวาร์ปกลับ "${STATE.targetMap}"...`);
-            await warpToMap(STATE.targetMap, null);
-
+            const returnMap = STATE.targetMap;
+            setStatus(`🚀 กำลังวาร์ปกลับ "${returnMap}"...`);
+            const issued = await warpToMap(returnMap, null);
             await sleep(4500);
-            triggerAutoOnce();
+            const returned = getGameData().mapName === returnMap;
+            if (issued && returned) {
+                triggerAutoOnce();
+                setStatus('✅ กลับถึงแมพเป้าหมายแล้ว');
+            } else {
+                setStatus('⚠️ กลับแมพเป้าหมายไม่สำเร็จหรือยังยืนยันไม่ได้');
+            }
             STATE.busy = false;
             return;
         }
@@ -492,12 +578,17 @@
                     await sleep(1000);
                     const chItems = Array.from(document.querySelectorAll('#chw-list button, #chw-list .chw-row'));
                     const targetCh = chItems.find(el => !el.classList.contains('on') && !el.classList.contains('cur'));
-                    if (targetCh) {
-                        realClick(targetCh);
+                    const oldCh = data.chId;
+                    if (targetCh) realClick(targetCh);
+                    await sleep(2500);
+                    const hopVerified = Boolean(targetCh && getGameData().chId !== oldCh);
+                    if (hopVerified) {
                         STATE.lastHopTime = Date.now();
-                        sendTelegram(`🏃 พบผู้เล่น ${data.playerCount} คนในแมพ "${data.mapName}" สลับแชนแนลใหม่แล้ว`);
+                        sendTelegram(`🏃 พบผู้เล่น ${data.playerCount} คนในแมพ "${data.mapName}" ยืนยันการเปลี่ยน CH แล้ว`);
+                    } else {
+                        setStatus('⚠️ ยังยืนยันการเปลี่ยนแชนแนลไม่ได้');
                     }
-                    await sleep(1000);
+                    await sleep(500);
                     const closeCh = document.getElementById('chw-x');
                     if (closeCh) realClick(closeCh);
                     await sleep(3500);
@@ -515,5 +606,11 @@
         setStatus('✅ กำลังเฝ้าระวังต่อเนื่อง...');
     }
 
-    setInterval(runRoutine, 1500);
+    setInterval(() => {
+        runRoutine().catch(error => {
+            STATE.busy = false;
+            setStatus('❌ Routine error: ' + (error?.message || String(error)));
+            console.error('[Night Camp Helper] routine failed:', error);
+        });
+    }, 1500);
 })();
