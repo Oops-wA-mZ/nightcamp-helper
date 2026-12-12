@@ -50,11 +50,11 @@ assert.doesNotMatch(source, /NC\.Shop\.called\(NC\.game\)/);
 assert.doesNotMatch(source, /NC\.Vend\.walkToCamp/);
 assert.match(source, /readGameAutoState/);
 assert.match(source, /function maybeDashWhileFarming\(data\)/);
-assert.doesNotMatch(source, /^\s*maybeDashWhileFarming\(data\);/m);
-assert.match(source, /Do not dash during ordinary farming/);
-assert.match(source, /distant-loot target\/distance signal/);
+assert.match(source, /^\s*maybeDashWhileFarming\(data\);/m);
+assert.match(source, /Keep Shift dash active during farming/);
+assert.match(source, /whether the dropped item is nearby or far away/);
 assert.match(source, /key: 'Shift', code: 'ShiftLeft'/);
-assert.match(source, /now - STATE\.lastDashTime < 3000/);
+assert.match(source, /now - STATE\.lastDashTime < 1500/);
 assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.3\.1'/);
 
 
