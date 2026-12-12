@@ -114,9 +114,18 @@
         let collapsed = false;
         try { collapsed = localStorage.getItem('nc_helper_ui_collapsed') === '1'; } catch (_) {}
         if (collapsed) {
-            const rect = ui.getBoundingClientRect();
-            mini.style.left = Math.max(0, Math.min(window.innerWidth - 50, rect.left)) + 'px';
-            mini.style.top = Math.max(0, Math.min(window.innerHeight - 50, rect.top)) + 'px';
+            let left = 14;
+            let top = 85;
+            try {
+                const saved = JSON.parse(localStorage.getItem('nc_helper_ui_bounds') || 'null');
+                if (saved && Number.isFinite(saved.left)) left = saved.left;
+                if (saved && Number.isFinite(saved.top)) top = saved.top;
+            } catch (_) {
+                const rect = ui.getBoundingClientRect();
+                if (rect.width && rect.height) { left = rect.left; top = rect.top; }
+            }
+            mini.style.left = Math.max(0, Math.min(window.innerWidth - 50, left)) + 'px';
+            mini.style.top = Math.max(0, Math.min(window.innerHeight - 50, top)) + 'px';
             ui.style.display = 'none';
             mini.style.display = 'flex';
         } else {
