@@ -8,7 +8,7 @@ Tampermonkey userscript สำหรับช่วยจัดการกา�
 3. เปิดเกม ตั้งค่าแมพเป้าหมาย จำนวนยา และเกณฑ์น้ำหนักก่อนเริ่ม
 4. หากใช้ Telegram ให้ตั้ง Bot Token และ Chat ID ในแผงควบคุม แล้วทดสอบส่ง
 
-รุ่น 1.2.0 เก็บ Telegram Bot Token ในพื้นที่จัดเก็บแยกของ Tampermonkey (GM_setValue) แทน localStorage ของเว็บไซต์ และย้าย Token เก่าหลังจากบันทึกในพื้นที่ปลอดภัยสำเร็จ
+รุ่น 1.2.0 เก็บ Telegram Bot Token ในพื้นที่จัดเก็บแยกของ Tampermonkey (GM_setValue) แทน localStorage ของเว็บไซต์ ผู้ใช้ต้องกรอก Token ใหม่ในแผงควบคุมเพื่อบันทึกลงพื้นที่ดังกล่าว (ระบบจะไม่ย้าย Token เก่าอัตโนมัติ)
 
 ## ความสามารถ
 - แสดงแมพปัจจุบัน/เป้าหมาย จำนวนผู้เล่น ยาแดง ยาฟ้า และน้ำหนักกระเป๋า
@@ -35,7 +35,7 @@ node tests/security-check.mjs
 
 ## Changelog
 ### v1.2.0
-- ย้าย Telegram Token ไป Tampermonkey isolated storage พร้อม migration จาก localStorage
+- ย้าย Telegram Token ไป Tampermonkey isolated storage โดยไม่เก็บ Token ใน localStorage
 - ป้องกัน HTML injection ในข้อมูลที่นำไปแสดงใน UI
 - ตรวจผล Telegram API, การเดินทาง, การซื้อยา และการย้าย CH
 - จำกัดช่วงค่าตั้งค่าและรองรับค่า 0
