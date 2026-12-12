@@ -48,7 +48,8 @@
         minPotBlue: readInt('nc_bot_min_blue', 10, 0, 9999),
         buyQtyRed: readInt('nc_bot_buy_red', 50, 0, 9999),
         buyQtyBlue: readInt('nc_bot_buy_blue', 30, 0, 9999),
-        maxWeightPct: readInt('nc_bot_max_wt', 85, 1, 1000),
+        maxWeightPct: readInt('nc_bot_max_wt', 85, 10, 100),
+        minDurPct: readInt('nc_bot_min_dur', 25, 1, 99),
         tgToken: gmGet('nc_tg_token', ''),
         tgChatId: gmGet('nc_tg_chatid', localStorage.getItem('nc_tg_chatid') || ''),
         lastHopTime: 0,
@@ -64,7 +65,7 @@
         const ui = document.createElement('div');
         ui.id = 'nc-helper-ui';
         ui.style.cssText = `
-            position: fixed; bottom: 135px; left: 14px; z-index: 2147483647;
+            position: fixed; top: 85px; left: 14px; z-index: 2147483647;
             background: rgba(18, 22, 28, 0.94); color: #f0f4f8;
             border: 2px solid #4299e1; border-radius: 10px;
             padding: 10px 12px; font-family: sans-serif; font-size: 12.5px;
@@ -73,7 +74,7 @@
         `;
         ui.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #2c3545; padding-bottom:5px;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.1.1</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.1</strong>
                 <span id="nch-ch" style="font-size:11px; background:#2d3748; padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -117,6 +118,10 @@
                     <div style="grid-column: span 2;">
                         <label>กลับค่ายเมื่อน้ำหนักเกิน (%)</label>
                         <input id="nch-max-wt" type="number" value="${STATE.maxWeightPct}" style="width:100%; box-sizing:border-box; padding:3px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:3px;">
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <label>ซ่อมเมื่อความทนทานอาวุธต่ำกว่า (%)</label>
+                        <input id="nch-min-dur" type="number" min="1" max="99" value="${STATE.minDurPct}" style="width:100%; box-sizing:border-box; padding:3px; background:#2d3748; color:#fff; border:1px solid #4a5568; border-radius:3px;">
                     </div>
                     <button id="nch-cfg-save" style="grid-column: span 2; padding:4px; background:#2b6cb0; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:11.5px;">💾 บันทึกค่าตั้งค่ายา</button>
                 </div>
@@ -169,19 +174,20 @@
                 const values = [
                     ['nch-min-red', 0, 9999], ['nch-buy-red', 0, 9999],
                     ['nch-min-blue', 0, 9999], ['nch-buy-blue', 0, 9999],
-                    ['nch-max-wt', 1, 1000]
+                    ['nch-max-wt', 10, 100], ['nch-min-dur', 1, 99]
                 ].map(([id, min, max]) => {
                     const raw = document.getElementById(id).value.trim();
                     const value = Number(raw);
                     if (raw === '' || !Number.isInteger(value) || value < min || value > max) throw new Error('ค่าตั้งค่าไม่ถูกต้อง: ' + id);
                     return value;
                 });
-                [STATE.minPotRed, STATE.buyQtyRed, STATE.minPotBlue, STATE.buyQtyBlue, STATE.maxWeightPct] = values;
+                [STATE.minPotRed, STATE.buyQtyRed, STATE.minPotBlue, STATE.buyQtyBlue, STATE.maxWeightPct, STATE.minDurPct] = values;
                 localStorage.setItem('nc_bot_min_red', STATE.minPotRed);
                 localStorage.setItem('nc_bot_buy_red', STATE.buyQtyRed);
                 localStorage.setItem('nc_bot_min_blue', STATE.minPotBlue);
                 localStorage.setItem('nc_bot_buy_blue', STATE.buyQtyBlue);
                 localStorage.setItem('nc_bot_max_wt', STATE.maxWeightPct);
+                localStorage.setItem('nc_bot_min_dur', STATE.minDurPct);
                 setStatus('💾 บันทึกตั้งค่ายาและน้ำหนักแล้ว');
                 } catch (error) { setStatus('⚠️ ' + error.message); }
             });
@@ -360,6 +366,22 @@
             }
         }
 
+        let minDurPct = 100;
+        try {
+            const equipment = P.equip || P.equipped || P.gear || {};
+            for (const item of Object.values(equipment)) {
+                if (!item || typeof item !== 'object') continue;
+                const current = item.dur ?? item.durability;
+                const maximum = item.maxDur ?? item.maxDurability ?? 100;
+                if (typeof current === 'number' && Number.isFinite(current) && typeof maximum === 'number' && maximum > 0) {
+                    minDurPct = Math.min(minDurPct, Math.max(0, Math.round(current / maximum * 100)));
+                }
+            }
+            const warning = document.querySelector('[class*="dur-low"], [class*="broken"], #dur-warn');
+            if (warning && warning.offsetParent !== null) minDurPct = Math.min(minDurPct, 10);
+        } catch (_) {}
+        const needRepair = minDurPct < STATE.minDurPct;
+
         const goHomeBtn = document.getElementById('p3f-go');
         const fallWin = document.getElementById('p3fall');
         const isDead = Boolean(
@@ -377,32 +399,72 @@
             }
         } catch (e) {}
 
-        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct };
+        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, minDurPct, needRepair };
     }
 
     // ================= ฟังก์ชันวาร์ปไปแมพที่ต้องการ =================
     async function warpToMap(targetKeyword, mapCode) {
         const NC = win.NC || {};
-        if (NC.Maps && typeof NC.Maps.go === 'function' && NC.game && mapCode) {
-            try {
-                NC.Maps.go(NC.game, mapCode);
-                return true;
-            } catch (e) {}
+        const G = NC.game || {};
+        let resolvedCode = mapCode || '';
+        if (!resolvedCode && targetKeyword) {
+            if (/ค่ายกลางป่า|^ค่าย$/.test(targetKeyword)) resolvedCode = 'camp';
+            else if (NC.MAPS) {
+                const entry = Object.entries(NC.MAPS).find(([, item]) =>
+                    item && typeof item.name === 'string' && (item.name === targetKeyword || item.name.includes(targetKeyword))
+                );
+                if (entry) resolvedCode = entry[0];
+            }
         }
 
-        const mapWin = document.getElementById('mapwin');
-        if (mapWin && getComputedStyle(mapWin).display === 'none') {
-            const mapBtn = Array.from(document.querySelectorAll('button, div, span')).find(el => el.innerText && el.innerText.trim() === 'แผนที่');
-            if (mapBtn) realClick(mapBtn);
-            await sleep(1000);
+        // Primary: open map window, select the target pin, then press its warp button.
+        if (resolvedCode) {
+            try {
+                if (NC.MapWin && typeof NC.MapWin.open === 'function') NC.MapWin.open();
+                else {
+                    const mapLauncher = document.querySelector('.sh');
+                    if (mapLauncher) realClick(mapLauncher);
+                }
+                await sleep(450);
+                if (NC.MapWin && typeof NC.MapWin.select === 'function') {
+                    try { NC.MapWin.select(resolvedCode); } catch (_) {}
+                }
+                const pin = Array.from(document.querySelectorAll('.mw-pin[data-map]'))
+                    .find(el => el.getAttribute('data-map') === String(resolvedCode));
+                if (pin) realClick(pin);
+                await sleep(350);
+                const warpButtons = Array.from(document.querySelectorAll('.mw-warp[data-warp], .mw-warp'));
+                const warpBtn = warpButtons.find(el =>
+                    (!el.getAttribute('data-warp') || el.getAttribute('data-warp') === String(resolvedCode)) &&
+                    !el.disabled && el.offsetParent !== null
+                );
+                if (warpBtn) {
+                    realClick(warpBtn);
+                    await sleep(350);
+                    const close = document.getElementById('mw-close');
+                    if (close) realClick(close);
+                    return true;
+                }
+                const close = document.getElementById('mw-close');
+                if (close) realClick(close);
+            } catch (error) {
+                console.warn('[Night Camp Helper] map UI warp failed:', error);
+            }
         }
-        const pin = Array.from(document.querySelectorAll('.mw-pin, [data-map], button')).find(el =>
-            (el.innerText && el.innerText.includes(targetKeyword)) ||
-            (mapCode && el.getAttribute('data-map') === mapCode) ||
-            (el.getAttribute('data-map') && el.getAttribute('data-map').includes(targetKeyword))
-        );
-        if (pin) { realClick(pin); return true; }
-        if (typeof NC.mapGo === 'function') { NC.mapGo(targetKeyword); return true; }
+
+        // Fallbacks are issued only when the direct map UI did not expose a usable warp button.
+        if (resolvedCode && NC.Maps && typeof NC.Maps.go === 'function') {
+            try { NC.Maps.go(G, resolvedCode); return true; } catch (_) {}
+        }
+        if (resolvedCode && NC.Travel && typeof NC.Travel.go === 'function') {
+            try {
+                const def = (NC.MAPS && NC.MAPS[resolvedCode]) || {};
+                const x = def.spawn && Number.isFinite(def.spawn.x) ? def.spawn.x : 500;
+                const y = def.spawn && Number.isFinite(def.spawn.y) ? def.spawn.y : 500;
+                NC.Travel.go(G, { map: resolvedCode, x, y, r: 150, name: targetKeyword || resolvedCode });
+                return true;
+            } catch (_) {}
+        }
         return false;
     }
 
@@ -480,6 +542,8 @@
         const wtEl = document.getElementById('nch-wt');
 
         if (chEl) chEl.textContent = `CH: ${data.chId}`;
+        const durabilityEl = document.getElementById('nch-status');
+        if (durabilityEl && data.needRepair) setStatus(`⚠️ อาวุธเหลือ ${data.minDurPct}% (เกณฑ์ ${STATE.minDurPct}%)`);
         if (curMapEl) curMapEl.textContent = data.mapName || 'ไม่พบชื่อแมพ';
         if (plEl) plEl.textContent = data.playerCount;
         if (potEl) potEl.textContent = data.potRed;
@@ -506,10 +570,11 @@
             const lowRed = data.potRed < STATE.minPotRed;
             const lowBlue = data.potBlue < STATE.minPotBlue;
             const overWeight = data.weightPct >= STATE.maxWeightPct;
+            const needRepair = data.needRepair;
 
-            if (lowRed || lowBlue || overWeight) {
+            if (lowRed || lowBlue || overWeight || needRepair) {
                 STATE.busy = true;
-                const reason = overWeight ? `น้ำหนักเกิน (${data.weightPct}%)` : `ยาเหลือน้อย (แดง ${data.potRed} / ฟ้า ${data.potBlue})`;
+                const reason = overWeight ? `น้ำหนักเกิน (${data.weightPct}%)` : needRepair ? `ความทนทานอาวุธต่ำ (${data.minDurPct}%)` : `ยาเหลือน้อย (แดง ${data.potRed} / ฟ้า ${data.potBlue})`;
                 setStatus(`📦 ${reason} กำลังวาร์ปกลับค่าย...`);
                 sendTelegram(`📦 ${reason} กำลังวาร์ปกลับค่ายเพื่อจัดการของและเติมยา`);
 
@@ -527,7 +592,7 @@
         if (data.isAtCamp && STATE.targetMap && !STATE.targetMap.includes('ค่ายกลางป่า') && !STATE.targetMap.includes('เวอร์ชัน')) {
             STATE.busy = true;
 
-            setStatus('🔨 กำลังซ่อมอุปกรณ์...');
+            setStatus(`🔨 กำลังตรวจ/ซ่อมอุปกรณ์ (เกณฑ์อาวุธ ${STATE.minDurPct}%)...`);
             const repairTab = Array.from(document.querySelectorAll('.cg-ph, button, span')).find(el => el.innerText.trim() === 'ซ่อมของ');
             if (win.NC && win.NC.CraftGo && typeof win.NC.CraftGo.open === 'function') {
                 win.NC.CraftGo.open('repair');
@@ -546,7 +611,11 @@
             const needBlue = Math.max(0, STATE.buyQtyBlue - data.potBlue);
             if (needRed > 0 || needBlue > 0) {
                 const purchased = await visitUncleCocoAndBuy(needRed, needBlue);
-                if (!purchased) setStatus('⚠️ ซื้อยาไม่สำเร็จหรือยังยืนยันจำนวนยาไม่ได้');
+                if (!purchased) {
+                    setStatus('⚠️ ซื้อยาไม่สำเร็จหรือยังยืนยันจำนวนยาไม่ได้ — หยุดก่อนกลับไปฟาร์ม');
+                    STATE.busy = false;
+                    return;
+                }
             }
 
             const returnMap = STATE.targetMap;
