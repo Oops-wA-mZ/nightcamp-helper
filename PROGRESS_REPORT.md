@@ -144,3 +144,11 @@
 - Updated static checks for Shift/cooldown and HUD refresh. Synthetic keyboard events may be ignored by game code that requires trusted physical input; live dash behavior still needs in-game verification. Branch `work/v1.2.1-feature-parity` only; `main` untouched and PRs not merged.
 
 - CI validation run 176 completed successfully: userscript syntax check and static security checks passed after removing two obsolete potion-target assertions from the test file. This is not a live-game dash test.
+
+
+## 2026-12-13 — ปรับ Shift ให้ใช้เฉพาะวิ่งเก็บของไกล (v1.2.8)
+- ผู้ใช้ยืนยันว่า Shift ใช้เฉพาะตอนวิ่งไปเก็บของตกพื้นที่อยู่ไกล ไม่ใช่ใช้ระหว่างฟาร์มปกติ
+- ถอดการเรียกแดชแบบไม่มีเงื่อนไขออกจาก routine แล้ว เพื่อไม่ให้กด Shift เองระหว่างฟาร์ม
+- ตัวส่ง Shift ถูกพักไว้จนกว่าจะตรวจพบเป้าหมายของตกพื้นและระยะไกลจากข้อมูลเกมได้อย่างน่าเชื่อถือ
+- คูลดาวน์ 3 วินาทีจะเป็นเพียงตัวจำกัดความถี่เมื่อมีเป้าหมายเก็บของไกล ไม่ใช่รอบเวลาสั่งแดช
+- อัปเดตเวอร์ชันเป็น 1.2.8 และ static regression checks; ยังไม่ถือว่าทดสอบในเกมจริง; `main` ไม่ถูกแก้และ PR ยังไม่ merge
