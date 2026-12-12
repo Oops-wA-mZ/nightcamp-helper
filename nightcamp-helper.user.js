@@ -568,20 +568,120 @@
         return false;
     }
 
-    // Shop travel/buy is deliberately fail-closed until the game's NPC route
-    // and purchase interaction are verified. NC.Shop.called only reports availability;
-    // it is not a travel command.
+    // The original v1.1.1 helper and README document this exact in-game route.
+    // Do not use NC.Shop.called as travel: it only checks Coco availability.
     async function visitUncleCocoAndBuy(needRed, needBlue) {
-        setStatus('⛔ เส้นทางไปลุงโกโก้/คำสั่งซื้อยายังไม่ยืนยัน — ไม่สั่งเดินทางหรือซื้อแบบคาดเดา');
-        return false;
+        const NC = win.NC || {};
+        const before = getGameData();
+        const targetRed = before.potRed + needRed;
+        const targetBlue = before.potBlue + needBlue;
+        if (!NC.QUI || typeof NC.QUI.press !== 'function') {
+            setStatus('⚠️ ไม่พบคำสั่งเดินทางที่ใช้ในเวอร์ชันเดิม (wc:coco:go)');
+            return false;
+        }
+
+        setStatus('🏃 กำลังเดินทางไปหาร้านลุงโกโก้...');
+        try {
+            NC.QUI.press('wc:coco:go');
+        } catch (error) {
+            console.warn('[Night Camp Helper] Coco travel command failed:', error);
+            setStatus('⚠️ สั่งเดินทางไปลุงโกโก้ไม่สำเร็จ');
+            return false;
+        }
+
+        let shopWin = null;
+        for (let attempt = 0; attempt < 24; attempt++) {
+            await sleep(500);
+            const candidate = document.getElementById('qu-bcoco');
+            if (candidate && candidate.offsetParent !== null) {
+                shopWin = candidate;
+                break;
+            }
+        }
+        if (!shopWin) {
+            setStatus('⚠️ สั่งเดินทางแล้วแต่ไม่พบหน้าร้านลุงโกโก้ — ไม่กลับไปฟาร์ม');
+            return false;
+        }
+
+        setStatus(`🧪 ถึงร้านแล้ว: ซื้อยาแดง ${needRed} / ยาฟ้า ${needBlue}`);
+        try {
+            if (NC.Shop && typeof NC.Shop.buy === 'function' && NC.game) {
+                if (needRed > 0) NC.Shop.buy(NC.game, 'potion', needRed);
+                await sleep(600);
+                if (needBlue > 0) NC.Shop.buy(NC.game, 'sppotion', needBlue);
+            } else {
+                const addRed = shopWin.querySelector('[data-cart="red"]');
+                const addBlue = shopWin.querySelector('[data-cart="blue"]');
+                if ((needRed > 0 && !addRed) || (needBlue > 0 && !addBlue)) return false;
+                if (needRed > 0) {
+                    for (let i = 0; i < Math.ceil(needRed / 10); i++) {
+                        realClick(addRed);
+                        await sleep(100);
+                    }
+                }
+                if (needBlue > 0) {
+                    for (let i = 0; i < Math.ceil(needBlue / 10); i++) {
+                        realClick(addBlue);
+                        await sleep(100);
+                    }
+                }
+                await sleep(400);
+                const buyButton = shopWin.querySelector('[data-cgo="1"]');
+                if (!buyButton || buyButton.disabled) return false;
+                realClick(buyButton);
+            }
+        } catch (error) {
+            console.warn('[Night Camp Helper] Coco purchase failed:', error);
+            return false;
+        }
+
+        await sleep(1000);
+        const after = getGameData();
+        const verified = after.potRed >= targetRed && after.potBlue >= targetBlue;
+        if (!verified) setStatus('⚠️ ซื้อยาแล้วแต่จำนวนยาในตัวละครยังไม่ถึงเป้าหมาย');
+        return verified;
     }
 
     async function repairEquipmentAtCamp(data) {
         if (!data.needRepair) return true;
-        // Neither the repair-panel selectors nor the forge interaction have been
-        // verified in a live game. Do not open/click a guessed repair control.
-        setStatus('⛔ คำสั่งซ่อมและผลยืนยันการซ่อมยังไม่ผ่านการตรวจสอบ — ไม่สั่งซ่อมแบบคาดเดา');
-        return false;
+        const NC = win.NC || {};
+        if (!NC.CraftGo || typeof NC.CraftGo.open !== 'function') {
+            setStatus('⚠️ ไม่พบคำสั่งเปิดหน้าซ่อมของ');
+            return false;
+        }
+
+        setStatus('🔨 เปิดหน้าซ่อมอุปกรณ์...');
+        try {
+            NC.CraftGo.open('repair');
+            await sleep(900);
+            const repairAll = document.getElementById('cg-all');
+            if (!repairAll || repairAll.disabled || repairAll.offsetParent === null) {
+                if (typeof NC.CraftGo.close === 'function') NC.CraftGo.close();
+                else document.getElementById('cg-close')?.click();
+                setStatus('⚠️ ไม่พบปุ่มซ่อมทั้งหมดที่พร้อมใช้งาน');
+                return false;
+            }
+
+            realClick(repairAll);
+            await sleep(1200);
+            if (typeof NC.CraftGo.close === 'function') NC.CraftGo.close();
+            else {
+                const closeButton = document.getElementById('cg-close');
+                if (closeButton) realClick(closeButton);
+            }
+            await sleep(500);
+
+            const after = getGameData();
+            const repaired = after.durabilityKnown && after.minDurPct >= STATE.minDurPct;
+            if (!repaired) setStatus('⚠️ สั่งซ่อมแล้วแต่ยังยืนยันความทนทานหลังซ่อมไม่ได้');
+            return repaired;
+        } catch (error) {
+            console.warn('[Night Camp Helper] repair panel failed:', error);
+            try {
+                if (typeof NC.CraftGo.close === 'function') NC.CraftGo.close();
+            } catch (_) {}
+            return false;
+        }
     }
 
     // ================= ลำดับการทำงานอัตโนมัติ =================
