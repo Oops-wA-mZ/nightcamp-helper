@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const source = readFileSync(new URL('../nightcamp-helper.user.js', import.meta.url), 'utf8');
-assert.match(source, /@version\s+1.2.6/);
+assert.match(source, /@version\s+1.2.7/);
 assert.match(source, /@grant\s+GM_getValue/);
 assert.match(source, /@grant\s+GM_setValue/);
 assert.match(source, /@grant\s+GM_xmlhttpRequest/);
@@ -44,6 +44,10 @@ assert.doesNotMatch(source, /triggerAutoOnce/);
 assert.doesNotMatch(source, /NC\.Shop\.called\(NC\.game\)/);
 assert.doesNotMatch(source, /NC\.Vend\.walkToCamp/);
 assert.match(source, /readGameAutoState/);
+assert.match(source, /maybeDashWhileFarming\(data\)/);
+assert.match(source, /key: 'Shift', code: 'ShiftLeft'/);
+assert.match(source, /now - STATE\.lastDashTime < 3000/);
+assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.2\.7'/);
 
 
 assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
