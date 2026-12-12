@@ -217,7 +217,7 @@
 
         const toggleBtn = document.getElementById('nch-toggle');
         if (toggleBtn) {
-            toggleBtn.addEventListener('click', (e) => {
+            toggleBtn.addEventListener('click', async (e) => {
                 if (!STATE.enabled) {
                     const data = getGameData();
                     if (!data.isReady) {
@@ -255,11 +255,41 @@
                         setStatus('⛔ Pre-Flight: ไม่พบแผนที่เป้าหมายหรือ API วาร์ปจริงของเกม');
                         return;
                     }
+
+                    // Fail closed: never release the character to hunt when weapon durability
+                    // cannot be read. The value must come from a supported live field/UI signal.
+                    if (!data.durabilityKnown) {
+                        setStatus('⛔ Pre-Flight: อ่านความทนทานอาวุธไม่ได้ — ยังไม่เปิด Auto และไม่ออกล่า');
+                        return;
+                    }
+
+                    const startButton = e.currentTarget;
+                    STATE.busy = true;
+                    setStatus('🛡️ เตรียมตัวก่อนล่า: กำลังกลับค่ายเพื่อตรวจยา/อุปกรณ์...');
+                    if (!data.isAtCamp) {
+                        const campIssued = await warpToMap('ค่ายกลางป่า', 'camp');
+                        const campData = getGameData();
+                        if (!campIssued || !campData.isAtCamp) {
+                            STATE.busy = false;
+                            setStatus('⛔ กลับค่ายไม่สำเร็จหรือยืนยันตำแหน่งไม่ได้ — คงปิด Auto ไว้');
+                            return;
+                        }
+                    }
+
+                    const campCheck = getGameData();
+                    if (!campCheck.isReady || campCheck.isDead || !campCheck.isAtCamp || !campCheck.durabilityKnown) {
+                        STATE.busy = false;
+                        setStatus('⛔ Pre-Flight ไม่ผ่าน: สถานะตัวละคร/ค่าย/ความทนทานยังยืนยันไม่ได้ — คงปิด Auto ไว้');
+                        return;
+                    }
+
+                    // Do not toggle the game's Auto here. runRoutine() performs camp
+                    // preparation first and only enables Auto after verified return to target.
                     STATE.enabled = true;
-                    e.currentTarget.textContent = '⏹ หยุดระบบผู้ช่วย';
-                    e.currentTarget.style.background = '#e53e3e';
-                    setStatus('✅ Pre-Flight ผ่าน กำลังเริ่มระบบผู้ช่วย...');
-                    triggerAutoOnce();
+                    STATE.busy = false;
+                    startButton.textContent = '⏹ หยุดระบบผู้ช่วย';
+                    startButton.style.background = '#e53e3e';
+                    setStatus('🛡️ เริ่มขั้นตอนเตรียมตัวที่ค่ายแล้ว — ยังไม่เปิด Auto');
                 } else {
                     STATE.enabled = false;
                     e.currentTarget.textContent = '▶ เริ่มระบบผู้ช่วย';
