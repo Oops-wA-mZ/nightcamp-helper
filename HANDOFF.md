@@ -246,3 +246,9 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 ## 2026-12-13 — HUD version label correction
 - Confirmed script metadata was already `@version 1.2.2`, but the visible HUD title and Telegram test message still hard-coded `v1.2.1`.
 - Updated both visible labels to `v1.2.2`. This is a display-label correction; gameplay behavior is unchanged.
+
+
+## 2026-12-13 — Auto OFF false-positive fix
+- Found `readGameAutoState()` checked the `on` CSS class before the game's explicit `[data-f="afon"]` label.
+- Changed precedence: explicit `ON`/`OFF` label first; CSS class is only a fallback when the label is absent. This prevents a stale `on` class from blocking startup when the game label says `OFF`.
+- No other routine behavior changed. Requires live-game verification.
