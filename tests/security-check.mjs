@@ -36,21 +36,26 @@ assert.match(source, /if \(!data\.isReady\)/);
 assert.match(source, /กรุณาเลือกแมพเป้าหมายก่อนเริ่ม/);
 
 assert.match(source, /function getGameAutoButton/);
-assert.match(source, /getAttribute\('aria-pressed'\)/);
+assert.match(source, /\[data-a="autoT"\]/);
 assert.match(source, /async function setGameAutoEnabled\(enabled\)/);
 assert.match(source, /await setGameAutoEnabled\(false\)/);
 assert.match(source, /await setGameAutoEnabled\(true\)/);
 assert.doesNotMatch(source, /triggerAutoOnce/);
 assert.doesNotMatch(source, /NC\.Shop\.called\(NC\.game\)/);
 assert.doesNotMatch(source, /NC\.Vend\.walkToCamp/);
-assert.match(source, /aria-pressed ที่ยืนยันสถานะได้/);
+assert.match(source, /readGameAutoState/);
 
 
 assert.match(source, /NC\.QUI\.press\('wc:coco:go'\)/);
 assert.match(source, /targetRed/);
 assert.match(source, /targetBlue/);
-assert.match(source, /NC\.CraftGo\.open\('repair'\)/);
-assert.match(source, /getElementById\('cg-all'\)/);
+assert.match(source, /P\.dur && P\.dur\.weapon/);
+assert.match(source, /durUI\.rows\(\)/);
+assert.match(source, /row\.slot === 'weapon'/);
+assert.match(source, /durUI\.press\(G, weapon\.c\.u\)/);
+assert.match(source, /durUI\.near\(G\)/);
 assert.match(source, /after\.minDurPct >= STATE\.minDurPct/);
+assert.doesNotMatch(source, /NC\.CraftGo\.open\('repair'\)/);
+assert.doesNotMatch(source, /getElementById\('cg-all'\)/);
 
 console.log('Static security checks passed.');
