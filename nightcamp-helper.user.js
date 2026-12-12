@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.9
+// @version      1.3.0
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -140,7 +140,7 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.2.9';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.0';
             existingUI.dataset.nchVersion = '1.2.9';
             ensureCollapseControls(existingUI);
             return;
@@ -162,7 +162,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.9</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.3.0</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -798,6 +798,63 @@
             return false;
         }
 
+        // Sell eligible junk materials at Coco on every camp visit before buying potions.
+        // Use the game's own "sell all materials" control; never click individual gear-sale buttons.
+        const sellTab = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
+            .filter(button => button.offsetParent !== null && !button.disabled);
+        if (sellTab.length === 1 && !sellTab[0].classList.contains('on')) sellTab[0].click();
+
+        let sellAllButton = null;
+        for (let attempt = 0; attempt < 20; attempt++) {
+            await sleep(250);
+            const candidates = Array.from(document.querySelectorAll('button[data-sellall="1"]'))
+                .filter(button => button.offsetParent !== null && !button.disabled &&
+                    button.textContent.replace(/\\s+/g, ' ').trim().startsWith('ขายวัสดุทั้งหมด'));
+            if (candidates.length === 1) { sellAllButton = candidates[0]; break; }
+            if (candidates.length > 1) {
+                setStatus('⚠️ พบปุ่มขายวัสดุทั้งหมดหลายปุ่ม — ไม่กดเพื่อป้องกันขายซ้ำ');
+                return false;
+            }
+        }
+
+        if (sellAllButton) {
+            const displayedValue = Number((sellAllButton.textContent.replace(/,/g, '').match(/(\\d+)\\s*$/) || [])[1] || 0);
+            if (displayedValue > 0) {
+                const player = NC.game.player;
+                const coinsBefore = Number(player.coins) || 0;
+                const matsBefore = Object.values(player.mats || {}).reduce((sum, value) =>
+                    sum + (Number.isFinite(Number(value)) ? Number(value) : 0), 0);
+                setStatus('💰 กำลังขายวัสดุขยะที่ขายได้ทั้งหมดก่อนซื้อยา...');
+                sellAllButton.click();
+
+                let saleConfirmed = false;
+                for (let attempt = 0; attempt < 24; attempt++) {
+                    await sleep(250);
+                    if (!NC.game || NC.game.mapId !== target.map) {
+                        setStatus('⚠️ แผนที่เปลี่ยนระหว่างขายวัสดุ — ยกเลิกการซื้อยา');
+                        return false;
+                    }
+                    const currentPlayer = NC.game.player || {};
+                    const coinsAfter = Number(currentPlayer.coins) || 0;
+                    const matsAfter = Object.values(currentPlayer.mats || {}).reduce((sum, value) =>
+                        sum + (Number.isFinite(Number(value)) ? Number(value) : 0), 0);
+                    if (coinsAfter > coinsBefore || matsAfter < matsBefore) {
+                        saleConfirmed = true;
+                        break;
+                    }
+                }
+                if (!saleConfirmed) {
+                    setStatus('⚠️ กดขายวัสดุแล้วแต่ยังยืนยันยอดขาย/จำนวนวัสดุไม่ได้ — หยุดก่อนซื้อยา');
+                    return false;
+                }
+                setStatus('✅ ขายวัสดุที่ขายได้แล้ว กำลังเตรียมซื้อยา...');
+            } else {
+                setStatus('ℹ️ ไม่มีวัสดุขายได้ในกระเป๋า — ดำเนินการซื้อยาต่อ');
+            }
+        } else {
+            setStatus('ℹ️ ไม่พบรายการวัสดุที่ขายได้ — ดำเนินการซื้อยาต่อ');
+        }
+
         // Catalog IDs are red/blue. "potions"/"spPotions" are inventory field names.
         const purchases = [
             { id: 'red', label: 'ยาแดง', amount: Math.max(0, Math.floor(needRed)), read: () => getGameData().potRed },
@@ -1083,13 +1140,12 @@
 
             const needRed = Math.max(0, STATE.buyQtyRed - data.potRed);
             const needBlue = Math.max(0, STATE.buyQtyBlue - data.potBlue);
-            if (needRed > 0 || needBlue > 0) {
-                const purchased = await visitUncleCocoAndBuy(needRed, needBlue);
-                if (!purchased) {
-                    setStatus('⚠️ ซื้อยาไม่สำเร็จหรือยังยืนยันจำนวนยาไม่ได้ — หยุดก่อนกลับไปฟาร์ม');
-                    STATE.busy = false;
-                    return;
-                }
+            // Always visit Coco on a camp return: sell eligible materials even when no potion top-up is needed.
+            const purchased = await visitUncleCocoAndBuy(needRed, needBlue);
+            if (!purchased) {
+                setStatus('⚠️ ขายวัสดุหรือซื้อยาไม่สำเร็จ/ยังยืนยันผลไม่ได้ — หยุดก่อนกลับไปฟาร์ม');
+                STATE.busy = false;
+                return;
             }
 
             const returnMap = STATE.targetMap;
