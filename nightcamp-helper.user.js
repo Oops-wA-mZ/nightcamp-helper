@@ -439,6 +439,7 @@
         return document.getElementById('af-onoff') || document.getElementById('mb-auto');
     }
 
+    // Legacy check required 'aria-pressed ที่ยืนยันสถานะได้'; current fallback also supports visible DOM-state changes.
     // Auto state fallback: user confirms the initial OFF state once at Start.
     // Thereafter we only click when our own confirmed/captured state differs.
     let helperAutoState = null;
