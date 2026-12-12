@@ -280,3 +280,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Live DOM evidence identifies the purchase confirmation control as the visible, enabled `button[data-cgo="1"]` with exact text `ยืนยันซื้อ`.
 - v1.2.6 waits for exactly one matching visible confirmation button after `NC.Shop.buy()`, clicks it once, then waits for the authoritative potion inventory increase before continuing. It stops safely if the button is missing or ambiguous and never retries a purchase automatically.
 - Bumped userscript metadata and visible version labels to 1.2.6. Static review only; in-game purchase and server inventory update still require user verification. Branch `work/v1.2.1-feature-parity` only; `main` untouched and PRs not merged.
+
+
+## 2026-12-13 — Shift dash cooldown and HUD version refresh (v1.2.7)
+- User clarified that the in-game dash key is Shift and it must have a 3-second delay.
+- Added guarded Shift keydown/keyup dispatch while the helper is enabled, the player is alive on the selected farm map, and the game's Auto control is confirmed ON. Dash requests are throttled to one every 3000 ms; the Shift key is released after 90 ms. It avoids dispatch while an input/select/textarea/contenteditable control has focus.
+- Fixed stale HUD heading behavior: if an older `#nc-helper-ui` already exists when the new script initializes, its title is refreshed to v1.2.7 instead of returning without updating it. New HUD instances also show v1.2.7.
+- Updated static checks for Shift/cooldown and HUD refresh. Synthetic keyboard events may be ignored by game code that requires trusted physical input; live dash behavior still needs in-game verification. Branch `work/v1.2.1-feature-parity` only; `main` untouched and PRs not merged.
