@@ -75,7 +75,7 @@ assert.doesNotMatch(source, /getElementById\('cg-all'\)/);
 
 assert.match(source, /Sell eligible materials using the game's own two-click confirmation flow/);
 assert.match(source, /button\[data-tab="sell"\]/);
-assert.match(source, /button\[data-sellall="1"\]/);
+assert.match(source, /\[data-sellall\]/);
 assert.match(source, /sellTabs\.length !== 1/);
 assert.match(source, /sellTabReady/);
 assert.match(source, /if \(!displayedMatch\)/);
@@ -108,5 +108,12 @@ assert.match(deathRecovery, /await warpToMap\(targetMap\.name \|\| STATE\.target
 assert.match(deathRecovery, /await setGameAutoEnabled\(true\)/);
 assert.doesNotMatch(deathRecovery, /visitUncleCocoAndBuy|repairEquipmentAtCamp|sellAll/);
 assert.match(source, /if \(data\.isDead\) \{\s*STATE\.busy = true;\s*await recoverFromDeath\(\);/);
+
+
+assert.ok(source.includes("querySelectorAll('[data-sellall]')"));
+assert.ok(!source.includes('button[data-sellall="1"]'));
+assert.ok(source.includes('await sleep(250);'));
+assert.ok(source.includes('const displayedNumbers = sellAllButton.textContent'));
+assert.ok(source.includes('const freshNumbers = freshSellButtons[0].textContent'));
 
 console.log('Static security checks passed.');
