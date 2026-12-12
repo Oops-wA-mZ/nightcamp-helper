@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const source = readFileSync(new URL('../nightcamp-helper.user.js', import.meta.url), 'utf8');
-assert.match(source, /@version\s+1\.2\.0/);
+assert.match(source, /@version\s+1.2.1/);
 assert.match(source, /@grant\s+GM_getValue/);
 assert.match(source, /@grant\s+GM_setValue/);
 assert.match(source, /@grant\s+GM_xmlhttpRequest/);
@@ -22,4 +22,7 @@ assert.match(source, /NC\.MapWin\.open/);
 assert.match(source, /minDurPct/);
 assert.match(source, /needRepair/);
 assert.match(source, /หยุดก่อนกลับไปฟาร์ม/);
+assert.match(source, /Pre-Flight/);
+assert.match(source, /if \(!data\.isReady\)/);
+assert.match(source, /กรุณาเลือกแมพเป้าหมายก่อนเริ่ม/);
 console.log('Static security checks passed.');
