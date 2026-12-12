@@ -814,10 +814,11 @@
 
         if (!STATE.enabled || STATE.busy) return;
 
-        // Unknown durability must not disable emergency return or potion management.
-        // Repair remains conditional on a positively detected low-durability state.
+        // TEMP TEST MODE: durability is intentionally bypassed while other
+        // helper systems are tested. Do not block the routine or attempt repair
+        // until a reliable weapon durability value and copy ID are available.
         if (!data.durabilityKnown) {
-            setStatus('⚠️ อ่านค่าความทนทานไม่ได้ — ข้ามการตัดสินใจเรื่องซ่อม แต่ยังตรวจยา/น้ำหนักและกลับค่ายได้');
+            setStatus('🧪 โหมดทดสอบ: ข้ามการตรวจความทนทานชั่วคราว — ระบบยา/น้ำหนัก/กลับค่ายยังทำงาน');
         }
 
         // 1. เช็กสถานะตัวละครหมดแรง (ตาย)
