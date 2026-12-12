@@ -804,7 +804,7 @@
             return false;
         }
 
-        // Fail closed unless the sell tab and its authoritative sell-all control
+        // Sell eligible junk materials at Coco on every camp visit. Fail closed unless the sell tab
         // are both visible and unambiguous. Never proceed to potion purchases
         // when the sale UI cannot be verified.
         const sellTabs = Array.from(document.querySelectorAll('button[data-tab="sell"]'))
