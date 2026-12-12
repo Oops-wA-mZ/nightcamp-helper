@@ -396,3 +396,5 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Waits 250 ms after the first arm click before re-querying the live sale control; reads the last numeric amount from the control text rather than requiring digits to be the final characters.
 - Bumped metadata and HUD to v1.3.9 to force the userscript manager to recognize the new build.
 - Sale still requires live-game verification; CI checks only static code. If HUD still reports 1.3.7 after installing v1.3.9, the browser is executing a stale/duplicate userscript copy.
+
+- CI verification: GitHub Actions run #352 (`49030539250`) completed successfully; syntax and static security checks passed. This does not replace live-game sale testing.
