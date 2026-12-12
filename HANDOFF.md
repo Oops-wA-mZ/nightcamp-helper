@@ -289,3 +289,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Updated static checks for Shift/cooldown and HUD refresh. Synthetic keyboard events may be ignored by game code that requires trusted physical input; live dash behavior still needs in-game verification. Branch `work/v1.2.1-feature-parity` only; `main` untouched and PRs not merged.
 
 - CI validation run 176 completed successfully: userscript syntax check and static security checks passed after removing two obsolete potion-target assertions from the test file. This is not a live-game dash test.
+
+
+## 2026-12-13 — Shift dash clarified: distant loot only (v1.2.8)
+- User clarified Shift is for running toward distant dropped items only, not continuous/periodic use during ordinary farming.
+- Removed the unconditional dash invocation from the farming routine. The existing Shift dispatcher is now dormant; it must not be reconnected until the game's dropped-item target and distance can be identified reliably.
+- The former 3-second cooldown is only a rate limit if/when a valid distant-loot target is detected; it is not a dash schedule.
+- Bumped userscript/HUD version to 1.2.8 and updated static regression checks. No live-game test is claimed. `main` untouched; PRs not merged.
