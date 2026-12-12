@@ -296,3 +296,10 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Removed the unconditional dash invocation from the farming routine. The existing Shift dispatcher is now dormant; it must not be reconnected until the game's dropped-item target and distance can be identified reliably.
 - The former 3-second cooldown is only a rate limit if/when a valid distant-loot target is detected; it is not a dash schedule.
 - Bumped userscript/HUD version to 1.2.8 and updated static regression checks. No live-game test is claimed. `main` untouched; PRs not merged.
+
+
+## 2026-12-13 — HUD collapse/expand and immediate farm Auto (v1.2.9)
+- Added a header minimize control that hides the panel and leaves a floating circular ⛺ button; clicking the circle restores the panel. Collapse state persists in localStorage, and the existing draggable/resizable panel bounds remain unchanged.
+- Fixed the post-preparation return sequence: after `warpToMap()` confirms the target farm `mapId`, the helper requests game Auto immediately. Removed the fixed 4.5-second wait that previously left the character idle and exposed on high-level maps.
+- Auto is still held OFF during camp preparation; it is enabled only after the target map is confirmed. If the map is not confirmed, Auto is not enabled.
+- Added static regression checks. CI and live gameplay verification are pending. Branch `work/v1.2.1-feature-parity`; `main` untouched and PRs not merged.
