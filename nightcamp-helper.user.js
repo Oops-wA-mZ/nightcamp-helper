@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.4
+// @version      1.2.5
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -660,21 +660,21 @@
         return false;
     }
 
-    // Use the game's confirmed NPC coordinates and Travel API; QUI.press is a pointer handler, not a command.
+    // Walk to the confirmed Coco NPC, buy by the game's actual item IDs,
+    // and wait for authoritative inventory changes after each server transaction.
     async function visitUncleCocoAndBuy(needRed, needBlue) {
         const NC = win.NC || {};
         const game = NC.game;
         const before = getGameData();
-        const targetRed = before.potRed + needRed;
-        const targetBlue = before.potBlue + needBlue;
         const npc = NC.Shop && NC.Shop.npc;
         const travel = NC.Travel;
 
         if (!game || !game.player || game.player.dead > 0 ||
             !npc || !Number.isFinite(Number(npc.x)) || !Number.isFinite(Number(npc.y)) ||
             !travel || typeof travel.go !== 'function' ||
-            !NC.Shop || typeof NC.Shop.canTrade !== 'function') {
-            setStatus('⚠️ ไม่พบข้อมูล NPC/API เดินทางไปลุงโกโก้ — หยุดการเตรียมตัว');
+            !NC.Shop || typeof NC.Shop.canTrade !== 'function' ||
+            typeof NC.Shop.buy !== 'function') {
+            setStatus('⚠️ ไม่พบข้อมูล NPC/API ซื้อยา — หยุดการเตรียมตัว');
             return false;
         }
         if (NC.Auto && NC.Auto.on) {
@@ -689,11 +689,8 @@
             r: Math.max(1, Number(NC.Shop.talk || 240) - 20)
         };
         let accepted = false;
-        try {
-            accepted = travel.go(game, target) === true;
-        } catch (error) {
-            console.warn('[Night Camp Helper] Coco Travel.go failed:', error);
-        }
+        try { accepted = travel.go(game, target) === true; }
+        catch (error) { console.warn('[Night Camp Helper] Coco Travel.go failed:', error); }
         if (!accepted) {
             setStatus('⚠️ เกมไม่รับคำสั่งเดินไปหาลุงโกโก้');
             return false;
@@ -707,11 +704,8 @@
                 setStatus('⚠️ แผนที่เปลี่ยนระหว่างเดินไปลุงโกโก้ — ยกเลิกการซื้อยา');
                 return false;
             }
-            try {
-                canTrade = NC.Shop.canTrade(NC.game) === true;
-            } catch (_) {
-                canTrade = false;
-            }
+            try { canTrade = NC.Shop.canTrade(NC.game) === true; }
+            catch (_) { canTrade = false; }
             if (canTrade) break;
         }
         if (!canTrade) {
@@ -719,43 +713,51 @@
             return false;
         }
 
-        const shopWin = document.getElementById('qu-bcoco');
-        setStatus(`🧪 อยู่ในระยะร้านแล้ว: ซื้อยาแดง ${needRed} / ยาฟ้า ${needBlue}`);
-        try {
-            if (typeof NC.Shop.buy === 'function' && NC.game) {
-                if (needRed > 0) NC.Shop.buy(NC.game, 'potion', needRed);
-                await sleep(600);
-                if (needBlue > 0) NC.Shop.buy(NC.game, 'sppotion', needBlue);
-            } else {
-                const addRed = shopWin && shopWin.querySelector('[data-cart="red"]');
-                const addBlue = shopWin && shopWin.querySelector('[data-cart="blue"]');
-                if ((needRed > 0 && !addRed) || (needBlue > 0 && !addBlue)) return false;
-                if (needRed > 0) {
-                    for (let i = 0; i < Math.ceil(needRed / 10); i++) {
-                        realClick(addRed);
-                        await sleep(100);
+        // Catalog IDs are red/blue. "potions"/"spPotions" are inventory field names.
+        const purchases = [
+            { id: 'red', label: 'ยาแดง', amount: Math.max(0, Math.floor(needRed)), read: () => getGameData().potRed },
+            { id: 'blue', label: 'ยาฟ้า', amount: Math.max(0, Math.floor(needBlue)), read: () => getGameData().potBlue }
+        ];
+
+        for (const purchase of purchases) {
+            let remaining = purchase.amount;
+            while (remaining > 0) {
+                const batch = Math.min(100, remaining);
+                const baseline = purchase.read();
+                let sent = false;
+                try { sent = NC.Shop.buy(NC.game, purchase.id, batch) === true; }
+                catch (error) { console.warn('[Night Camp Helper] Coco purchase failed:', error); }
+                if (!sent) {
+                    setStatus(`⚠️ ส่งคำสั่งซื้อ${purchase.label}ไม่สำเร็จ — หยุดก่อนกลับไปฟาร์ม`);
+                    return false;
+                }
+
+                setStatus(`🛒 ส่งคำสั่งซื้อ${purchase.label} ${batch} ขวด — กำลังรอเซิร์ฟเวอร์ยืนยัน...`);
+                let confirmed = false;
+                for (let attempt = 0; attempt < 60; attempt++) {
+                    await sleep(500);
+                    if (!NC.game || NC.game.mapId !== target.map) {
+                        setStatus('⚠️ แผนที่เปลี่ยนระหว่างรอผลซื้อยา — ยกเลิก');
+                        return false;
+                    }
+                    if (purchase.read() >= baseline + batch) {
+                        confirmed = true;
+                        break;
                     }
                 }
-                if (needBlue > 0) {
-                    for (let i = 0; i < Math.ceil(needBlue / 10); i++) {
-                        realClick(addBlue);
-                        await sleep(100);
-                    }
+                if (!confirmed) {
+                    setStatus(`⚠️ เซิร์ฟเวอร์ยังไม่ยืนยันจำนวน${purchase.label}ที่ซื้อ — ไม่ส่งคำสั่งซ้ำเพื่อป้องกันซื้อซ้อน`);
+                    return false;
                 }
-                await sleep(400);
-                const buyButton = shopWin && shopWin.querySelector('[data-cgo="1"]');
-                if (!buyButton || buyButton.disabled) return false;
-                realClick(buyButton);
+                remaining -= batch;
             }
-        } catch (error) {
-            console.warn('[Night Camp Helper] Coco purchase failed:', error);
-            return false;
         }
 
-        await sleep(1000);
         const after = getGameData();
-        const verified = after.potRed >= targetRed && after.potBlue >= targetBlue;
-        if (!verified) setStatus('⚠️ ซื้อยาแล้วแต่จำนวนยาในตัวละครยังไม่ถึงเป้าหมาย');
+        const verified = after.potRed >= before.potRed + needRed &&
+            after.potBlue >= before.potBlue + needBlue;
+        if (!verified) setStatus('⚠️ จำนวนยาในตัวละครยังไม่ถึงเป้าหมาย — หยุดก่อนกลับไปฟาร์ม');
+        else setStatus(`✅ เซิร์ฟเวอร์ยืนยันยาแล้ว: แดง ${after.potRed} / ฟ้า ${after.potBlue}`);
         return verified;
     }
 
