@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.2.8
+// @version      1.2.9
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -58,6 +58,72 @@
         statusText: 'รอกดเริ่มทำงาน'
     };
 
+    function ensureCollapseControls(ui) {
+        if (!ui || !document.body) return;
+        const header = ui.querySelector('#nch-drag-handle');
+        if (!header) return;
+
+        let collapse = ui.querySelector('#nch-collapse');
+        if (!collapse) {
+            collapse = document.createElement('button');
+            collapse.id = 'nch-collapse';
+            collapse.type = 'button';
+            collapse.textContent = '—';
+            collapse.title = 'ย่อ HUD เป็นปุ่มวงกลม';
+            collapse.style.cssText = 'flex:0 0 22px;width:22px;height:22px;padding:0;border:1px solid rgba(160,174,192,.55);border-radius:50%;background:rgba(45,55,72,.9);color:#fff;cursor:pointer;font-weight:bold;line-height:18px;';
+            const ch = header.querySelector('#nch-ch');
+            header.insertBefore(collapse, ch || null);
+        }
+
+        let mini = document.getElementById('nch-mini');
+        if (!mini) {
+            mini = document.createElement('button');
+            mini.id = 'nch-mini';
+            mini.type = 'button';
+            mini.textContent = '⛺';
+            mini.title = 'ขยาย Night Camp Helper';
+            mini.setAttribute('aria-label', 'ขยาย Night Camp Helper');
+            mini.style.cssText = 'display:none;position:fixed;z-index:2147483647;width:46px;height:46px;padding:0;border:1px solid rgba(99,179,237,.9);border-radius:50%;background:rgba(18,22,28,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 4px 15px rgba(0,0,0,.35);color:#63b3ed;font-size:22px;cursor:pointer;align-items:center;justify-content:center;';
+            document.body.appendChild(mini);
+        }
+
+        if (collapse.dataset.bound !== '1') {
+            collapse.dataset.bound = '1';
+            collapse.addEventListener('click', event => {
+                event.preventDefault();
+                event.stopPropagation();
+                const rect = ui.getBoundingClientRect();
+                mini.style.left = Math.max(0, Math.min(window.innerWidth - 50, rect.left)) + 'px';
+                mini.style.top = Math.max(0, Math.min(window.innerHeight - 50, rect.top)) + 'px';
+                ui.style.display = 'none';
+                mini.style.display = 'flex';
+                try { localStorage.setItem('nc_helper_ui_collapsed', '1'); } catch (_) {}
+            });
+        }
+        if (mini.dataset.bound !== '1') {
+            mini.dataset.bound = '1';
+            mini.addEventListener('click', event => {
+                event.preventDefault();
+                event.stopPropagation();
+                ui.style.display = 'block';
+                mini.style.display = 'none';
+                try { localStorage.setItem('nc_helper_ui_collapsed', '0'); } catch (_) {}
+            });
+        }
+
+        let collapsed = false;
+        try { collapsed = localStorage.getItem('nc_helper_ui_collapsed') === '1'; } catch (_) {}
+        if (collapsed) {
+            const rect = ui.getBoundingClientRect();
+            mini.style.left = Math.max(0, Math.min(window.innerWidth - 50, rect.left)) + 'px';
+            mini.style.top = Math.max(0, Math.min(window.innerHeight - 50, rect.top)) + 'px';
+            ui.style.display = 'none';
+            mini.style.display = 'flex';
+        } else {
+            mini.style.display = 'none';
+        }
+    }
+
     // ================= สร้างกล่องควบคุม (Floating UI) =================
     function ensureUI() {
         if (!document.body) return;
@@ -65,8 +131,9 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.2.8';
-            existingUI.dataset.nchVersion = '1.2.8';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.2.9';
+            existingUI.dataset.nchVersion = '1.2.9';
+            ensureCollapseControls(existingUI);
             return;
         }
 
@@ -86,7 +153,7 @@
         `;
         ui.innerHTML = `
             <div id="nch-drag-handle" title="ลากเพื่อย้ายหน้าต่าง • ปรับขนาดได้ที่มุมขวาล่าง" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; border-bottom:1px solid rgba(160,174,192,.35); padding-bottom:5px; cursor:move; touch-action:none;">
-                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.8</strong>
+                <strong style="color:#63b3ed;">⛺ Night Camp Helper v1.2.9</strong>
                 <span id="nch-ch" style="font-size:11px; background:rgba(45,55,72,.7); padding:2px 6px; border-radius:4px;">CH: -</span>
             </div>
             <div style="margin-bottom:6px; line-height:1.45;">
@@ -151,6 +218,7 @@
             </button>
         `;
         document.body.appendChild(ui);
+        ensureCollapseControls(ui);
         bindUIEvents();
     }
 
@@ -179,7 +247,7 @@
             if (dragHandle) {
                 let drag = null;
                 dragHandle.addEventListener('pointerdown', event => {
-                    if (event.button !== 0) return;
+                    if (event.button !== 0 || event.target.closest('button')) return;
                     drag = { x: event.clientX, y: event.clientY, left: ui.offsetLeft, top: ui.offsetTop };
                     dragHandle.setPointerCapture(event.pointerId);
                     event.preventDefault();
@@ -1018,7 +1086,8 @@
             const returnMap = STATE.targetMap;
             setStatus(`🚀 กำลังวาร์ปกลับ "${returnMap}"...`);
             const issued = await warpToMap(returnMap, null);
-            await sleep(4500);
+            // The character is exposed to high-level map danger immediately after arrival.
+            // Do not add a fixed settling delay: verify the map and request Auto at once.
             const NC = win.NC || {};
             const returnCode = Object.entries(NC.MAPS || {}).find(([id, item]) =>
                 id === returnMap ||
@@ -1027,6 +1096,7 @@
             )?.[0];
             const returned = Boolean(returnCode && NC.game && NC.game.mapId === returnCode);
             if (issued && returned) {
+                setStatus('⚡ ถึงแมพฟาร์มแล้ว — กำลังเปิด Auto ทันที...');
                 const autoEnabled = await setGameAutoEnabled(true);
                 setStatus(autoEnabled
                     ? '✅ เตรียมตัวเสร็จ กลับถึงแมพเป้าหมายและยืนยันว่า Auto เปิดแล้ว'
