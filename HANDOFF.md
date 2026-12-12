@@ -137,3 +137,20 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - Static test run #74 passed on code/test commit `cc33dff0256c281efac3198591e4c541d343dd66`: userscript syntax and static security assertions passed. This does not prove the live game accepts the shop or repair actions.
 - Auto-state remains fail-closed: only act on a button with explicit `aria-pressed` state, and verify after toggling. If the live game does not expose this attribute, Auto remains untouched and the helper reports the issue.
 - Current branch remains `work/v1.2.1-feature-parity`; PR #2 is still Draft and unmerged; `main` is unchanged.
+
+
+## New requested feature: distant ground-item pickup with dash
+
+- User requested: while scanning for items dropped on the ground, if an item is far from the player, the helper should walk toward it and use dash with a 3-second dash cooldown.
+- Design intent:
+  1. Scan live ground drops and normalize each candidate to stable identity, map, coordinates, and availability/ownership state.
+  2. Measure player-to-drop distance using game-world coordinates (not geographic coordinates).
+  3. Keep normal walking for nearby drops; for distant drops, use the game's verified movement route and dash action.
+  4. Enforce a global minimum 3000 ms between dash activations; never issue repeated dash calls while an earlier movement action is unresolved.
+  5. Re-scan/revalidate the selected drop after each movement segment/dash; abandon if it disappeared, was collected by another player, became unreachable, or map/player state changed.
+  6. Select one target deterministically (e.g. reachable nearest candidate) with hysteresis/cooldown to prevent target oscillation; prioritize survival/preparation and stop pickup when dead, returning to camp, overweight, or automation is stopping.
+  7. Confirm pickup by observing the drop disappear and/or inventory increase; do not claim success based only on reaching coordinates.
+- Not implemented yet: current userscript scan found no established ground-drop collection loop or verified dash API/schema. Do not invent object names, selectors, or dash calls.
+- Required next evidence: one read-only snapshot while a ground item is visible containing player coordinates, the drop object/DOM representation and coordinates, and the game's dash method/state. Prefer a narrow scan of known world collections and visible drop nodes rather than a broad dump.
+- Dash interval requested by user: 3 seconds (3000 ms minimum).
+- New diagnostic result 0003(7).txt confirms #af-onoff exists but has no aria-pressed, aria-label, or data-state; #mb-auto is absent. Therefore the current fail-closed Auto helper will not click the game Auto button. Need inspect the button's actual class/state transitions or game-side Auto state API before enabling it; do not weaken the guard by blindly toggling.
