@@ -73,7 +73,7 @@ assert.doesNotMatch(source, /NC\.CraftGo\.open\('repair'\)/);
 assert.doesNotMatch(source, /getElementById\('cg-all'\)/);
 
 
-assert.match(source, /Sell eligible junk materials at Coco on every camp visit/);
+assert.match(source, /Sell eligible materials using the game's own two-click confirmation flow/);
 assert.match(source, /button\[data-tab="sell"\]/);
 assert.match(source, /button\[data-sellall="1"\]/);
 assert.match(source, /sellTabs\.length !== 1/);
