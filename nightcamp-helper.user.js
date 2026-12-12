@@ -141,7 +141,7 @@
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
             if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.3.1';
-            existingUI.dataset.nchVersion = '1.2.9';
+            existingUI.dataset.nchVersion = '1.3.1';
             ensureCollapseControls(existingUI);
             return;
         }
