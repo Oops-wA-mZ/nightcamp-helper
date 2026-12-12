@@ -1002,8 +1002,8 @@
         }
     }
 
-    // Repeatedly tap the game's Shift dash while Auto-farming, independent of loot distance.
-    // Match the 1.5s helper poll; the game still enforces its own dash cooldown.
+    // Tap the game's Shift dash while Auto-farming, with a minimum 3s helper cooldown.
+    // The routine continues polling every 1.5s; this prevents repeated dash taps each poll.
     function maybeDashWhileFarming(data) {
         if (!STATE.enabled || STATE.busy || !data || data.isDead ||
             !STATE.targetMap || data.mapName !== STATE.targetMap) return false;
@@ -1012,7 +1012,7 @@
         if (readGameAutoState(autoButton) !== true) return false;
 
         const now = Date.now();
-        if (now - STATE.lastDashTime < 1500) return false;
+        if (now - STATE.lastDashTime < 3000) return false;
 
         const active = document.activeElement;
         if (active && (active.matches('input, textarea, select') || active.isContentEditable)) return false;
