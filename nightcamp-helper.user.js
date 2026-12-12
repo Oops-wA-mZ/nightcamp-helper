@@ -396,21 +396,28 @@
             }
         }
 
-        let minDurPct = 100;
+        let minDurPct = null;
+        let durabilityKnown = false;
         try {
             const equipment = P.equip || P.equipped || P.gear || {};
             for (const item of Object.values(equipment)) {
                 if (!item || typeof item !== 'object') continue;
                 const current = item.dur ?? item.durability;
-                const maximum = item.maxDur ?? item.maxDurability ?? 100;
-                if (typeof current === 'number' && Number.isFinite(current) && typeof maximum === 'number' && maximum > 0) {
-                    minDurPct = Math.min(minDurPct, Math.max(0, Math.round(current / maximum * 100)));
+                const maximum = item.maxDur ?? item.maxDurability;
+                if (typeof current === 'number' && Number.isFinite(current) &&
+                    typeof maximum === 'number' && Number.isFinite(maximum) && maximum > 0) {
+                    const pct = Math.max(0, Math.min(100, Math.round(current / maximum * 100)));
+                    minDurPct = durabilityKnown ? Math.min(minDurPct, pct) : pct;
+                    durabilityKnown = true;
                 }
             }
             const warning = document.querySelector('[class*="dur-low"], [class*="broken"], #dur-warn');
-            if (warning && warning.offsetParent !== null) minDurPct = Math.min(minDurPct, 10);
+            if (warning && warning.offsetParent !== null) {
+                minDurPct = durabilityKnown ? Math.min(minDurPct, 10) : 10;
+                durabilityKnown = true;
+            }
         } catch (_) {}
-        const needRepair = minDurPct < STATE.minDurPct;
+        const needRepair = durabilityKnown && minDurPct < STATE.minDurPct;
 
         const goHomeBtn = document.getElementById('p3f-go');
         const fallWin = document.getElementById('p3fall');
@@ -429,7 +436,7 @@
             }
         } catch (e) {}
 
-        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, minDurPct, needRepair };
+        return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, minDurPct, durabilityKnown, needRepair };
     }
 
     // ================= วาร์ปด้วย API จริงของเกม และยืนยัน mapId หลังสั่ง =================
@@ -589,44 +596,9 @@
             console.warn('[Night Camp Helper] repair panel failed:', error);
         }
 
-        // Layer 2: travel to the forge NPC and use its visible repair action.
-        if (NC.Travel && typeof NC.Travel.go === 'function') {
-            let pos = { x: 1100, y: 2600 };
-            const spots = NC.CAMP_SPOT || {};
-            const spot = spots.forge || spots.smith || spots.repair;
-            if (Array.isArray(spot) && Number.isFinite(spot[0]) && Number.isFinite(spot[1])) {
-                pos = { x: spot[0], y: spot[1] };
-            } else {
-                const pool = G.npcs || G.campNpcs || NC.NPCS || NC.CAMP_NPCS || [];
-                const npcs = Array.isArray(pool) ? pool : Object.values(pool);
-                const smith = npcs.find(n => n && /forge|smith|repair|anvil|ตีเหล็ก|ซ่อม/i.test(
-                    String(n.id || '') + String(n.role || '') + String(n.name || '') + String(n.type || '')
-                ));
-                if (smith && Number.isFinite(smith.x) && Number.isFinite(smith.y)) pos = { x: smith.x, y: smith.y };
-            }
-
-            try {
-                setStatus('🏃 ซ่อมชั้นที่ 2: กำลังเดินไปโรงตีเหล็ก...');
-                NC.Travel.go(G, { map: 'camp', x: pos.x, y: pos.y, r: 25, name: 'โรงตีเหล็ก' });
-                for (let i = 0; i < 30; i++) {
-                    await sleep(500);
-                    const forge = document.getElementById('forge');
-                    if (!forge || forge.hidden || forge.offsetParent === null) continue;
-                    const repairBtn = Array.from(forge.querySelectorAll('button'))
-                        .find(btn => /ซ่อมทั้งหมด|ซ่อม/i.test(btn.innerText || '') && !btn.disabled);
-                    if (repairBtn) {
-                        realClick(repairBtn);
-                        await sleep(900);
-                    }
-                    const close = document.getElementById('fg-close');
-                    if (close) realClick(close);
-                    break;
-                }
-                return getGameData().minDurPct >= STATE.minDurPct;
-            } catch (error) {
-                console.warn('[Night Camp Helper] forge repair failed:', error);
-            }
-        }
+        // Layer 2 is intentionally disabled until the game's forge NPC coordinates/API
+        // and repair dialog are verified. Never navigate to a guessed camp position.
+        setStatus('⚠️ ยังยืนยันตำแหน่ง/คำสั่งโรงตีเหล็กไม่ได้ จึงปิดการซ่อมชั้นที่ 2 ไว้');
         return false;
     }
 
@@ -644,7 +616,8 @@
 
         if (chEl) chEl.textContent = `CH: ${data.chId}`;
         const durabilityEl = document.getElementById('nch-status');
-        if (durabilityEl && data.needRepair) setStatus(`⚠️ อาวุธเหลือ ${data.minDurPct}% (เกณฑ์ ${STATE.minDurPct}%)`);
+        if (durabilityEl && !data.durabilityKnown) setStatus('⚠️ ยังอ่านค่าความทนทานอาวุธไม่ได้ — ระบบจะไม่เดาค่าแทน');
+        else if (durabilityEl && data.needRepair) setStatus(`⚠️ อาวุธเหลือ ${data.minDurPct}% (เกณฑ์ ${STATE.minDurPct}%)`);
         if (curMapEl) curMapEl.textContent = data.mapName || 'ไม่พบชื่อแมพ';
         if (plEl) plEl.textContent = data.playerCount;
         if (potEl) potEl.textContent = data.potRed;
@@ -652,6 +625,12 @@
         if (wtEl) wtEl.textContent = `${data.weightPct}%`;
 
         if (!STATE.enabled || STATE.busy) return;
+
+        if (!data.durabilityKnown) {
+            setStatus('⛔ หยุดอัตโนมัติ: ยังยืนยันค่าความทนทานอาวุธไม่ได้ เพื่อป้องกันการฟาร์มต่อโดยไม่ตรวจพบอาวุธใกล้พัง');
+            STATE.enabled = false;
+            return;
+        }
 
         // 1. เช็กสถานะตัวละครหมดแรง (ตาย)
         if (data.isDead) {
