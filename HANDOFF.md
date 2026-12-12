@@ -90,3 +90,12 @@ Read this file first, then inspect the active PR #2 branch and current workflow 
 - Important remaining caveats: durability field extraction is still unverified; repair panel action `NC.CraftGo.open('repair')` / `#cg-all` is not live-verified; Uncle Coco travel/buy calls are not fully verified. The existing `NC.Shop.called(game)` implementation only checks whether Coco is available/summoned; it is not a travel command. Do not represent the shop route as confirmed.
 - No live-game test has been performed for this update. Do not claim runtime success. Check workflow runs for the new commits before reporting CI status.
 - Next priority: replace speculative shop travel with a confirmed route/interaction using `NC.game.world.shop` and verified game APIs; then verify repair API and Auto button state. Do not request another broad F12 scan.
+
+
+### Follow-up hardening after initial start gate
+
+- Latest userscript commits: `657d49c6948e405adcdacacba025f31069b6cbf1` (track whether weight is actually known) and `9cab187e5dd84e17ca8f41eca2a3a8905ef4c2c0` (show unknown weight distinctly in UI).
+- `getGameData()` now returns `weightKnown`; a genuine 0% reading remains valid, while missing data stays unknown instead of silently becoming 0%.
+- Start is blocked when weight is unknown, in addition to unknown durability and weight at/above the configured maximum.
+- Panel displays `ไม่ทราบ` rather than `null%` when weight cannot be read.
+- Static string assertions were checked for the start gate and weight-known behavior. GitHub returned no workflow runs for the latest PR commit query; do not report CI as passed. No live-game testing has been done.
