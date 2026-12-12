@@ -77,6 +77,7 @@ assert.match(source, /button\[data-tab="sell"\]/);
 assert.match(source, /button\[data-sellall="1"\]/);
 assert.match(source, /sellTabs\.length !== 1/);
 assert.match(source, /sellTabReady/);
+assert.match(source, /if \(!displayedMatch\)/);
 assert.match(source, /if \(!sellAllButton\)/);
 assert.match(source, /sellAllButton\.click\(\)/);
 assert.match(source, /หยุดซื้อยาและไม่วาร์ปกลับไปฟาร์ม/);
