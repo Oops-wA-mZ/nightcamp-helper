@@ -322,3 +322,11 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - CI และ live gameplay verification สำหรับ v1.3.1 ยังรอผล; `main` ไม่ถูกแก้และ PR ยังไม่ merge.
 
 - GitHub Actions run #226 (`49014237362`) ผ่าน Check userscript syntax และ Run static security checks; ยังไม่ได้ยืนยันผลในเกมจริง
+
+
+## Emergency safety update — v1.3.2 (2026-12-13)
+- Disabled helper-initiated synthetic Shift dash. The game-native dash activation path and target-direction semantics were not verified; the helper must not emit random dash inputs.
+- Coco camp-return sale flow now fails closed if the sell tab cannot be uniquely located/opened, or if the sell-all-materials control cannot be uniquely located. Potion purchase is blocked on those failures; the routine returns false so the caller must not resume farming/warp.
+- If the sell tab is confirmed open and the game's sell-all button explicitly reports value 0, the helper treats this as no currently sellable materials and proceeds with potion purchase.
+- If a positive sale is shown, the helper clicks only the sell-all-materials control and requires authoritative coins increase or materials decrease before buying potions.
+- CI/live gameplay verification pending. Do not claim the changes are tested in-game.
