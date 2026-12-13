@@ -1236,22 +1236,38 @@
         }
 
         const NC = win.NC || {};
-        const targetEntry = Object.entries(NC.MAPS || {}).find(([id, item]) =>
-            id === STATE.targetMap ||
-            (item && typeof item.name === 'string' &&
-                (item.name === STATE.targetMap || item.name.includes(STATE.targetMap)))
+        const maps = Object.entries(NC.MAPS || {});
+        const exactIdEntry = maps.find(([id]) => id === STATE.targetMap);
+        const exactNameEntries = maps.filter(([, item]) =>
+            item && typeof item.name === 'string' && item.name.trim() === STATE.targetMap.trim()
         );
+        const partialNameEntries = exactNameEntries.length === 0
+            ? maps.filter(([, item]) =>
+                item && typeof item.name === 'string' &&
+                item.name.includes(STATE.targetMap)
+            )
+            : [];
+        const targetEntry = exactIdEntry ||
+            (exactNameEntries.length === 1 ? exactNameEntries[0] :
+                exactNameEntries.length > 1 ? null :
+                    partialNameEntries.length === 1 ? partialNameEntries[0] : null);
         if (!STATE.targetMap || !targetEntry) {
-            stopAfterDeathRecoveryFailure('❌ กลับค่ายแล้ว แต่ไม่พบจุดฟาร์มเดิม — เลือกแมพเป้าหมายใหม่ก่อน');
+            const reason = exactNameEntries.length > 1 || partialNameEntries.length > 1
+                ? 'ชื่อแมพตรงกันหลายรายการ'
+                : 'ไม่พบรหัสหรือชื่อแมพที่ตรงกับค่าที่บันทึก';
+            stopAfterDeathRecoveryFailure(`❌ กลับค่ายแล้ว แต่หาแมพฟาร์มเดิมไม่เจอ (${reason}) — หยุดผู้ช่วยไว้ก่อน`);
             return false;
         }
 
         const [targetMapId, targetMap] = targetEntry;
-        setStatus(`🚀 กลับค่ายแล้ว — กำลังวาร์ปกลับจุดฟาร์ม "${targetMap.name || STATE.targetMap}" ทันที...`);
+        setStatus(`🚀 กลับค่ายแล้ว — กำลังวาร์ปกลับจุดฟาร์ม "${targetMap.name || targetMapId}"...`);
         const warpIssued = await warpToMap(targetMap.name || STATE.targetMap, targetMapId);
-        const farmRestored = Boolean(warpIssued && NC.game && NC.game.mapId === targetMapId);
-        if (!farmRestored) {
-            stopAfterDeathRecoveryFailure('❌ กลับค่ายแล้ว แต่วาร์ปกลับจุดฟาร์มไม่สำเร็จ — หยุดผู้ช่วยไว้ก่อน');
+        const farmRestored = Boolean(NC.game && NC.game.mapId === targetMapId);
+        if (!warpIssued || !farmRestored) {
+            const warpReason = STATE.statusText && STATE.statusText !== 'รอกดเริ่มทำงาน'
+                ? STATE.statusText
+                : 'เกมยังไม่ยืนยัน mapId ปลายทาง';
+            stopAfterDeathRecoveryFailure(`❌ กลับค่ายแล้ว แต่วาร์ปไป "${targetMap.name || targetMapId}" ไม่สำเร็จ: ${warpReason} — หยุดผู้ช่วยไว้ก่อน`);
             return false;
         }
 
