@@ -265,3 +265,15 @@
 - ยังยืนยันไม่ได้ว่าตัวเลขจาก `NC.aspdOf` เป็นความถี่โจมตีหรือคูลดาวน์ และค่าแสดง ASPD 190 ถูก clamp อยู่แล้ว จึงห้ามใช้ตัวเลข 190 บนจอเป็นหลักฐานว่าตีเร็วขึ้นจริง
 - ต้องทดสอบในเกมจริงอย่างระมัดระวัง โดยเริ่มระดับต่ำก่อน; หากการโจมตี/การเคลื่อนที่ผิดปกติให้ปิดทันที. CI #387 ผ่านทั้ง Syntax และ Static Security; live test ยัง pending
 - แก้เฉพาะ `work/v1.2.1-feature-parity`; `main` ไม่ถูกแก้และ PR ไม่ merge.
+
+
+## 2026-12-13 — Death recovery warp v1.4.4
+
+- Investigated the reported failure where returning to camp succeeded but the farm destination `mapId` never changed.
+- Updated `nightcamp-helper.user.js` to await a Promise returned by the verified game warp API, preserve fire-and-forget compatibility, and observe the destination map for up to 20 seconds.
+- Improved HUD failure diagnostics to include source/destination map IDs, eligibility/cost details, API response state, and whether the player still appears dead.
+- Ambiguous map-name matches now fail safely instead of selecting the first partial match.
+- Fixed a double-escaped whitespace regex in the return-to-camp button text matcher.
+- Updated regression assertions and HUD version to v1.4.4.
+- Syntax validation: PASS. Static security/regression assertions: PASS.
+- Live-game verification: NOT YET DONE. Keep the helper stopped until a controlled test is authorized; do not claim the warp is fixed until the owner confirms it in-game.
