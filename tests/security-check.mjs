@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const source = readFileSync(new URL('../nightcamp-helper.user.js', import.meta.url), 'utf8');
-assert.match(source, /@version\s+1\.4\.2/);
+assert.match(source, /@version\s+1\.4\.4/);
 assert.match(source, /@grant\s+GM_getValue/);
 assert.match(source, /@grant\s+GM_setValue/);
 assert.match(source, /@grant\s+GM_xmlhttpRequest/);
@@ -25,9 +25,9 @@ assert.match(source, /nc_helper_ui_collapsed/);
 assert.match(source, /⚡ ถึงแมพฟาร์มแล้ว — กำลังเปิด Auto ทันที/);
 assert.doesNotMatch(source, /const issued = await warpToMap\(returnMap, null\);\s*await sleep\(4500\)/);
 assert.match(source, /NC\.MapWin\.kit/);
-assert.match(source, /kit\.warpOf\(resolvedCode\)/);
-assert.match(source, /kit\.warpTo\(resolvedCode\)/);
-assert.match(source, /NC\.game && NC\.game\.mapId === resolvedCode/);
+assert.match(source, /kit\.warpOf\.call\(kit, resolvedCode\)/);
+assert.match(source, /kit\.warpTo\.call\(kit, resolvedCode\)/);
+assert.match(source, /getLiveMapId\(\) === resolvedCode/);
 assert.doesNotMatch(source, /\.mw-warp/);
 assert.match(source, /minDurPct/);
 assert.match(source, /let durabilityKnown = false/);
@@ -57,7 +57,7 @@ assert.match(source, /readGameAutoState/);
 assert.match(source, /function maybeDashWhileFarming\(\)/);
 assert.doesNotMatch(source, /new win\.KeyboardEvent\(['"]keydown/);
 assert.doesNotMatch(source, /maybeDashWhileFarming\(data\);/);
-assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.4\.2'/);
+assert.match(source, /existingTitle\.textContent = '⛺ Night Camp Helper v1\.4\.4'/);
 
 
 assert.doesNotMatch(source, /NC\.QUI\.press\('wc:coco:go'\)/);
@@ -105,11 +105,11 @@ assert.doesNotMatch(source, /data-sellg|data-sellk/);
 
 assert.match(source, /async function recoverFromDeath\(\)/);
 const deathRecovery = source.slice(source.indexOf('async function recoverFromDeath'), source.indexOf('// ================= ลำดับการทำงานอัตโนมัติ ================='));
-assert.match(deathRecovery, /const respawnDeadline = Date\.now\(\) \+ 15000/);
-assert.match(deathRecovery, /if \(!returnClicked && goHome && goHome\.offsetParent !== null && !goHome\.disabled\)/);
+assert.match(deathRecovery, /const respawnDeadline = Date\.now\(\) \+ 30000/);
+assert.match(deathRecovery, /now - lastReturnClickAt >= 1200/);
 assert.match(deathRecovery, /realClick\(goHome\)/);
 assert.match(deathRecovery, /NC\.game\.mapId === 'camp'/);
-assert.match(deathRecovery, /await warpToMap\(targetMap\.name \|\| STATE\.targetMap, targetMapId\)/);
+assert.match(deathRecovery, /const warpIssued = await warpToMap\(targetMap\.name \|\| STATE\.targetMap, targetMapId\)/);
 assert.match(deathRecovery, /await setGameAutoEnabled\(true\)/);
 assert.doesNotMatch(deathRecovery, /visitUncleCocoAndBuy|repairEquipmentAtCamp|sellAll/);
 assert.match(source, /if \(data\.isDead\) \{\s*STATE\.busy = true;\s*await recoverFromDeath\(\);/);
@@ -120,5 +120,15 @@ assert.ok(!source.includes('button[data-sellall="1"]'));
 assert.ok(source.includes('await sleep(250);'));
 assert.ok(source.includes('const displayedNumbers = sellAllButton.textContent'));
 assert.ok(source.includes('const freshNumbers = freshSellButtons[0].textContent'));
+
+
+assert.match(source, /Promise\.race/);
+assert.match(source, /Promise\.resolve\(returned\)/);
+assert.match(source, /sleep\(8000\)/);
+assert.match(source, /const deadline = Date\.now\(\) \+ 20000/);
+assert.match(source, /mapId จาก/);
+assert.match(source, /API ไม่ส่งค่าตอบกลับ/);
+assert.match(source, /warpOf\.call\(kit, resolvedCode\)/);
+assert.match(source, /warpTo\.call\(kit, resolvedCode\)/);
 
 console.log('Static security checks passed.');
