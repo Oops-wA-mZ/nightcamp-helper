@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.4.2
+// @version      1.4.3
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -202,8 +202,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.2';
-            existingUI.dataset.nchVersion = '1.4.2';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.3';
+            existingUI.dataset.nchVersion = '1.4.3';
             ensureCollapseControls(existingUI);
             ensureAspdControl(existingUI);
             return;
