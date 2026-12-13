@@ -406,3 +406,21 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - The UI is created on both first HUD render and legacy HUD refresh. No changes were made to Auto Farm, movement, or death recovery.
 - Important limitation: `aspdShown()` already clamps the displayed stat to 190, so the HUD value cannot verify real attack cadence. The `NC.aspdOf` result semantics and actual life-steal/attack-frequency effect are not yet confirmed. This build is experimental; start with a low level and turn it OFF immediately if attacks or movement behave abnormally.
 - Source commits: `c3fe390b94a137806b3297017c277dd0b0331edd`, `aab4ab98362eec83157c4f72f5625884ad73f491`, `ad574171c23f47b8b8df4c4c64fac12bd90881b7`. CI run #387 passed syntax and static security checks (commit `df01f3668d856eba2f30c1a3e192a37be21f240d`). Live gameplay remains unverified. `main` untouched; no PR merged.
+
+
+## Death-recovery warp investigation — 2026-12-13
+
+- Owner reported: after returning to camp, the helper reports warp failure and `mapId` does not change. The helper must remain stopped on failure.
+- Audited the current `warpToMap()` and confirmed it called the verified `NC.MapWin.kit.warpTo(id)` but discarded any returned Promise/result, then only polled `NC.game.mapId`. This could hide asynchronous request rejection or pending state.
+- Updated userscript to v1.4.4 on `work/v1.2.1-feature-parity`:
+  - preserve the verified `warpOf/warpTo` route; no speculative alternate warp API;
+  - call methods with their owning `kit` context;
+  - await a returned Promise (up to 8 seconds) while still supporting fire-and-forget game builds;
+  - extend map transition observation to 20 seconds;
+  - report origin/destination map IDs, warp cost, API return state, and current dead state when no transition is observed;
+  - surface thrown/rejected errors and eligibility details in HUD;
+  - reject ambiguous destination-name matches;
+  - correct the doubled-backslash whitespace regex in return-to-camp button text matching.
+- Updated static regression checks to match v1.4.4 and cover async warp result handling and diagnostics.
+- Static syntax check and the security-check assertions passed in the editing session.
+- **Not live-game verified.** The owner must keep the helper stopped until a controlled test is explicitly requested. This change improves async handling and diagnosis; it does not prove the game server accepts the warp request.
