@@ -861,7 +861,13 @@
                         throw error;
                     }
                 };
-                econ.warp = wrappedEconWarp;
+                try {
+                    econ.warp = wrappedEconWarp;
+                    if (econ.warp !== wrappedEconWarp) wrappedEconWarp = null;
+                } catch (installError) {
+                    console.warn('[Night Camp Helper] Econ.warp diagnostic hook unavailable:', installError);
+                    wrappedEconWarp = null;
+                }
             }
 
             // Keep the game's official eligibility and warp path; do not invent
@@ -894,7 +900,10 @@
                 ]);
                 if (outcome.error) throw outcome.error;
                 if (outcome.pending) commandPending = true;
-                else if (commandResult === undefined) commandResult = outcome.value;
+                else {
+                    commandPending = false;
+                    if (commandResult === undefined) commandResult = outcome.value;
+                }
             } else if (commandResult === undefined && econWarpCalled) {
                 commandResult = econWarpResult;
             }
