@@ -1244,7 +1244,7 @@
                 Number(style.opacity || 1) > 0 && rect.width > 0 && rect.height > 0;
             if (!visible) return false;
             if (el.id === 'p3f-go') return true;
-            return /กลับค่าย/.test((el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim());
+            return /กลับค่าย/.test((el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim());
         });
     }
 
