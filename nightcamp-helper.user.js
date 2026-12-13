@@ -1177,16 +1177,39 @@
         setStatus(message);
     }
 
-    // Emergency path: click the actual respawn control once as soon as it appears,
-    // verify the camp map, warp directly to the saved farm map, then restore Auto.
+    // Find the live return-to-camp control again on every attempt. The game may
+    // rebuild its death dialog after a click, so never keep a stale button reference.
+    function findReturnToCampButton() {
+        const fallWin = document.getElementById('p3fall');
+        const candidates = [];
+        const byId = document.getElementById('p3f-go');
+        if (byId) candidates.push(byId);
+        if (fallWin) candidates.push(...fallWin.querySelectorAll('button, [role="button"], a'));
+        candidates.push(...document.querySelectorAll('button, [role="button"], a'));
+
+        return candidates.find((el, index) => {
+            if (candidates.indexOf(el) !== index || el.disabled ||
+                el.getAttribute('aria-disabled') === 'true') return false;
+            const style = getComputedStyle(el);
+            const rect = el.getBoundingClientRect();
+            const visible = style.display !== 'none' && style.visibility !== 'hidden' &&
+                Number(style.opacity || 1) > 0 && rect.width > 0 && rect.height > 0;
+            if (!visible) return false;
+            if (el.id === 'p3f-go') return true;
+            return /กลับค่าย/.test((el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim());
+        });
+    }
+
+    // Emergency path: repeatedly locate and click the live respawn control until
+    // the camp map is confirmed. Then warp to the saved farm map and restore Auto.
     async function recoverFromDeath() {
-        setStatus('💀 ตรวจพบว่าตาย — รอปุ่มกลับเมืองเพื่อกดทันที...');
+        setStatus('💀 ตรวจพบว่าตาย — กำลังค้นหาและกดปุ่มกลับค่าย...');
         playBeep();
         sendTelegram(`💀 ตัวละครตายที่แมพ "${getGameData().mapName || 'ไม่ทราบชื่อ'}" กำลังกดกลับเมืองและวาร์ปกลับจุดฟาร์ม`);
 
-        let returnClicked = false;
         let arrivedAtCamp = false;
-        const respawnDeadline = Date.now() + 15000;
+        let lastReturnClickAt = 0;
+        const respawnDeadline = Date.now() + 30000;
         while (Date.now() < respawnDeadline) {
             const NC = win.NC || {};
             const current = getGameData();
@@ -1195,11 +1218,14 @@
                 break;
             }
 
-            const goHome = document.getElementById('p3f-go');
-            if (!returnClicked && goHome && goHome.offsetParent !== null && !goHome.disabled) {
-                setStatus('💀 พบปุ่มกลับเมือง — กดกลับทันที...');
-                realClick(goHome);
-                returnClicked = true;
+            const now = Date.now();
+            if (now - lastReturnClickAt >= 1200) {
+                const goHome = findReturnToCampButton();
+                if (goHome) {
+                    setStatus('💀 พบปุ่มกลับค่าย — กดอีกครั้งจนกว่าเกมจะพากลับ...');
+                    realClick(goHome);
+                    lastReturnClickAt = now;
+                }
             }
             await sleep(200);
         }
