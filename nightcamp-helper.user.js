@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.4.3
+// @version      1.4.4
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -773,59 +773,107 @@
         return { isReady, chId, mapName, isAtCamp, isDead, goHomeBtn, playerCount, potRed, potBlue, weightPct, weightKnown, minDurPct, durabilityKnown, weaponCopyId, needRepair, gameTarget, lootCount, isMoving, isDashing };
     }
 
-    // ================= วาร์ปด้วย API จริงของเกม และยืนยัน mapId หลังสั่ง =================
+    // ================= วาร์ปด้วย API จริงของเกม พร้อมตรวจผลตอบกลับและ mapId =================
     async function warpToMap(targetKeyword, mapCode) {
         const NC = win.NC || {};
-        const G = NC.game || {};
         let resolvedCode = mapCode || '';
 
         if (!resolvedCode && targetKeyword && NC.MAPS) {
             if (/ค่ายกลางป่า|^ค่าย$/.test(targetKeyword)) {
                 resolvedCode = 'camp';
             } else {
-                const entry = Object.entries(NC.MAPS).find(([, item]) =>
+                const matches = Object.entries(NC.MAPS).filter(([, item]) =>
                     item && typeof item.name === 'string' &&
                     (item.name === targetKeyword || item.name.includes(targetKeyword))
                 );
-                if (entry) resolvedCode = entry[0];
+                if (matches.length === 1) resolvedCode = matches[0][0];
+                else if (matches.length > 1) {
+                    setStatus(`⚠️ ชื่อแมพ "${targetKeyword}" ตรงกันหลายแผนที่ — ยกเลิกวาร์ปเพื่อความปลอดภัย`);
+                    return false;
+                }
             }
         }
 
         const mapInfo = resolvedCode && NC.MAPS && NC.MAPS[resolvedCode];
         const kit = NC.MapWin && NC.MapWin.kit;
         if (!mapInfo || !kit || typeof kit.warpOf !== 'function' || typeof kit.warpTo !== 'function') {
-            setStatus('⚠️ ไม่พบ API วาร์ปจริงของเกม หรือไม่รู้จักแผนที่เป้าหมาย');
+            setStatus('⚠️ ไม่พบ API วาร์ปจริงของเกม หรือไม่รู้จักรหัสแผนที่เป้าหมาย');
             return false;
         }
 
-        if (G.mapId === resolvedCode) return true;
+        const getLiveMapId = () => {
+            const liveNC = win.NC || {};
+            return liveNC.game ? liveNC.game.mapId : undefined;
+        };
+        const fromMapId = getLiveMapId();
+        if (fromMapId === resolvedCode) return true;
 
         let warpInfo;
         try {
-            warpInfo = kit.warpOf(resolvedCode);
+            warpInfo = kit.warpOf.call(kit, resolvedCode);
         } catch (error) {
+            const reason = error && error.message ? error.message : String(error);
             console.warn('[Night Camp Helper] warp eligibility check failed:', error);
-            return false;
-        }
-        if (!warpInfo || warpInfo.cost == null) {
-            setStatus('⚠️ เกมยังไม่อนุญาตให้วาร์ปไปแผนที่นี้ หรือยังไม่ได้รับราคาจากเซิร์ฟเวอร์');
+            setStatus(`❌ ตรวจสิทธิ์วาร์ปไม่ผ่าน: ${reason.slice(0, 100)}`);
             return false;
         }
 
+        if (!warpInfo || typeof warpInfo !== 'object' || warpInfo.cost == null) {
+            const gateReason = warpInfo && (
+                warpInfo.reason || warpInfo.message || warpInfo.error || warpInfo.why
+            );
+            const gateDetails = warpInfo && typeof warpInfo === 'object'
+                ? `ข้อมูลที่เกมส่งกลับ: ${Object.keys(warpInfo).slice(0, 8).join(', ') || 'ไม่มีรายละเอียด'}`
+                : `ผลตรวจสิทธิ์: ${String(warpInfo)}`;
+            setStatus(`⚠️ เกมยังไม่อนุญาตให้วาร์ปไป "${mapInfo.name || resolvedCode}"${gateReason ? ` — ${String(gateReason).slice(0, 80)}` : ''} (${gateDetails})`);
+            return false;
+        }
+
+        const costLabel = String(warpInfo.cost);
+        setStatus(`🚀 ตรวจสิทธิ์วาร์ปผ่าน (ค่าใช้จ่าย ${costLabel}) — กำลังส่งคำสั่งไป "${mapInfo.name || resolvedCode}"...`);
+
+        let commandResult;
+        let commandPending = false;
         try {
-            kit.warpTo(resolvedCode);
+            // Some game builds return a Promise from the economy request; await it
+            // when available, but continue observing mapId if the wrapper is fire-and-forget.
+            const returned = kit.warpTo.call(kit, resolvedCode);
+            if (returned && typeof returned.then === 'function') {
+                const outcome = await Promise.race([
+                    Promise.resolve(returned).then(
+                        value => ({ value }),
+                        error => ({ error })
+                    ),
+                    sleep(8000).then(() => ({ pending: true }))
+                ]);
+                if (outcome.error) throw outcome.error;
+                if (outcome.pending) commandPending = true;
+                else commandResult = outcome.value;
+            } else {
+                commandResult = returned;
+            }
         } catch (error) {
+            const reason = error && error.message ? error.message : String(error);
             console.warn('[Night Camp Helper] game warp API failed:', error);
-            setStatus('❌ เรียกคำสั่งวาร์ปของเกมไม่สำเร็จ');
+            setStatus(`❌ คำสั่งวาร์ปถูกปฏิเสธ/เกิดข้อผิดพลาด: ${reason.slice(0, 110)}`);
             return false;
         }
 
-        for (let attempt = 0; attempt < 24; attempt++) {
-            await sleep(500);
-            if (NC.game && NC.game.mapId === resolvedCode) return true;
+        const deadline = Date.now() + 20000;
+        while (Date.now() < deadline) {
+            if (getLiveMapId() === resolvedCode) return true;
+            await sleep(250);
         }
 
-        setStatus(`⚠️ ส่งคำสั่งวาร์ปไป "${mapInfo.name || resolvedCode}" แล้ว แต่ยังไม่พบการเปลี่ยน mapId`);
+        const finalMapId = getLiveMapId();
+        const livePlayer = (win.NC && win.NC.game && win.NC.game.player) || {};
+        const resultLabel = commandPending
+            ? 'คำสั่งยังรอผลตอบกลับ'
+            : commandResult === undefined
+                ? 'API ไม่ส่งค่าตอบกลับ'
+                : `API ตอบกลับ ${typeof commandResult}: ${String(commandResult).slice(0, 45)}`;
+        const deadLabel = Number(livePlayer.dead) > 0 ? 'ตัวละครยังมีสถานะตาย' : 'ตัวละครไม่อยู่ในสถานะตาย';
+        setStatus(`⚠️ วาร์ปไป "${mapInfo.name || resolvedCode}" ไม่สำเร็จ: mapId จาก "${String(fromMapId)}" ยังเป็น "${String(finalMapId)}"; ค่าใช้จ่าย ${costLabel}; ${resultLabel}; ${deadLabel}`);
         return false;
     }
 
