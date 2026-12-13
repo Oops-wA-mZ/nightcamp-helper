@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Night Camp Smart Assistant
 // @namespace    http://tampermonkey.net/
-// @version      1.4.4
+// @version      1.4.5
 // @description  ผู้ช่วยฟาร์มต่อเนื่อง Night Camp + เช็กยา/น้ำหนัก + วิ่งหาลุงโกโก้ซื้อยา + แจ้งเตือน Telegram
 // @author       Oops-wA-mZ
 // @match        *://play.nightcamp.app/*
@@ -202,8 +202,8 @@
         if (existingUI) {
             // Refresh the heading when a newer userscript is injected over an older HUD.
             const existingTitle = existingUI.querySelector('#nch-drag-handle strong');
-            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.4';
-            existingUI.dataset.nchVersion = '1.4.4';
+            if (existingTitle) existingTitle.textContent = '⛺ Night Camp Helper v1.4.5';
+            existingUI.dataset.nchVersion = '1.4.5';
             ensureCollapseControls(existingUI);
             ensureAspdControl(existingUI);
             return;
@@ -834,9 +834,38 @@
 
         let commandResult;
         let commandPending = false;
+        let econWarpCalled = false;
+        let econWarpResult;
+        let econWarpError = null;
+        let econWarpArgs = null;
+        const econ = NC.Econ;
+        const originalEconWarp = econ && econ.warp;
+        let wrappedEconWarp = null;
         try {
-            // Some game builds return a Promise from the economy request; await it
-            // when available, but continue observing mapId if the wrapper is fire-and-forget.
+            // Capture the actual economy request used internally by the game's
+            // MapWin.kit.warpTo(). This distinguishes a rejected/no-op game request
+            // from a wrapper that simply returns undefined.
+            if (typeof originalEconWarp === 'function') {
+                wrappedEconWarp = function(...args) {
+                    econWarpCalled = true;
+                    econWarpArgs = args.map(value =>
+                        value === null || ['string', 'number', 'boolean', 'undefined'].includes(typeof value)
+                            ? String(value)
+                            : Object.prototype.toString.call(value)
+                    );
+                    try {
+                        econWarpResult = originalEconWarp.apply(this, args);
+                        return econWarpResult;
+                    } catch (error) {
+                        econWarpError = error;
+                        throw error;
+                    }
+                };
+                econ.warp = wrappedEconWarp;
+            }
+
+            // Keep the game's official eligibility and warp path; do not invent
+            // another route or send a second request.
             const returned = kit.warpTo.call(kit, resolvedCode);
             if (returned && typeof returned.then === 'function') {
                 const outcome = await Promise.race([
@@ -852,11 +881,33 @@
             } else {
                 commandResult = returned;
             }
+
+            // Some builds return no value from warpTo but return a Promise from
+            // Econ.warp. Observe that real request result as well.
+            if (econWarpResult && typeof econWarpResult.then === 'function') {
+                const outcome = await Promise.race([
+                    Promise.resolve(econWarpResult).then(
+                        value => ({ value }),
+                        error => ({ error })
+                    ),
+                    sleep(8000).then(() => ({ pending: true }))
+                ]);
+                if (outcome.error) throw outcome.error;
+                if (outcome.pending) commandPending = true;
+                else if (commandResult === undefined) commandResult = outcome.value;
+            } else if (commandResult === undefined && econWarpCalled) {
+                commandResult = econWarpResult;
+            }
+            if (econWarpError) throw econWarpError;
         } catch (error) {
             const reason = error && error.message ? error.message : String(error);
             console.warn('[Night Camp Helper] game warp API failed:', error);
             setStatus(`❌ คำสั่งวาร์ปถูกปฏิเสธ/เกิดข้อผิดพลาด: ${reason.slice(0, 110)}`);
             return false;
+        } finally {
+            if (econ && wrappedEconWarp && econ.warp === wrappedEconWarp) {
+                econ.warp = originalEconWarp;
+            }
         }
 
         const deadline = Date.now() + 20000;
@@ -873,7 +924,10 @@
                 ? 'API ไม่ส่งค่าตอบกลับ'
                 : `API ตอบกลับ ${typeof commandResult}: ${String(commandResult).slice(0, 45)}`;
         const deadLabel = Number(livePlayer.dead) > 0 ? 'ตัวละครยังมีสถานะตาย' : 'ตัวละครไม่อยู่ในสถานะตาย';
-        setStatus(`⚠️ วาร์ปไป "${mapInfo.name || resolvedCode}" ไม่สำเร็จ: mapId จาก "${String(fromMapId)}" ยังเป็น "${String(finalMapId)}"; ค่าใช้จ่าย ${costLabel}; ${resultLabel}; ${deadLabel}`);
+        const econLabel = econWarpCalled
+            ? `Econ.warp ถูกเรียก (args: ${(econWarpArgs || []).join(', ')}; ผล: ${econWarpResult === undefined ? 'undefined' : String(econWarpResult).slice(0, 60)})`
+            : 'Econ.warp ไม่ถูกเรียกจาก warpTo';
+        setStatus(`⚠️ วาร์ปไป "${mapInfo.name || resolvedCode}" ไม่สำเร็จ: mapId จาก "${String(fromMapId)}" ยังเป็น "${String(finalMapId)}"; ค่าใช้จ่าย ${costLabel}; ${resultLabel}; ${econLabel}; ${deadLabel}`);
         return false;
     }
 
