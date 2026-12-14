@@ -1,0 +1,2483 @@
+{
+  "canvas": {
+    "id": "view",
+    "listeners": {
+      "webglcontextlost": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function lost(e) {\n    if (this.__ncPurpose) return; // (dropped by the game itself)\n    C.gl++;\n    if (rec) { rec.gl = C.gl; save(); }\n    console.warn('crashguard: the browser took a WebGL context away', C.gl);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { e.preventDefault(); G.lost = true; G.lostAt = Date.now(); G.lostN++; console.warn('gl2d: context lost'); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    for (const L of LAYERS) { L.dead = true; try { L.canvas.dispatchEvent(new Event('webglcontextlost')); } catch (e) { /* ignore */ } }\n    LAYERS.length = 0;\n  }"
+        }
+      ],
+      "webglcontextrestored": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    gen++; LIVE.clear(); texBytes = 0; ROWS.clear();\n    try { init(); } catch (e) { console.warn('gl2d: restore failed', e); return; }\n    for (const r of G._canvases) { const c = r.deref(); if (c) c._size(c._T.w, c._T.h); }\n    G.lost = false; G.backN++; if (G.ctx) G.ctx._reset();\n    console.warn('gl2d: context restored');\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => makeAtlas()"
+        }
+      ],
+      "wheel": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.ctrlKey || !NC.game || !NC.game.player) return;\n    e.preventDefault();\n    const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);\n    if (d) { by(Math.exp(clamp(d, -240, 240) * Z.WHEEL)); }\n  }"
+        }
+      ],
+      "mousemove": [
+        {
+          "useCapture": false,
+          "passive": true,
+          "once": false,
+          "listener": "(e) => { mx = e.clientX; my = e.clientY; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    game.mouse.cssX = e.clientX; game.mouse.cssY = e.clientY;\n    game.mouse.sx = e.clientX * cv.width / innerWidth; game.mouse.sy = e.clientY * cv.height / innerHeight; game.mouse.active = true;\n  }"
+        }
+      ],
+      "mouseleave": [
+        {
+          "useCapture": false,
+          "passive": true,
+          "once": false,
+          "listener": "() => { mx = my = -1; }"
+        }
+      ],
+      "mousedown": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.button === 0) game.mouse.down = true; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(ev) => {\n      if (ev.button !== 2) return;\n      const g = G(), N = net();\n      if (!g || !N) return;\n      let best = null, bd = 90;\n      for (const r of N.remotes.values()) {\n        if (!r.named || r.map !== g.mapId) continue;\n        const dd = Math.hypot(g.mouse.wx - r.x, g.mouse.wy - (r.y - 60));\n        if (dd < bd) { bd = dd; best = r; }\n      }\n      if (!best) return;\n      const res = PV.challenge(best.peer);\n      if (res !== 'ok') toast({ busy: 'กำลังดวลอยู่', far: 'อยู่ไกลเกินไ"
+        }
+      ],
+      "contextmenu": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => e.preventDefault()"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n      const g = G();\n      if (!g || !g.hover || Q.mob()) return;\n      cardMonster({ x: e.clientX, y: e.clientY }, g.hover);\n    }"
+        }
+      ],
+      "touchstart": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n      if (!on) return;\n      e.preventDefault(); // (no page zoom or scroll, no emulated mouse clicks)\n      const t = e.changedTouches[0];\n      if (!t0) t0 = { id: t.identifier, x: t.clientX, y: t.clientY, at: performance.now(), far: false };\n    }"
+        }
+      ],
+      "touchmove": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n      if (!on || !t0) return;\n      e.preventDefault();\n      for (const t of e.changedTouches) if (t.identifier === t0.id && Math.hypot(t.clientX - t0.x, t.clientY - t0.y) > 16) t0.far = true;\n    }"
+        }
+      ],
+      "touchend": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n      if (!on || !t0) return;\n      e.preventDefault();\n      for (const t of e.changedTouches) if (t.identifier === t0.id) {\n        const tap = !t0.far && performance.now() - t0.at < 450;\n        const x = t.clientX, y = t.clientY;\n        t0 = null;\n        if (tap) tapAt(x, y);\n      }\n    }"
+        }
+      ],
+      "touchcancel": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { t0 = null; }"
+        }
+      ]
+    }
+  },
+  "window": {
+    "listeners": {
+      "pagehide": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { rec.end = 'hide'; rec.t = Date.now(); save(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { suspended = true; visibilityChanged(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { lfFlush(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { try { keepRun(true); } catch (e) { /* nothing to keep */ } }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (dirty) { dirty = false; save(); } }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function keepPlay() {\n    const L = NC.OnlineLobby;\n    if (going || O.status !== 'online' || !(L && L.entered)) return;\n    rememberHero('play');\n  }"
+        }
+      ],
+      "pageshow": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { suspended = false; visibilityChanged(); }"
+        }
+      ],
+      "2P_mxnmem9i.nmi": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "t=>{const n=(e=>{if(\"MouseEvent\"===cn(e)){const t=Dn(e);if(!t)throw\"Invalid MouseEvent\";return void(f=t)\n}const t=ln(Un(e));return f&&(t.n=f,f=void 0),t})(t);if(!n)return;const{m:o,r,a:s,n:c}=n;if(i[o]&&(tn(i[o],(e=>e(s))),delete i[o]),\"unlock\"==o)v(`${e}_${l}`,Dt({m:\"unlocked\",a:void 0,r:null})),p();else if(\"unlocked\"==o)p();else if(\"message.response\"==o){if(null==r)throw\"Invalid Message\";((e,t,n)=>{let o;e&&(o=u[e])&&(o(t,n),delete u[e])})(r,s,c)}else if(a){const t=r?(t,n)=>{v(`${e}_${l}`,Dt({"
+        }
+      ],
+      "load": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function ensureCards() {\n    const MAT = NC.MATERIALS;\n    if (!MAT) return;\n    for (const t of bookTypes()) {\n      const id = cardId(t);\n      if (MAT[id]) continue;\n      const a = artOf(t), boss = !!BOSS[t] || !!a.boss, name = 'การ์ด' + (a.mon || a.n);\n      LV.card.names[t] = name;\n      // (Uncle Coco buys a card at its worth since 22 Nov 2026: the owner's list, his pick \"ราคาเดิม\"; server monster_arts_cards.go)\n      const worth = boss ? LV.card.priceBoss : LV.card.price;\n      // (byHan"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function swapSheets() {\n    for (const s of document.styleSheets) { try { swapRules(s.cssRules); } catch (e) { /* (a sheet from another site: the web fonts) */ } }\n  }"
+        }
+      ],
+      "keydown": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const t = e && e.target;\n    if (!t || !t.closest || !t.closest('dialog.ann-pop[open]')) return;\n    if (e.stopImmediatePropagation) e.stopImmediatePropagation();\n    if (e.stopPropagation) e.stopPropagation();\n    const P = window.NC && window.NC.AnnPop;\n    if (P && P.key) P.key(e);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "(e) => { if (e && e.isTrusted === false) return; handAt = performance.now(); if (idleSent && !unattended()) tellView(true); }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function mark(e) {\n    if (e && e.isTrusted === false) return;\n    hand = true;\n    if (warn) still();\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyX' && e.code !== 'Insert') return;\n    if (e.repeat || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;\n    const game = NC.game;\n    if (!game || !game.player || game.paused) return;\n    NC.Rest.toggle(game);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyP' || e.repeat || !NC.game || !NC.game.player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    NC.game.paused = NC.HUD.panel('party');\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyB' || e.repeat || !NC.game || !NC.game.player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    const sw = document.getElementById('shopwin');\n    if (nearHim(NC.game) && (!sw || sw.hidden) && NC.Lessons && NC.Lessons.talk && NC.Lessons.talk(NC.game, 'coco')) return; // (js/lessons.js: a quest waits with him)\n    NC.game.paused = NC.HUD.panel('shop');\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyV' || e.repeat || !game || !game.player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    game.paused = NC.HUD.panel('vend');\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyG' || e.repeat) return;\n    if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;\n    const game = NC.game;\n    if (game && game.player && !game.paused) NC.swapWeapons(game);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyU' || e.repeat || !NC.game) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    visor(NC.game);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game;\n    if (e.code !== 'KeyB' || e.repeat || !game || !game.player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    if (win && !win.hidden) { e.stopImmediatePropagation(); NC.HUD.panel('forge', false); game.paused = false; return; }\n    if (!nearHim(game)) return;\n    if (NC.CraftGo && (NC.CraftGo.isOpen() || (NC.SQ && NC.SQ.isOpen && NC.SQ.isOpen('craft')))) { e.stopImmediatePropagation();"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function unlock() {\n    if (off || ac) { if (ac && ac.state === 'suspended') ac.resume(); return; }\n    try {\n      ac = new (window.AudioContext || window.webkitAudioContext)();\n      master = ac.createGain(); master.gain.value = vol; master.connect(ac.destination);\n    } catch (e) { ac = null; }\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(ev) => {\n    if (ev.code !== 'KeyU' || ev.repeat || !NC.game) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    const p = NC.game.player, to = p && VISOR[p.equip.hat];\n    if (!to || !ITEMS[to]) return;\n    p.equip.hat = to;\n    if (NC.applyGear) NC.applyGear(NC.game); // (was NC.recalcStats, which never existed)\n    if (NC.HUD && NC.HUD.toast) NC.HUD.toast(ITEMS[to].name);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(ev) => {\n    if (ev.code !== 'KeyU' || ev.repeat || !NC.game) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    const p = NC.game.player, to = p && GUARD[p.equip.hat];\n    if (!to || !ITEMS[to]) return;\n    p.equip.hat = to;\n    if (NC.applyGear) NC.applyGear(NC.game);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function unlock() {\n    route(); wake(); // (iOS: the gains, in the touch that allows sound)\n    if (unlocked || off) return;\n    unlocked = true;\n    const id = want || (NC.game && NC.game.mapId);\n    if (id) { want = null; play(id); }\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyZ' || e.repeat || !NC.game || !NC.game.player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    if (NC.game.paused) return;\n    byHand(NC.game);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "() => { lastTouch = Date.now(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game, p = game && game.player;\n    if (!p || game.paused || e.repeat || typing() || p.fishAct) return; // (fishing: js/life_fish.js takes the keys)\n    if (p.lifeAct) {\n      if (e.code === 'KeyB' || e.code === 'Space' || e.code === 'KeyJ') { strike(game, p); e.preventDefault(); e.stopImmediatePropagation(); }\n      return;\n    }\n    if (e.code !== 'KeyB') return;\n    // (the nearer of a teacher and a node)\n    const m = nearMentor(game, p), n = nearest(game, p);\n   "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyH' || e.repeat || !NC.game || !NC.game.player || typing()) return;\n    NC.game.paused = NC.HUD.panel('life');\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (pop && !pop.hidden && (e.code === 'Escape' || e.code === 'KeyW' || e.code === 'KeyA' || e.code === 'KeyS' || e.code === 'KeyD' || e.code.startsWith('Arrow'))) closePop(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game, p = game && game.player;\n    if (!p || !p.fishAct || game.paused || typing() || !KEYS[e.code]) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n    if (!e.repeat) press(game, p);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!win || win.hidden) return;\n    if (e.code === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); if (armed) { armed = null; render(); } else close(); return; }\n    const k = CODE[e.code], id = armed || hover;\n    if (!k || !id) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n    NC.assignSlot(G().player, k, id);\n    armed = null;\n    saveAndRedraw();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game;\n    if (!game || !game.player || e.repeat) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    if (win && !win.hidden && (e.code === 'Escape' || e.code === 'KeyB')) { e.stopImmediatePropagation(); e.preventDefault(); close(); return; }\n    if (e.code !== 'KeyB' || game.paused || !nearCook(game)) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (sqCook() && sqOpen()) { NC"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!win) return;\n    if (e.code === 'Escape' && !win.hidden && !document.querySelector('#checkin-popup:not([hidden])')) { e.stopImmediatePropagation(); e.preventDefault(); close(); return; }\n    const t = e.target;\n    if (e.code !== 'KeyJ' || e.ctrlKey || e.altKey || e.metaKey || (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable))) return;\n    const g = G();\n    if (!g || !g.player) return;\n    e.preventDefault();\n    g.paused = NC.HUD.panel('journal'"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'Escape' && pop && !pop.hidden) { e.stopImmediatePropagation(); hide(); } }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyT' || e.repeat || !NC.game || !NC.game.player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    if (win && !win.hidden) { close(); return; }\n    const n = nearest(NC.game);\n    if (n) open(NC.game, n);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'Escape' && win && !win.hidden) { e.stopImmediatePropagation(); close(); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const el = e.target;\n    if (el && (['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName) || el.isContentEditable)) return;\n    if (bar && !bar.hidden) {\n      const n = /^Digit([1-9])$/.exec(e.code);\n      if (n && barList[+n[1] - 1]) {\n        e.preventDefault(); e.stopImmediatePropagation();          // (not the hotbar's potion / skill on that key)\n        choose(barList[+n[1] - 1].id); return;\n      }\n      if (e.code === 'Escape') { toggleBar(false); e.preventDefault(); e.stopIm"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const t = e.target;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    if (e.code === 'KeyL' && !e.repeat) { toggleBar(); e.preventDefault(); return; }\n    if (bar && !bar.hidden && /^Digit[1-8]$/.test(e.code)) {\n      e.preventDefault(); e.stopImmediatePropagation();              // (not the hotbar's potion / skill on that key)\n      play(LIST[+e.code[5] - 1][0]); toggleBar(false);\n    }\n    if (bar && !bar.hidden && e.code === 'Esc"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'F8' || e.repeat || NC.PLAYER_VIEW) return; // (a test key: a player's page wears wings from the Wardrobe, js/online/boot.js, tools/proto/serve_proto.mjs)\n    e.preventDefault();\n    const t = e.target;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    if (online()) return; // (online only a wing the hero owns, from the wardrobe)\n    wear(worn ? null : 'ember');\n    if (NC.FX && NC.game && NC.game.player) { const p = "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'F9' || e.repeat || NC.PLAYER_VIEW || online()) return; // (a test key: not on a player's page, js/online/boot.js, tools/proto/serve_proto.mjs)\n    const t = e.target;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    e.preventDefault();\n    const i = worn ? ORDER.indexOf(worn) : -1, next = i + 1 < ORDER.length ? ORDER[i + 1] : null;\n    wear(next);\n    const p = NC.game && NC.game.player;\n    if (p && NC.FX && NC.FX."
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!bar || bar.hidden) return;\n    const t = e.target;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    const n = /^Digit([1-9])$/.exec(e.code), list = owned().concat([null]);\n    if (n && +n[1] <= list.length) { e.preventDefault(); e.stopImmediatePropagation(); wear(list[+n[1] - 1]); toggleBar(false); }\n    else if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); toggleBar(false); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (bar && !bar.hidden && e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); toggleBar(false); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code === 'Escape' && win && !win.hidden) { e.stopImmediatePropagation(); e.preventDefault(); close(); return; }\n    if (e.code !== 'KeyO' || e.repeat || !NC.game || !NC.game.player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    NC.game.paused = NC.HUD.panel('guild');\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const t = e.target && e.target.tagName;\n    if (t === 'INPUT' || t === 'TEXTAREA') return;\n    if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat) DASH.want = true;\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code === 'Escape' && win && !win.hidden) { e.stopImmediatePropagation(); e.preventDefault(); close(); return; }\n    if (e.code !== 'KeyN' || e.repeat || !NC.game || !NC.game.player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    NC.game.paused = NC.HUD.panel('ranks');\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G();\n    if (e.code !== 'KeyT' || e.repeat || !g || !g.player || g.paused || !nearGate(g)) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    NC.Root.openLobby();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape') return;\n    if (lw && !lw.hidden) { e.stopImmediatePropagation(); e.preventDefault(); if (shop) { shop = false; renderLobby(); } else closeLobby(); }\n    else if (bw && !bw.hidden) { e.stopImmediatePropagation(); e.preventDefault(); closeBoard(); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G();\n    if (!GW.on() || !g || !g.player || g.paused || e.repeat || typing() || e.code !== 'KeyB') return;\n    const t = treeNear(g, g.player.x, g.player.y, 170);\n    if (!t) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n    if (!GW.chop) startChop(g, t);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G();\n    if (e.code !== 'KeyT' || e.repeat || !g || !g.player || g.paused || !nearGate(g) || typing()) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (GW.ui.board) GW.ui.board();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Tab' || !GW.on() || !GW.side) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    e.preventDefault();\n    build(); score(); scoreEl.hidden = false;\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'Escape' && boardEl && !boardEl.hidden) { close(); e.stopImmediatePropagation(); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape') return;\n    const id = OLD.find((k) => { const w = $(k); return w && !w.hidden; });\n    if (!id) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) { t.blur(); } // (typing a shop's name or a price: Esc leaves the box first)\n    e.stopImmediatePropagation(); e.preventDefault();\n    NC.HUD.panel(id, false);\n    if (NC.game) NC.game.paused = false;\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const t = e.target && e.target.tagName;\n    if (t === 'INPUT' || t === 'TEXTAREA' || e.repeat) return;\n    if (e.code === 'Digit7') want[0] = true;\n    if (e.code === 'Digit8') want[1] = true;\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => out()"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!win) return;\n    if (e.code === 'Escape' && !win.hidden) { e.stopImmediatePropagation(); e.preventDefault(); close(); return; }\n    if (e.code !== 'KeyY' || e.repeat || !G() || !G().player) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    if (win.hidden && !sqOpen()) open(); else close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'Escape' && box && !box.hidden) { e.stopImmediatePropagation(); e.preventDefault(); close(); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyT' || typing()) return;\n    const game = G();\n    if (!game || !game.player || game.paused) return;\n    const r = helpNear(game);\n    if (!r) return;\n    // (a fallen friend beside me: T is the pull, not a talk with an NPC near)\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (e.repeat) return;\n    holdKey = true;\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (confirm) { confirm = null; render(); } else if (pick) { pick = null; render(); } else close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G();\n    if (!g || !g.player || e.repeat) return;\n    if (dlg && !dlg.hidden && (e.code === 'Escape' || e.code === 'KeyT')) { e.stopImmediatePropagation(); e.preventDefault(); closeDlg(); return; }\n    if (e.code !== 'KeyT') return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    if (g.mapId !== 'camp') return;\n    const p = g.player, SN = NC.StoryNPC;\n    const storyNear = SN && SN.list.some((n) => n.map "
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\r\n    if (e.code !== 'Escape' || !win || win.hidden) return;\r\n    e.stopImmediatePropagation(); e.preventDefault();\r\n    close();\r\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !win || win.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'Tab' && GW.on() && !e.repeat) send({ kind: 'score' }); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!win || win.hidden) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    if (e.code === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); close(); return; }\n    if (tab === 'ch' && loads && (e.code === 'ArrowDown' || e.code === 'ArrowUp')) {\n      const L = loads.channels, i = Math.max(0, L.findIndex((x) => x.ch === sel)), j = Math.min(L.length - 1, Math.max(0, i + (e.code ="
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function cardKey(e) {\n    if (!cur || !el || !inCard(e.target)) return;\n    if (e.stopImmediatePropagation) e.stopImmediatePropagation();\n    if (e.stopPropagation) e.stopPropagation();\n    if (e.key === 'Escape') { e.preventDefault(); close(); return; }\n    if (e.key === 'Tab') { e.preventDefault(); tabStep(e.shiftKey ? -1 : 1); return; }\n    if ((e.key === 'Enter' || e.key === ' ') && now() - openedAt < KEY_GUARD_MS) e.preventDefault();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || !box || box.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    shut();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!locked) return;\n    if (e.key === 'Tab') { e.preventDefault(); ($('.up-go', card).hidden ? card : $('.up-go', card)).focus(); return; }\n    if ((e.key === 'Enter' || e.key === ' ') && e.target === $('.up-go', card)) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (win && !win.hidden && e.code === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); close(); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'KeyB' || e.repeat) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    const game = NC.game, c = near(game);\n    if (!c || (NC.CraftGo && NC.CraftGo.isOpen())) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (c.kind === 'furnace' && NC.CraftGo) NC.CraftGo.open('smelt');\n    else if (c.kind === 'board' && NC.S2CraftUI) NC.S2CraftUI.open();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'Escape' && win && !win.hidden) { e.stopImmediatePropagation(); e.preventDefault(); close(); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!over || over.hidden || e.key !== 'Escape') return;\n    e.preventDefault(); e.stopImmediatePropagation(); close();\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (editing(e.target) && e.code !== 'Escape') return;\n    if (e.target?.matches?.('.hud-open') && (e.code === 'Space' || e.code === 'Enter')) return;\n    if (MOVE[e.code] || e.code === 'Space') e.preventDefault();\n    held.add(e.code);\n    if (e.repeat) return;\n    const I = game.input;\n    // Tab: the skill bar's other page (the owner's pick of 22 Nov 2026; every letter was taken, and the key left of 1\n    // changes the language on a Thai keyboard). Not at the front door, not whil"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || (!menus.length && !cardEl)) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    closeMenus(0); closeCard();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G();\n    if (e.repeat || !g || !g.player || g.paused || Q.mob()) return;\n    const t = e.target;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    const k = String(e.key || '').toLowerCase();\n    if (NC.HOTKEYS && NC.HOTKEYS.includes(k) && itemAt(k) && drinkSlot(k)) { e.stopImmediatePropagation(); e.preventDefault(); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);\n    if (typing) return;\n    if (isOpen()) {\n      e.stopImmediatePropagation();\n      if (e.code === 'Escape' || (e.code === 'KeyL' && !e.repeat)) { e.preventDefault(); close(); return; }\n      if (e.code === 'Enter') { e.preventDefault(); primary(); return; }\n      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 }[e.code];\n      if (step) {\n        e."
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape') return;\n    const t = e.target;\n    if (t && t.matches && t.matches('input, textarea')) return;\n    const open = [...wins.values()].filter((W) => !W.el.hidden && W.esc);\n    if (!open.length) return;\n    if (document.querySelector('.qu-menu')) { if (NC.QUI) NC.QUI.closeMenus(0); e.stopImmediatePropagation(); e.preventDefault(); return; }\n    e.stopImmediatePropagation(); e.preventDefault();\n    const W = open[open.length - 1];\n    if (W.onClose) W.onClose();"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!chIsOpen()) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    const rows = CS.loads ? CS.loads.channels : [];\n    if ((e.code === 'ArrowDown' || e.code === 'ArrowUp') && rows.length) {\n      const i = Math.max(0, rows.findIndex((x) => x.ch === CS.sel)), j = Math.min(rows.length - 1, Math.max(0, i + (e.code === 'ArrowDown' ? 1 : -1)));\n      CS.sel = rows[j].ch; chRender();\n      const r = C.el.querySelect"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!wIsOpen()) return;\n    const t = e.target;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    if (e.code === 'KeyL' && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); wClose(); return; }\n    if (e.code === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); primary(); return; }\n    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.code];\n    if (step) {\n      e.preventDefault(); e"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    if (e.code !== 'Escape' || !root) return;\n    let top = null;\n    // (a window that stands over the others all along and lets Esc by, escPass: the e-mail check and the bot check, kept in front\n    // and folded to a strip. It took every Esc for itself, so no window shut and the menu never opened; Feedback 09 K47)\n    for (const w of wins.values()) if (w.el && !w.el.hidden && !w.def.escPass && (!top || +w.el.style.zIndex > +top.el.style.zIndex)) top = w;\n    if (!top) return;\n "
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const I = DC.win && DC.win.__ncE, t = e.target;\n    if (!modal(I) || (t && t.matches && t.matches('input, textarea'))) return;\n    e.stopImmediatePropagation();\n    e.preventDefault();\n    if (!e.repeat && (e.key === 'Escape' || e.key === 'Enter')) I.key({ key: e.key, target: null, preventDefault() {}, stopImmediatePropagation() {} });\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || (mailEl.hidden && inviteEl.hidden)) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (mine(DC.nc)) DC.nc.close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.key === 'Tab' && !(e.target && e.target.matches && e.target.matches(INPUT))) e.preventDefault(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function hideTip() { clearTimeout(tipT); tipFor = null; if (tip) tip.hidden = true; }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.code !== 'Escape' || chEl.hidden) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (DC.nc && DC.nc.state.win === 'channel') DC.nc.close();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n      const w = $('blarts');\n      if (e.code !== 'Escape' || !w || w.hidden) return;\n      e.stopImmediatePropagation(); e.preventDefault();\n      NC.HUD.panel('blarts', false);\n      G().paused = false;\n    }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    if (e.key !== 'Enter' || !shown || e.isComposing || (el && document.activeElement === f('in'))) return;\n    const t = e.target, tag = t && t.tagName;\n    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || (t && t.isContentEditable)) return;\n    for (const w of document.querySelectorAll('.kw-panel:not([hidden]), .k5-panel:not([hidden])')) if (w.getClientRects().length) return; // (an old window is up: Enter is its own)\n    e.stopImmediatePropag"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    if (!SQ.isOpen('skill')) return;\n    const k = CODE[e.code], id = armed || hover, p = P();\n    if (!k || !id || !p || e.ctrlKey || e.altKey || e.metaKey || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n    NC.assignSlot(p, BAR().slot(k), id); // (the slot of the page on screen)\n    armed = null;\n    saved();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function onKey(e) {\n    if (!open || (O.captcha && O.captcha.open)) return; // (the bot check's pop-up lies over this page and takes its own keys)\n    e.stopImmediatePropagation(); // (the character select under us hears nothing: its Enter, Delete, arrows)\n    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowUp' || e.code === 'ArrowDown') {\n      const i = list.findIndex((s) => s.url === sel), j = Math.max(0, Math.min(list.length - 1, i + (e.code === 'ArrowLeft' || e.cod"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) { const p = openBox(); if (e.code === 'Escape' && p && !p.hidden) { e.stopImmediatePropagation(); e.preventDefault(); popUp(false); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    if (!SQ.isOpen('chan') || !loads || !loads.channels) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    const rows = loads.channels;\n    if (e.code === 'ArrowDown' || e.code === 'ArrowUp' || e.code === 'ArrowLeft' || e.code === 'ArrowRight') {\n      const i = Math.max(0, rows.findIndex((x) => x.ch === sel)), d = { ArrowDown: 6, ArrowUp: -6, ArrowLeft: -1, ArrowRight: 1 }[e.code];\n  "
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    if (!SQ.isOpen('wardrobe') || !KW()) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;\n    if (e.code === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); wear(); return; }\n    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -4, ArrowDown: 4 }[e.code];\n    if (!step) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n    const el = SQ.el('wardrobe'), cards "
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) { if (e.code === 'Escape' && cur) hide(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = G();\n    if (e.code !== 'KeyT' || e.repeat || !hereBua(game) || !BUA.near) return;\n    const t = document.activeElement;\n    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;\n    if (SQ() && SQ().isOpen && SQ().isOpen('loy')) SQ().close('loy'); else open();\n  }"
+        }
+      ],
+      "pointerdown": [
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "(e) => { if (e && e.isTrusted === false) return; handAt = performance.now(); if (idleSent && !unattended()) tellView(true); }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function mark(e) {\n    if (e && e.isTrusted === false) return;\n    hand = true;\n    if (warn) still();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function unlock() {\n    if (off || ac) { if (ac && ac.state === 'suspended') ac.resume(); return; }\n    try {\n      ac = new (window.AudioContext || window.webkitAudioContext)();\n      master = ac.createGain(); master.gain.value = vol; master.connect(ac.destination);\n    } catch (e) { ac = null; }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function unlock() {\n    route(); wake(); // (iOS: the gains, in the touch that allows sound)\n    if (unlocked || off) return;\n    unlocked = true;\n    const id = want || (NC.game && NC.game.mapId);\n    if (id) { want = null; play(id); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "() => { lastTouch = Date.now(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (bar && !bar.hidden && !bar.contains(e.target)) toggleBar(false);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (bar && !bar.hidden && !bar.contains(e.target)) toggleBar(false);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (bar && !bar.hidden && !bar.contains(e.target) && !(mbtn && mbtn.contains(e.target))) toggleBar(false);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => out()"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (ac && ac.state === 'suspended') ac.resume(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const t = e.target;\n    if (menus.length && !(t.closest && t.closest('.qu-menu'))) closeMenus(0);\n    if (cardEl && !(t.closest && t.closest('.qu-card')) && cardFor && !(cardFor instanceof Element && cardFor.contains(t))) closeCard();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (mob() || e.button !== 0) return;\n    const t = e.target;\n    if (t.closest && t.closest('button, .iv-cell')) ripple(e.clientX, e.clientY);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    hideTip();\n    if (e.button !== 0 || Q.mob && Q.mob()) return;\n    const b = e.target.closest && e.target.closest('button, .skw-row, [data-cglink]');\n    if (!b || b.closest(SKIP_PRESS) || !Q.sound) return;\n    Q.sound(b.disabled ? 'qu_no' : 'qu_tick');\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.button !== 0 || (Q.mob && Q.mob())) return;\n    const title = e.target.closest && e.target.closest('.kw-win > .kw-title');\n    if (!title || e.target.closest('button, a, input')) return;\n    const win = title.parentNode, cur = (win.style.translate || '0px 0px').split(' ').map(parseFloat);\n    const r = win.getBoundingClientRect();\n    move = { win, x: e.clientX, y: e.clientY, tx: cur[0] || 0, ty: cur[1] || 0, r };\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    if (!(e.target && e.target.closest && e.target.closest('#sq > .win[data-sq=\"talk\"]'))) return;\n    e.stopImmediatePropagation();\n    const b = $('qd-body');\n    if (b && e.target.closest('button')) b.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));\n    const qb = e.button === 0 || e.pointerType !== 'mouse' ? e.target.closest('button[data-qd]') : null;\n    if (qb && !qb.disabled) { pressedAt = performance.now(); act(qb); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const a = SQ.el('ctxmenu'), b = SQ.el('ctxsub');\n    if (!(a && !a.hidden) && !(b && !b.hidden)) return;\n    if ((a && a.contains(e.target)) || (b && b.contains(e.target))) return;\n    close();\n  }"
+        }
+      ],
+      "pointermove": [
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "(e) => { if (e && e.isTrusted === false) return; handAt = performance.now(); if (idleSent && !unattended()) tellView(true); }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function mark(e) {\n    if (e && e.isTrusted === false) return;\n    hand = true;\n    if (warn) still();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!DC.nc) return;\n    if (!isUp(DC.nc.state)) { if (fr.style.pointerEvents !== 'none') fr.style.pointerEvents = 'none'; return; } // (nothing of the design up: the game has the pointer, below)\n    if (e.buttons) return;\n    ptX = e.clientX; ptY = e.clientY;\n    aimAt(ptX, ptY);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!move) return;\n    const dx = Math.max(-move.r.right + 80, Math.min(innerWidth - move.r.left - 80, e.clientX - move.x));\n    const dy = Math.max(-move.r.top, Math.min(innerHeight - move.r.top - 50, e.clientY - move.y));\n    move.win.style.translate = `${move.tx + dx}px ${move.ty + dy}px`;\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) { if (mine(e) && !swipe.moved && Math.hypot(e.clientX - swipe.x, e.clientY - swipe.y) > 8) swipe.moved = true; }"
+        }
+      ],
+      "touchstart": [
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "(e) => { if (e && e.isTrusted === false) return; handAt = performance.now(); if (idleSent && !unattended()) tellView(true); }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function mark(e) {\n    if (e && e.isTrusted === false) return;\n    hand = true;\n    if (warn) still();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function unlock() {\n    route(); wake(); // (iOS: the gains, in the touch that allows sound)\n    if (unlocked || off) return;\n    unlocked = true;\n    const id = want || (NC.game && NC.game.mapId);\n    if (id) { want = null; play(id); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "() => { lastTouch = Date.now(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function start(e) {\n    stopGlide();\n    if (e.touches.length > 1) { act = null; return; } // (two fingers: the browser's pinch, nothing here)\n    const t = e.changedTouches[0];\n    const chain = chainOf(e.target);\n    act = chain ? { id: t.identifier, x0: t.clientX, y0: t.clientY, lx: t.clientX, ly: t.clientY, axis: null, chain, v: [], target: e.target, moved: 0, cancel: true } : null;\n    if (!chain && why !== 'no-box') note(e.target, why);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function (e) {\n      if (gone && hasTouch(e, gone.id)) gone = null; // (its identifier starts again: that touch is over, a new finger has its number)\n      const l = e && e.changedTouches;\n      if (l) for (let i = 0; i < l.length; i++) { const t = l[i].target; if (t && t.closest && t.closest('#sq > .win')) touchId = l[i].identifier; }\n    }"
+        }
+      ],
+      "wheel": [
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "(e) => { if (e && e.isTrusted === false) return; handAt = performance.now(); if (idleSent && !unattended()) tellView(true); }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function mark(e) {\n    if (e && e.isTrusted === false) return;\n    hand = true;\n    if (warn) still();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "() => { lastTouch = Date.now(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.ctrlKey) e.preventDefault(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function () { if (!pinned) hide(); }"
+        }
+      ],
+      "beforeunload": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => save(NC.game)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (NC.game) save(NC.game); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (NC.game && NC.game.player) save(NC.game); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (dirty) save(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function keepCd() {\n    const out = {}, shift = wallNow() - pageNow();\n    for (const [tag, M] of cdMaps()) if (M) for (const k in M) if (M[k] > pageNow()) out[tag + ':' + k] = Math.round(M[k] + shift);\n    st.cd = out;\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => NC.saveGame(game)"
+        }
+      ],
+      "blur": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => NC.HudCmd.releaseAll()"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function releaseAll() { for (const c of [...heldCodes]) release(c); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => endPress()"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { holdKey = false; holdBtn = false; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { held.clear(); game.mouse.down = false; }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    if (!pressT) return;\n    pressT = 0;\n    setTimeout(() => { if (held && !pressing() && buyWin && !buyWin.hidden) putBuy(held[0], held[1]); }, 0); // (after the click)\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n      if (!hold) return;\n      clearTimeout(hold.t); hold.b.classList.remove('held');\n      hold = null;\n      NC.saveGame(G());\n    }"
+        }
+      ],
+      "storage": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.key === PREF_KEY || e.key === null) { pins.clear(); } }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.key === KEY || e.key === null) { all = withUnsaved(stored()); } }"
+        }
+      ],
+      "mousedown": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game;\n    const sw = $('shopwin');\n    if (e.button !== 0 || !game || e.target !== $('view') || (sw && !sw.hidden)) return;\n    const wx = game.cam.x + (e.clientX * game.dpr) / game.scale, wy = game.cam.y + (e.clientY * game.dpr) / game.scale;\n    if (CALLED.t > 0 && calledHere(game) && Math.abs(wx - CALLED.x) <= 64 && wy >= CALLED.y - 175 && wy <= CALLED.y + 16) {\n      e.stopImmediatePropagation(); e.preventDefault();\n      game.paused = NC.HUD.panel('shop', true);"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.button !== 0 || !game || !game.player || e.target !== $('view')) return;\n    const wx = game.cam.x + (e.clientX * game.dpr) / game.scale, wy = game.cam.y + (e.clientY * game.dpr) / game.scale, p = game.player;\n    const hit = vendors().find((v) => (v.signRect && wx >= v.signRect[0] && wx <= v.signRect[2] && wy >= v.signRect[1] && wy <= v.signRect[3]) ||\n      (Math.abs(wx - v.x) < 55 && wy > v.y - 170 && wy < v.y + 16));\n    const mineHit = mine.open && p.signRect && wx >= p.s"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game;\n    if (e.button !== 0 || !game || !here(game) || e.target !== $('view') || !win || !win.hidden) return;\n    const wx = game.cam.x + (e.clientX * game.dpr) / game.scale, wy = game.cam.y + (e.clientY * game.dpr) / game.scale;\n    if (Math.abs(wx - NPC.x) > 70 || wy < NPC.y - 180 || wy > NPC.y + 16) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (nearHim(game)) { if (!(NC.Lessons && NC.Lessons.talk && NC.Lessons.talk(game, 'smith'))) open(ga"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(ev) => {\n    const game = NC.game, view = $('view');\n    if (ev.button !== 0 || !A.on || !game || !game.player || !view || ev.target !== view || !(game.scale > 0)) return;\n    const rect = view.getBoundingClientRect();\n    if (!(rect.width > 0 && rect.height > 0)) return;\n    const wx = game.cam.x + (ev.clientX - rect.left) * view.width / rect.width / game.scale;\n    const wy = game.cam.y + (ev.clientY - rect.top) * view.height / rect.height / game.scale;\n    const e = monsterAt(game, wx, wy);\n"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game, p = game && game.player;\n    if (e.button !== 0 || !p || game.paused || e.target !== $('view') || p.fishAct) return;\n    if (p.lifeAct) { strike(game, p); e.preventDefault(); e.stopImmediatePropagation(); return; }\n    const [wx, wy] = worldAt(game, e);\n    const m = L.mentors.find((q) => q.here(game) && Math.abs(wx - q.x) < 60 && wy > q.y - 170 && wy < q.y + 10 && NC.dist(p.x, p.y, q.x, q.y) < 420);\n    if (m) { openMentor(game, m); e.preventDefault(); e.stopI"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (pop && !pop.hidden) closePop(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game, p = game && game.player;\n    if (e.button !== 0 || !p || !p.fishAct || game.paused || e.target !== $('view')) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n    press(game, p);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game;\n    if (e.button !== 0 || !game || !here(game) || e.target !== $('view') || !win || !win.hidden) return;\n    const wx = game.cam.x + (e.clientX * game.dpr) / game.scale, wy = game.cam.y + (e.clientY * game.dpr) / game.scale;\n    const onBear = Math.abs(wx - BEAR.x) < 70 && wy > BEAR.y - 180 && wy < BEAR.y + 16;\n    const onPot = Math.abs(wx - COOK.x) < 130 && wy > COOK.y - 170 && wy < COOK.y + 20;\n    if (!onBear && !onPot) return;\n    e.stopImmediatePropagatio"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game;\n    if (e.button !== 0 || !game || !game.player || e.target !== $('view') || (win && !win.hidden)) return;\n    const wx = game.cam.x + (e.clientX * game.dpr) / game.scale, wy = game.cam.y + (e.clientY * game.dpr) / game.scale;\n    const n = LIST.find((k) => here(game, k) && Math.abs(wx - k.x) < 60 && wy > k.y - k.h - 10 && wy < k.y + 16);\n    if (!n) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (NC.dist(game.player.x, game.player.y, n.x,"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G();\n    if (e.button !== 0 || !g || g.mapId !== 'camp' || !g.player || e.target !== document.getElementById('view')) return;\n    const wx = g.cam.x + (e.clientX * g.dpr) / g.scale, wy = g.cam.y + (e.clientY * g.dpr) / g.scale;\n    const s = NC.SPR.rt_gate, gw = s ? s.w : 400, gh = s ? s.h : 400;\n    if (Math.abs(wx - GATE.x) > gw * 0.45 || wy < GATE.y - gh || wy > GATE.y + 20) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (nearGate(g)) NC.Root.openL"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G();\n    if (e.button !== 0 || !GW.on() || !g || !g.player || g.paused || e.target !== document.getElementById('view')) return;\n    const wx = g.cam.x + (e.clientX * g.dpr) / g.scale, wy = g.cam.y + (e.clientY * g.dpr) / g.scale;\n    const t = (g.world.gwTrees || []).find((q) => Math.abs(wx - q.x) < 60 && wy > q.y - 260 && wy < q.y + 10);\n    if (!t || Math.hypot(t.x - g.player.x, t.y - g.player.y) > 230) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n    if"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G();\n    if (e.button !== 0 || !g || g.mapId !== 'camp' || !g.player || e.target !== document.getElementById('view')) return;\n    const wx = g.cam.x + (e.clientX * g.dpr) / g.scale, wy = g.cam.y + (e.clientY * g.dpr) / g.scale;\n    const s = NC.SPR.gw_gate, gw = s ? s.w : 440, gh = s ? s.h : 430;\n    if (Math.abs(wx - GATE.x) > gw * 0.45 || wy < GATE.y - gh || wy > GATE.y + 20) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (nearGate(g)) { if (GW.ui.b"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const g = G(), view = $('view');\n    if (!g || !g.player || !view) return;\n    if (box && !box.hidden && !box.contains(e.target)) close(); // (a click anywhere else closes it; on a hero it opens again below)\n    if (e.target !== view || (e.button !== 0 && e.button !== 2) || g.paused) return;\n    const [wx, wy] = worldAt(g, e), r = heroAt(g, wx, wy);\n    if (!r) return;\n    // a grasshopper this hero may hunt (js/online/hopper.js): a left click is a swing at its stand-in, never this "
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const view = document.getElementById('view'), game = NC.game;\n    // a left click on the field is a swing: it ends a right-click walk, which went on under the swings and took the hero\n    // past the monster or swung first and walked after (Feedback 07 G11, 27 Nov 2026: \"บางทีมันก็ตีก่อนแล้วค่อยไปที่มอนสเตอร์\").\n    // Not consumed: the swing is game.js's (a click on another hero's menu never reaches here: js/playermenu.js stops it)\n    if (e.button === 0 && view && e.target === vie"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game;\n    if (e.button !== 0 || !here(game) || e.target !== $('view') || (win && !win.hidden)) return;\n    const wx = game.cam.x + (e.clientX * game.dpr) / game.scale, wy = game.cam.y + (e.clientY * game.dpr) / game.scale;\n    if (Math.abs(wx - NPC.x) > 64 || wy < NPC.y - 215 || wy > NPC.y + 16) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    if (nearIt(game)) NC.HUD.panel('testnpc', true); else toast('เดินเข้าไปใกล้ NPC ทดสอบก่อนนะ');\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.button === 1) e.preventDefault(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) { const p = openBox(), m = B('menu'); if (p && !p.hidden && !p.contains(e.target) && !(m && m.contains(e.target))) popUp(false); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const el = SQ.el('pmenu');\n    if (el && !el.hidden && !el.contains(e.target)) SQ.close('pmenu');\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = G(), view = document.getElementById('view');\n    if (e.button !== 0 || !hereBua(game) || e.target !== view) return;\n    const wx = game.cam.x + (e.clientX * game.dpr) / game.scale, wy = game.cam.y + (e.clientY * game.dpr) / game.scale;\n    if (!(Math.abs(wx - BUA.x) < 60 && wy > BUA.y - BUA.h - 10 && wy < BUA.y + 16)) return;\n    e.stopImmediatePropagation(); e.preventDefault();\n    open();\n  }"
+        }
+      ],
+      "touchend": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function unlock() {\n    route(); wake(); // (iOS: the gains, in the touch that allows sound)\n    if (unlocked || off) return;\n    unlocked = true;\n    const id = want || (NC.game && NC.game.mapId);\n    if (id) { want = null; play(id); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function end(e) {\n    if (!act) return;\n    if (!find(e.changedTouches, act.id)) return;\n    const a = act;\n    act = null;\n    if (!a.axis) return; // (a tap: the browser's)\n    note(a.target, !a.cancel ? 'not-cancelable' : a.moved >= 1 ? 'ok ' + Math.round(a.moved) : 'still');\n    eatUntil = performance.now() + 400;\n    if (e.type === 'touchcancel' || a.v.length < 2) return;\n    const span = performance.now() - a.v[0][0];\n    let v = span > 0 ? a.v.reduce((s, q) => s + q[1], 0) / Math.max(16, "
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function (e) {\n      if (touchId != null && hasTouch(e, touchId)) touchId = null;\n      if (gone && hasTouch(e, gone.id)) gone = null;\n      if (!held) return;\n      // (the held touch ended; a hold whose touch is not known waits for the last finger, as before)\n      if (held.id != null ? !hasTouch(e, held.id) : e && e.touches && e.touches.length) return;\n      scrolledAt = liftAt = performance.now(); scrolledWin = held.el; held = null;\n    }"
+        }
+      ],
+      "keyup": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game, p = game && game.player;\n    if (!p || !p.fishAct || !KEYS[e.code]) return;\n    e.preventDefault(); e.stopImmediatePropagation();\n    release(game, p);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'Tab' && scoreEl) scoreEl.hidden = true; }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'KeyT') holdKey = false; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => held.delete(e.code)"
+        }
+      ],
+      "mouseup": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const game = NC.game, p = game && game.player;\n    if (e.button !== 0 || !p || !p.fishAct) return;\n    release(game, p);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.button === 0) game.mouse.down = false; }"
+        }
+      ],
+      "resize": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) { fit(); drawHero(); } }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) { fit(); drawRadar(); drawHero(); } }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) { fit2(); drawFaces(); } }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (on && tip) drawTip(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) { fit(); faces(); } }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) { fit(); faces(); } }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) { fit(); liftPlates(); faces(); } }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (lw && !lw.hidden) renderLobby(); if (bw && !bw.hidden) renderBoard(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (cur) layout(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (win && !win.hidden) fit(); }, 0)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(apply, 30)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(() => { if (!win.hidden && tab === 'detail') fit(); }, 30)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (win && !win.hidden) later(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => kick()"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function place() {\n    if (!root || root.hidden) return;\n    CS.resize();\n    for (const el of root.querySelectorAll('.cs-plate')) {\n      const i = +el.dataset.slot - base(), p = CS.spot(i);\n      // (every plate over its figure's head, an empty seat's shadow too: css/charsel.css anchors it by its bottom. On an upright phone the\n      //  three stand close and the seat's words and button met the next hero's plate: there they hang down over the shadow instead)\n      el.classList.toggle('down', e"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (win && !win.hidden) fit(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (open) drawFaces(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function resize() {\n    const dpr = (game.dpr = deviceDpr() * (NC.Gfx ? NC.Gfx.res() : 1)); // (js/gfx.js: คุณภาพภาพ draws fewer pixels on a weak machine)\n    sizedForDpr = deviceDpr();\n    const width = Math.max(1, Math.round(innerWidth * dpr)), height = Math.max(1, Math.round(innerHeight * dpr));\n    if (cv.width !== width || cv.height !== height) {\n      cv.width = width; cv.height = height;\n      vignette = null;\n    }\n    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + '"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function fit() {\n    if (!root) return;\n    // the boards are drawn for 1366 x 768. A bigger screen does not blow them up by its whole size (the owner, 14 Nov: the\n    // windows and the target plate came out far too big): past 1366 x 768 they grow by 55% of the extra, so a 1920 x 1080\n    // screen draws them x1.22 (not x1.41) and 2560 x 1440 x1.48 (not x1.87), and the game's own world shows round them.\n    const fitK = Math.min(window.innerWidth / W0, window.innerHeight / H0);\n    let k = fitK"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function () { if (openBox()) popUp(false); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    const r = panel.getBoundingClientRect();\n    panel.style.left = Math.max(0, Math.min(r.left, Math.max(0, innerWidth - panel.offsetWidth))) + 'px';\n    panel.style.top = Math.max(0, Math.min(r.top, Math.max(0, innerHeight - Math.min(40, panel.offsetHeight)))) + 'px';\n    panel.style.right = 'auto';\n    updateHighlight();\n  }"
+        }
+      ],
+      "nightcamp:online-snapshot": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "({ detail }) => {\n    if (!live()) return;\n    const s = detail?.snapshot?.self;\n    const next = JSON.stringify([detail?.snapshot?.mapId, s?.gold, s?.dead, s?.econ?.visited, s?.travel]);\n    if (next !== travelView) { travelView = next; H.refresh(); }\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(ev) => {\n    const snap = ev.detail && ev.detail.snapshot, g = NC.game;\n    if (!snap || !Array.isArray(snap.monsters) || !g || !g.enemies) return;\n    const byId = new Map();\n    for (const m of snap.monsters) if (m) byId.set(m.id, m);\n    for (const e of g.enemies) {\n      const m = e.online && byId.get(e.sid);\n      if (!m) continue;\n      const w = m.s2w;\n      e.bmLeader = !!(w && w.lead); e.bloodBorn = !!(w && w.bm);\n    }\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(ev) => {\n    const snap = ev.detail && ev.detail.snapshot, g = NC.game;\n    if (!snap || !Array.isArray(snap.monsters) || !g || !g.enemies) return;\n    const byId = new Map();\n    for (const m of snap.monsters) if (m) byId.set(m.id, m);\n    for (const e of g.enemies) {\n      const m = e.online && byId.get(e.sid);\n      if (!m) continue;\n      const part = (m.s2w && m.s2w.ev) || '';\n      e.s2ev = part; e.evRoot = /^(root|captain|hatch)$/.test(part); e.evCaptain = part === 'captain';\n      if (p"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const snapshot = event.detail && event.detail.snapshot, game = NC.game;\n    if (!snapshot || !Array.isArray(snapshot.monsters) || !game) return;\n    // (the current client keeps the server's id in e.sid and sets e.tgt itself: online/world.js)\n    const byId = new Map((game.enemies || []).map((e) => [e.sid || e.id, e])), current = !(NC.Online && NC.Online.active);\n    const selfId = snapshot.self && snapshot.self.id;\n    if (selfId) myId = selfId;\n    const H = S2"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const g = game(), records = event.detail?.snapshot?.monsters;\n    if (!g || !Array.isArray(records) || !online()) return;\n    ensureTicker();\n    const byId = new Map((g.enemies || []).map((e) => [e.sid || e.id, e]));\n    for (const r of records) {\n      const e = r && byId.get(r.id);\n      if (e) apply(g, e, r, byId);\n    }\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(ev) => {\n    const g = game(), data = ev.detail && ev.detail.snapshot;\n    if (!g || !data) return;\n    ensureDriver();\n    // the current client copies only some of a monster's record onto its mirror: the boss's (c, hz, rage, of) here\n    if (!(NC.Online && NC.Online.active) && Array.isArray(data.monsters)) {\n      const records = new Map(data.monsters.map((m) => [m && m.id, m]));\n      for (const e of g.enemies) if (e.online && e.sid && records.has(e.sid)) e.boss = records.get(e.sid).boss || "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => {\n    const data = event.detail && event.detail.snapshot, self = data && data.self;\n    if (!self || !NC.game) return;\n    const at = event.detail.receivedAt || performance.now();\n    const now = { rested: +self.rested || 0, catchUp: +self.catchUp || 0, feathers: +self.feathers || 0, faint: self.faint || null };\n    if (at - lastAt > NEW_SESSION_MS) last = null;\n    compare(last, now);\n    last = now; lastAt = at;\n    NC.Progress.online = { rested: now.rested, guide: now.catchUp };\n  "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => { selfId = event.detail?.snapshot?.self?.id || selfId; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => { selfId = event.detail?.snapshot?.self?.id || selfId; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => { selfId = event.detail?.snapshot?.self?.id || selfId; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => { selfId = event.detail?.snapshot?.self?.id || selfId; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const self = event.detail?.snapshot?.self, game = NC.game, p = game?.player, L = NC.MonkLooks;\n    if (!self || !p) return;\n    const n = Number(self.meters?.moSpheres) || 0;\n    p.spheres = n;\n    if (!n || !L) return;\n    if (p.sphereFx && !NC.FX.list.includes(p.sphereFx)) p.sphereFx = null; // (a new map empties the FX list)\n    L.sphereFx(game, p);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => { selfId = event.detail?.snapshot?.self?.id || selfId; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => { selfId = event.detail?.snapshot?.self?.id || selfId; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => { selfId = event.detail?.snapshot?.self?.id || selfId; }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const self = event.detail?.snapshot?.self, game = NC.game;\n    if (!self || !game || game.presentationOnly || !game.player || !(NC.Online?.active || NC.Online?.enabled)) return;\n    mirrorShield(game, self);\n    souls = Number(self.meters?.wlSouls) || 0;\n    game.player.souls = souls ? { n: souls, t: game.time } : null;\n    if (!souls) {\n      if (orbit) { orbit.dead = true; orbit = null; }\n      return;\n    }\n    if (!orbit || orbit.dead || !NC.FX.list.includes("
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const data = event.detail?.snapshot, game = NC.game;\n    if (!data || !game || !NC.ArchmageLooks) return;\n    const seen = new Set();\n    if (data.self && data.self.id) selfId = data.self.id;\n    for (const record of [data.self, ...(data.players || [])]) {\n      const hero = record && heroOf(game, record.id);\n      if (!hero) continue;\n      seen.add(record.id);\n      const r = rings.get(record.id) || {};\n      r.hero = hero;\n      keep(r, 'trinity', num(record.m"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const self = event.detail?.snapshot?.self, game = NC.game, p = game?.player;\n    if (!self || !p || game.presentationOnly || !(NC.Online?.active || NC.Online?.enabled)) return;\n    syncDome(p, self);\n    syncAura(self);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const snapshot = event.detail?.snapshot, game = NC.game;\n    if (!snapshot?.self || !game) return;\n    selfId = snapshot.self.id || selfId;\n    if (snapshot.mapId !== mapId) { mapId = snapshot.mapId; for (const id of [...keepers.keys()]) dropKeeper(id); ground = ticker = null; return; }\n    for (const id of [...keepers.keys()]) if (!isKeeper(heroOf(game, id))) dropKeeper(id);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => {\n    const snapshot = event.detail?.snapshot, game = NC.game;\n    if (!snapshot || !game) return;\n    if (Number.isFinite(snapshot.serverTime)) clock = { serverTime: snapshot.serverTime, receivedAt: event.detail.receivedAt ?? performance.now() };\n    selfId = snapshot.self?.id || selfId;\n    secrets = new Set(Array.isArray(snapshot.self?.secrets) ? snapshot.self.secrets : []);\n    if (game.world?.traps?.length) ensureDrawer();\n    if (nest && (snapshot.mapId !== nest.mapId || (nest.u"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const snap = event.detail?.snapshot, game = NC.game, p = game?.player, L = NC.BardLooks;\n    if (!snap?.self || !p || !L || game.presentationOnly) return;\n    p.bdPerf = NC.isJob(p, 'bard') ? perfsOf(snap.self.meters, p, game.time) : [];\n    markBuffs(p);\n    const next = p.bdPerf.length ? [[p, p.bdPerf]] : [];\n    for (const record of snap.players || []) {\n      const hero = NC.Online?.remotes?.get(record.id);\n      const perfs = hero && NC.isJob(hero, 'bard') ?"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const snap = event.detail?.snapshot, game = NC.game, p = game?.player, R = NC.ReaperReap;\n    if (!snap?.self || !p || !R || game.presentationOnly) return;\n    const mine = NC.isJob(p, 'reaper'), data = (mine && snap.self.rpReap) || {}, now = game.time;\n    if (snap.mapId !== mapWas) { mapWas = snap.mapId; ripeWas = new Map(); groundWas = []; }\n    const rows = new Map((Array.isArray(data.m) ? data.m : []).map((r) => [String(r[0]), r]));\n    const ripeNow = new M"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const game = NC.game, data = event.detail?.snapshot;\n    if (!game || !data?.self || !C3) return;\n    sync(game.player, data.self.meters);\n    for (const remote of NC.Online?.remotes?.values() || []) sync(remote, remote.meters);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const game = NC.game, data = event.detail?.snapshot;\n    if (!game || !data?.self || game.presentationOnly) return;\n    sync(game, game.player, data.self.meters);\n    for (const remote of NC.Online?.remotes?.values() || []) sync(game, remote, remote.meters);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const game = NC.game, data = event.detail?.snapshot;\n    if (!game || !data?.self || !NC.MageC3Looks) return;\n    syncPlanets(game, game.player, data.self.meters);\n    for (const remote of NC.Online?.remotes?.values() || []) syncPlanets(game, remote, remote.meters);\n    syncMotes(game);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const game = NC.game, data = event.detail?.snapshot;\n    if (!game || !data?.self) return;\n    sync(game.player, data.self.meters);\n    for (const remote of NC.Online?.remotes?.values() || []) sync(remote, remote.meters);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const game = NC.game, data = event.detail?.snapshot;\n    if (!game || !data?.self) return;\n    if (game.player) game.player.dwDawn = num(data.self.meters, 'dwDawn');\n    for (const remote of NC.Online?.remotes?.values() || []) remote.dwDawn = num(remote.meters, 'dwDawn');\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onSnapshot(event) {\n    const game = NC.game, data = event.detail?.snapshot;\n    if (!game || !data?.self) return;\n    sync(game.player, data.self.meters);\n    for (const remote of NC.Online?.remotes?.values() || []) sync(remote, remote.meters);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => apply(event.detail?.snapshot)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function classReset() {\n    const s = W.snap && W.snap.self;\n    if (!S2.view || !s || !s.job || !s.skillResetUsed) return;\n    const free = s.job !== 'traveler' && !s.skillResetUsed['s2class:' + s.job], log = (t, k) => NC.HUD && NC.HUD.log && NC.HUD.log(t, k);\n    if (seenJob && seenJob !== s.job && free) log('เปลี่ยนคลาสแล้ว: รีเซ็ตสกิลฟรี 1 ครั้งที่ลุงโกโก้ ลองลงแต้มแบบใหม่ได้เลย', 'level');\n    else if (seenJob === s.job && seenFree && !free) log('ใช้รีเซ็ตสกิลฟรีจากการเปลี่ยนคลาสแล้ว', 'sys"
+        }
+      ],
+      "click": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const c = e.target.closest && e.target.closest('#statwin [data-card=\"wel\"], #statwin [data-card=\"ael\"]');\n    if (!c) return;\n    const g = G(), d = g && g.player && g.player.d;\n    if (!d) return;\n    if (c.dataset.card === 'wel') open({ row: d.atkElement || 'neutral' }); else open({ col: d.armorElement || 'neutral' });\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) { if (performance.now() < eatUntil) { eatUntil = 0; e.stopPropagation(); e.preventDefault(); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (performance.now() < suppress) { e.stopPropagation(); e.preventDefault(); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    setTimeout(() => {\n      const a = document.activeElement;\n      if (!a || a === document.body || !a.matches('button, a, [tabindex]')) return;\n      if (a.closest('dialog.ann-pop[open]')) return;\n      const modal = a.closest('[aria-modal=\"true\"]');\n      if (!modal) a.blur();\n      else if (modal !== a) modal.focus();\n    }, 0);\n  }"
+        }
+      ],
+      "orientationchange": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { refit(); setTimeout(refit, 250); }"
+        }
+      ],
+      "touchmove": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function moveT(e) {\n    if (!act) return;\n    const t = find(e.changedTouches, act.id);\n    if (!t) return;\n    if (e.cancelable) e.preventDefault(); // (the page's own scroll would take the swipe away: WebKit's lost one)\n    else act.cancel = false;\n    if (!act.axis) {\n      const dx = t.clientX - act.x0, dy = t.clientY - act.y0;\n      if (Math.hypot(dx, dy) < SLOP) return;\n      const want = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';\n      // (a list that only scrolls the other way still takes"
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function (e) { if (held == null && gone && hasTouch(e, gone.id)) { held = gone; gone = null; } if (held && (held.id == null || hasTouch(e, held.id))) held.seen = performance.now(); }"
+        }
+      ],
+      "touchcancel": [
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function end(e) {\n    if (!act) return;\n    if (!find(e.changedTouches, act.id)) return;\n    const a = act;\n    act = null;\n    if (!a.axis) return; // (a tap: the browser's)\n    note(a.target, !a.cancel ? 'not-cancelable' : a.moved >= 1 ? 'ok ' + Math.round(a.moved) : 'still');\n    eatUntil = performance.now() + 400;\n    if (e.type === 'touchcancel' || a.v.length < 2) return;\n    const span = performance.now() - a.v[0][0];\n    let v = span > 0 ? a.v.reduce((s, q) => s + q[1], 0) / Math.max(16, "
+        },
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "function (e) {\n      if (touchId != null && hasTouch(e, touchId)) touchId = null;\n      if (gone && hasTouch(e, gone.id)) gone = null;\n      if (!held) return;\n      // (the held touch ended; a hold whose touch is not known waits for the last finger, as before)\n      if (held.id != null ? !hasTouch(e, held.id) : e && e.touches && e.touches.length) return;\n      scrolledAt = liftAt = performance.now(); scrolledWin = held.el; held = null;\n    }"
+        }
+      ],
+      "online": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => setTimeout(rejoinTry, 1500)"
+        }
+      ],
+      "nightcamp:online-event": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game;\n    if (!data || !game || (data.type !== 'break' && data.type !== 'combat' && data.type !== 'armourLayer' && data.type !== 'armourWeak')) return;\n    if (data.type === 'combat' && data.graze === true) grazed(game, data); // (season 2: a monster's blow grazed a hero)\n    const e = (game.enemies || []).find((m) => (m.sid || m.id) === data.targetId);\n    if (!e) return; // (out of this client's sight, or a hero)\n    // (season"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail;\n    if (!data || !online()) return;\n    if (data.type === 'monster_shot') shot(data);\n    else if (data.type === 'monster_heal') heal(data);\n    else if (data.type === 'monster_blast') blast(data);\n    else if (data.type === 'combat' && data.move === 'shot') landed(data);\n    else if (data.type === 'combat' && data.bolt) landed({ sourceId: data.sourceId, shot: data.bolt }); // (a spell's bolt, server monster_skills_phase2.go: it flew on pa"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(ev) => {\n    const data = ev.detail, g = game();\n    if (!data || !g) return;\n    if (data.type === 'bossRise') { // backend/boss_story.go: the next form is up (storyboss.js:192-197)\n      const name = (NC.MONSTERS[data.monster] || {}).name || data.monster;\n      shake(g, RISE.shake);\n      NC.HUD?.log(RISE.words(name), 'warn');\n      return;\n    }\n    if (data.type !== 'combat') return;\n    const e = mob(g, data.targetId);\n    if (data.dead && isBoss(e)) return fell(g, e);\n    const source = m"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, K = NC.SkillKit, game = NC.game;\n    const look = data && data.type === 'combat' && !data.dot && SLASHES[data.skillId];\n    if (!look || !K || !game) return;\n    const e = (game.enemies || []).find((m) => (m.sid || m.id) === data.targetId);\n    if (!e) return; // (out of this client's sight)\n    const p = hero(data.sourceId || data.actorId);\n    const a = p ? NC.angle(p.x, p.y - FROM_LIFT, e.x, e.y - TO_LIFT) : 0;\n    K.slashAt(e.x, e.y - "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, L = NC.IceLooks, game = NC.game;\n    if (!data || data.type !== 'ice' || !L || !game) return;\n    const byId = (id) => (game.enemies || []).find((m) => (m.sid || m.id) === id);\n    if (data.kind === 'shatter') {\n      const e = byId(data.targetId);\n      if (!e) return; // (out of this client's sight)\n      L.shatter(game, e, data.depth || 0);\n      for (const id of data.to || []) { const f = byId(id); if (f) L.shard(game, game.player, e, "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => {\n    const data = event.detail, game = NC.game;\n    if (data && data.type === 'setfx' && game) draw(game, data);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => {\n    const data = event.detail, game = NC.game, FX = NC.FX;\n    if (!data || data.type !== 'steal' || !game || !FX) return;\n    const e = (game.enemies || []).find((m) => (m.sid || m.id) === data.targetId);\n    const x = e ? e.x : Number(data.x), y = e ? e.y : Number(data.y);\n    if (!Number.isFinite(x) || !Number.isFinite(y)) return;\n    if (!data.ok) { FX.num(x, y - 170, 'พลาด', { fill: '#cfd8ff', size: 28 }); return; } // skills_t1.js:309\n    FX.num(x, y - 170, 'ขโมยได้!', { fill:"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => {\n    const data = event.detail, game = NC.game;\n    if (!data || data.type !== 'knight' || data.kind !== 'wave' || !game || !NC.FX) return;\n    const delay = Math.max(0, Number(data.delay) || 0);\n    if (delay > 0 && NC.VFX?.at) NC.VFX.at(delay, () => fly(NC.game || game, data));\n    else fly(game, data);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => {\n    const data = event.detail, game = NC.game;\n    if (!data || data.type !== 'gunslinger' || !game) return;\n    const mine = data.actorId === selfId;\n    const show = () => (data.kind === 'landed' ? landed(game, data) : data.kind === 'round' ? round(game, data) : null);\n    if (mine || !NC.OtherFX) show(); else NC.OtherFX.run(show); // (another's: at a share, js/otherfx.js)\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, FX = NC.FX, V = NC.VFX;\n    if (!data || data.type !== 'monk' || data.kind !== 'triple' || !game) return;\n    const e = (game.enemies || []).find((m) => (m.sid || m.id) === data.targetId);\n    if (!e) return; // (out of this client's sight)\n    FX.text(e.x, NC.labelTop(e) - 90, 'หมัดสามดาว!', TRIPLE_FILL, 30);\n    V.ring(e.x, e.y - 40, 10, 110, 8, TRIPLE_RGB, 0.3);\n    const p = data.sphere && actorOf(game, data.actorId);\n "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, V = NC.VFX;\n    if (!data || data.type !== 'priest' || data.kind !== 'duple' || !game || !V) return;\n    const e = (game.enemies || []).find((m) => (m.sid || m.id) === data.targetId);\n    const x = e ? e.x : data.x, y = e ? e.y : data.y;\n    V.beam(x, y, BEAM_W, BEAM_H, V.RGB.holy, BEAM_LIFE);\n    V.circle(x, y, CIRCLE_R, V.RGB.holy, CIRCLE_LIFE, { style: 'holy', spin: CIRCLE_SPIN, grow: true });\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, L = NC.ShinobiLooks;\n    if (!data || data.type !== 'shinobi' || !NC.game) return;\n    if (data.kind === 'combo' || data.kind === 'echo') { combo(data); return; }\n    if (!L) return;\n    if (data.kind === 'substitute') {\n      L.substitute.log(data.x, data.y);\n      L.substitute.swapped(data.toX ?? data.x, data.toY ?? data.y);\n    }\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game;\n    if (!data || data.type !== 'dragon' || !game || !NC.SkillKit) return;\n    const hero = heroOf(game, data.actorId);\n    if (data.kind === 'tail') tail(game, hero, data);\n    else if (data.kind === 'wyvern') spit(game, hero, data);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, K = NC.SkillKit, V = NC.VFX;\n    if (!data || data.type !== 'paladin' || !game || !K || !V) return;\n    const hero = heroOf(game, data.actorId), self = !!hero && hero === game.player;\n    const x = hero ? hero.x : data.x, y = hero ? hero.y : data.y;\n    if (data.kind === 'holyblade') cross(game, data);\n    else if (data.kind === 'faithblade') K.burst(game, x, y, BURST.r, K.C.holy, { shake: self ? BURST.shake : 0, stars: BUR"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game;\n    if (!data || data.type !== 'archmage' || !game || !NC.ArchmageLooks) return;\n    const source = heroOf(game, data.actorId);\n    if (data.kind === 'fusion') fusion(game, source, data);\n    else if (data.kind === 'shot') shot(game, source, data);\n    else if (data.kind === 'storm') storm(game, data);\n    else if (data.kind === 'spread') spread(game, data);\n    else if (data.kind === 'jump') jump(game, data);\n    else if ("
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, V = NC.VFX;\n    if (!data || data.type !== 'bishop' || !game) return;\n    // mercy's ring where the struck one stood (the owner's bishop spec of 16 Nov 2026, item 3): the server rolls it and\n    // strikes; the hits come as their own combat events\n    if (data.kind === 'mercy') { if (NC.bishopMercyLook) NC.bishopMercyLook(game, Number(data.x) || 0, Number(data.y) || 0); return; }\n    if (data.kind !== 'soak') return;\n    co"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, L = NC.LightkeeperLooks;\n    if (!data || data.type !== 'lightkeeper' || !game || !L) return;\n    if (data.kind === 'zones') onZones(game, data);\n    else if (data.kind === 'flare') {\n      const lamps = Array.isArray(data.lamps) ? data.lamps : [];\n      for (const z of lamps) L.flare(game, z);\n      if (!lamps.length) L.noLamps(heroOf(game, data.actorId) || data);\n    } else if (data.kind === 'rise') L.rise(heroOf(game, da"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(event) => {\n    const data = event.detail, game = NC.game;\n    if (!data || !game) return;\n    if (data.type === 'secretWay') onSecret(game, data);\n    else if (data.type === 'chest') onChest(game, data);\n    else if (data.type === 'combat' && data.hazard === 'spikes') onSpikes(game, data);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, L = NC.BardLooks;\n    if (!data || data.type !== 'bard' || !game || !L) return;\n    if (data.kind === 'fire') { L.campfire(data.x, data.y, Number(data.seconds) || 0); return; }\n    if (data.kind === 'sleep') {\n      const e = (game.enemies || []).find((m) => (m.sid || m.id) === data.targetId);\n      if (e) L.sleep(e); // (out of this client's sight: nothing)\n      return;\n    }\n    const who = actorOf(game, data.actorId);\n "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game;\n    if (!data || data.type !== 'class3' || !game || !C3) return;\n    const p = heroOf(game, data.actorId);\n    C3.heroLook(game, p, data.id || data.kind, () => draw(game, data, p));\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game;\n    if (!data || !game || game.presentationOnly) return;\n    if (data.type === 'combat' && data.skillId === 'bc_beam') {\n      const e = monsterOf(game, data.targetId);\n      if (e) lit(game, heroOf(game, data.actorId), 'bc_beam', () => L.beamSpark(e));\n      return;\n    }\n    if (data.type !== 'class3') return;\n    const p = heroOf(game, data.actorId);\n    lit(game, p, data.kind, () => {\n      if (data.kind === 'ssJudgment"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, L = NC.MageC3Looks;\n    if (!data || data.type !== 'class3' || !game || !L) return;\n    const p = heroOf(game, data.actorId), mine = !!p && p === game.player;\n    const who = p || { x: num(data.x), y: num(data.y) }; // (the words over a hero out of this client's list)\n    lit(game, p, data.kind, () => draw(game, data, L, p, mine, who));\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game;\n    if (!data || !game) return;\n    if (data.type === 'combat' && data.skillId === WOLF_BITE) {\n      const e = monsterOf(game, data.targetId);\n      if (e && wolfAng.has(data.actorId)) lit(game, heroOf(game, data.actorId), WOLF_BITE, () => looksOf('packalpha')?.bite(e, wolfAng.get(data.actorId)));\n      return;\n    }\n    if (data.type !== 'class3') return;\n    const p = heroOf(game, data.actorId);\n    if (!p) return; // (o"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, look = data && data.type === 'class3' && LOOKS[data.kind];\n    if (!look || !game) return;\n    const p = heroOf(game, data.actorId);\n    if (!p) return; // (out of this client's sight)\n    lit(game, p, data.kind, () => look(game, p, data, p === game.player));\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function onEvent(event) {\n    const data = event.detail, game = NC.game, look = data && LOOKS[data.kind];\n    if (!look || data.type !== 'class3' || !game) return;\n    const p = heroOf(game, data.actorId), J = p && C3.jobOf(p);\n    if (!J || !JOBS.has(J.id) || !J.looks) return; // (out of this client's sight, or another family's kind)\n    lit(game, p, data.kind, () => look(game, p, J.looks, data, p === game.player));\n  }"
+        }
+      ],
+      "nightcamp:season2": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => apply(e.detail && e.detail.view)"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => load()"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { try { words(); } catch (e) { console.warn('online: season 2 words', e); } }"
+        }
+      ],
+      "pointerover": [
+        {
+          "useCapture": true,
+          "passive": true,
+          "once": false,
+          "listener": "(e) => {\n    for (let el = e.target, i = 0; el && el.style && i < 6; el = el.parentElement, i++) {\n      const c = el.style.cursor;\n      if (c && MAP[c]) { el.style.cursor = MAP[c]; break; }\n      if (c) break;\n    }\n  }"
+        }
+      ],
+      "error": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => noteErr((e.message || 'error') + (e.filename ? ` @ ${String(e.filename).split('/').pop()}:${e.lineno}` : ''))"
+        }
+      ],
+      "unhandledrejection": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => noteErr('promise: ' + ((e.reason && (e.reason.message || e.reason)) || ''))"
+        }
+      ],
+      "focusin": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (editing(e.target)) { held.clear(); game.mouse.down = false; } }"
+        }
+      ],
+      "contextmenu": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.defaultPrevented || Q.mob()) return;\n    const rows = rowsAt(e);\n    if (!rows) return;\n    e.preventDefault(); e.stopPropagation();\n    Q.menu(e.clientX, e.clientY, rows);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function onContext(e) {\n    if (passing || e.defaultPrevented || Q.mob()) return;\n    const t = e.target;\n    if (t && t.closest && t.closest('input, textarea, select, [contenteditable=\"true\"]')) return; // (paste stays possible)\n    let rows = null;\n    lastAt = { x: e.clientX, y: e.clientY };\n    try { rows = rowsFor(e); } catch (err) { console.error(err); rows = null; }\n    if (!rows) return;\n    e.preventDefault(); e.stopPropagation();\n    if (rows.length) Q.menu(e.clientX, e.clientY, rows);"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (e.defaultPrevented || !e.target.closest) return;\n    if (e.target.closest(INPUT)) return; // (paste stays possible in a text box)\n    e.preventDefault();\n    for (const rule of RULES) {\n      const r = e.target.closest(rule.row);\n      if (!r) continue;\n      if (rule.same) { r.click(); return; } // (its one action is what a left click does)\n      if (rule.pick) r.click();\n      const rows = rule.rows(r);\n      if (rows && rows.length) Q.menu(e.clientX, e.clientY, rows);\n      r"
+        }
+      ],
+      "dragstart": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.target && e.target.tagName === 'IMG' && !e.target.closest('[draggable=\"true\"]')) e.preventDefault(); }"
+        }
+      ],
+      "mouseover": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const el = e.target.closest && e.target.closest('[title], [data-nat-title]');\n    if (!el || el.tagName === 'IFRAME') { if (tipFor) hideTip(); return; }\n    if (el.title) { el.dataset.natTitle = el.title; if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.title); el.removeAttribute('title'); }\n    if (el === tipFor) return;\n    hideTip();\n    tipFor = el;\n    tipT = setTimeout(() => showTip(el), 280);\n  }"
+        }
+      ],
+      "pointerup": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { move = null; }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    if (!pressT) return;\n    pressT = 0;\n    setTimeout(() => { if (held && !pressing() && buyWin && !buyWin.hidden) putBuy(held[0], held[1]); }, 0); // (after the click)\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n      if (!hold) return;\n      clearTimeout(hold.t); hold.b.classList.remove('held');\n      hold = null;\n      NC.saveGame(G());\n    }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) { if (mine(e)) lift(); }"
+        }
+      ],
+      "dblclick": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const title = e.target.closest && e.target.closest('.kw-win > .kw-title');\n    if (title && !e.target.closest('button, a, input')) title.parentNode.style.translate = '';\n  }"
+        }
+      ],
+      "mousemove": [
+        {
+          "useCapture": false,
+          "passive": true,
+          "once": false,
+          "listener": "function (e) {\n    if (!beside) return;\n    const at = document.elementFromPoint(e.clientX, e.clientY);\n    if (at && at.closest && (at.closest(HOVER) || at.closest('#sq [data-sq=\"card\"]'))) return;\n    beside = false;\n    clearTimeout(cardT);\n    if (SQ.card) SQ.card(undefined, false);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": true,
+          "once": false,
+          "listener": "function (e) {\n    if (!hoverAt && !hoverT) return;\n    pt.x = e.clientX; pt.y = e.clientY;\n    const at = document.elementFromPoint(e.clientX, e.clientY);\n    if (at && at.closest && at.closest('#sq [data-sq=\"cmarket\"] [data-ck],#sq [data-sq=\"cmarket\"] [data-co]')) { if (hoverAt) beside(); return; }\n    if (at && at.closest && at.closest('#sq [data-sq=\"card\"]')) return;\n    cardAway(); hoverT = 0;\n  }"
+        }
+      ],
+      "pointercancel": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    if (!pressT) return;\n    pressT = 0;\n    setTimeout(() => { if (held && !pressing() && buyWin && !buyWin.hidden) putBuy(held[0], held[1]); }, 0); // (after the click)\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n      if (!hold) return;\n      clearTimeout(hold.t); hold.b.classList.remove('held');\n      hold = null;\n      NC.saveGame(G());\n    }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) { if (!mine(e)) return; swipe.moved = true; if (swipe.el) held = { el: swipe.el, seen: performance.now(), id: touchId }; lift(); }"
+        }
+      ],
+      "scroll": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function updateHighlight() {\n    const el = state.target;\n    if (!el || !el.isConnected) { highlight.style.display = 'none'; return; }\n    const r = el.getBoundingClientRect();\n    if (!isHighlightable(el, r)) { highlight.style.display = 'none'; return; }\n    Object.assign(highlight.style, {\n      display: 'block', left: r.left + 'px', top: r.top + 'px',\n      width: r.width + 'px', height: r.height + 'px'\n    });\n  }"
+        }
+      ]
+    }
+  },
+  "document": {
+    "listeners": {
+      "DOMContentLoaded": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function () { o.disconnect(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { hookItems(); hookNet(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function install() {\n    NC.spriteTint.around('mythicsets', function (next, name, colour) {\n      if (colour !== KEY) return next();\n      const g = glowOf(name);\n      return g && g.width ? g : EMPTY;\n    });\n    NC.playerDraw.around('mythicsets', function (next, ctx, game) {\n      const p = game.player, wing = MF.on && p && !(p.dead > 0) && setOf(p.equip);\n      if (!wing) return next();\n      H.on = true; H.p = p; H.wing = wing; H.t = game.time;\n      try { return next(); } finally { H.on = f"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function install() {\n    NC.playerDraw.around('mythicaura', function (next, ctx, game) {\n      const p = game.player;\n      const wing = MA.on && p && !(p.dead > 0) && wingOf((NC.lookEquip && NC.lookEquip(p.equip)) || p.equip, NC.Wings && NC.Wings.worn && NC.Wings.worn());\n      return wing ? aura(ctx, game, p, wing, next) : next();\n    });\n    NC.partyDraw.around('mythicaura', function (next, ctx, game, a) {\n      const wing = MA.on && a && a.pose && a.equip && !(a.dead > 0) && wingOf(a.equip, "
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function start() {\n    O.on('event', (ev) => {\n      if (ev && typeof ev.type === 'string') window.dispatchEvent(new CustomEvent('nightcamp:online-event', { detail: { ...ev, receivedAt: performance.now() } }));\n    });\n    O.on('snapshot', (snap) => {\n      if (!snap) return;\n      const R = O.remotes;\n      if (R && Array.isArray(snap.players)) for (const pl of snap.players) { const r = pl && R.get(pl.id); if (r) r.meters = pl.meters || {}; }\n      window.dispatchEvent(new CustomEvent('nightcam"
+        }
+      ],
+      "visibilitychange": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (document.hidden) rec.end = 'bg'; else delete rec.end; rec.t = Date.now(); save(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function visibilityChanged() {\n    const nowVisible = visible();\n    if (nowVisible === wasVisible) return;\n    wasVisible = nowVisible;\n    if (!nowVisible) invalidate(reasons.size ? 'hidden' : 'idle');\n    else start();\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    if (pageHidden()) { hiddenAt = Date.now(); return; }\n    shownAt = Date.now();\n    snapGrace = shownAt + 10000;\n    if (wake && O.status === 'reconnecting') wake();\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (!document.hidden) handAt = performance.now(); if (unattended() !== idleSent) tellView(true); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (document.visibilityState === 'visible') setTimeout(rejoinTry, 800); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (running && hiddenTab()) running.hiddenDuring = true; if (!hiddenTab()) pump(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n      if (document.visibilityState !== 'visible') return;\n      if (O.status === 'online') ask();\n      if (pending.length) flushSoon();\n    }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (!visible()) { clearTimeout(seenT); seenT = 0; } else armSeen(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (!document.hidden && win && !win.hidden && tab === 'ch' && slow()) refresh(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    if (!document.hidden) { nextPoll = 0; if (!viaList) poll(); else if (entered && connected()) NC.OnlineServers.ask(); }\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (cur) armSeen(); else { calmSince = null; arm(); } }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (missed && !document.hidden) poll(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (document.visibilityState === 'hidden') keepPlay(); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => {\n    held.clear(); game.mouse.down = false;\n    last = 0;\n    resetFrameRate();\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { for (const d of drawn) annSeen(d); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { const c = CH(); if (!document.hidden && SQ.isOpen('chan') && c && c.slowPoll && c.slowPoll()) chLoad(true); }"
+        }
+      ],
+      "input": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n      const t = e.target;\n      if (!t || !t.classList || !t.classList.contains('gp-qin')) return;\n      F.q = String(t.value || '').slice(0, 24);\n      const box = t.closest('.gp-pick');\n      if (box) typed(box);\n    }"
+        }
+      ],
+      "click": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const b = e.target && e.target.closest && e.target.closest('[data-lq], [data-lqgo], [data-act^=\"lq:\"]');\n    const g = G();\n    if (!b || !g) return;\n    e.stopPropagation(); e.preventDefault();\n    if (b.disabled) return;\n    if (b.dataset.lqgo) goTo(g, b.dataset.lqgo); else press(g, b.dataset.lq || b.dataset.act.slice(3));\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!eatUntil || !slotOf(e.target)) return;\n    const late = Date.now() > eatUntil;\n    eatUntil = 0;\n    if (!late) { e.preventDefault(); e.stopPropagation(); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.target.closest && e.target.closest('[data-qt=\"daily\"]')) bump('daily'); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const b = e.target && e.target.closest && e.target.closest('button, [data-act]');\n    if (b) { const R = b.getBoundingClientRect(); lastBtn = { left: R.left, top: R.top, width: R.width, height: R.height, bottom: R.bottom, t: performance.now() }; }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!e.shiftKey || !NC.invEntryAt) return;\n    const k = bagKey(e.target);\n    if (!k) return;\n    e.preventDefault(); e.stopPropagation();\n    linkEntry(NC.invEntryAt(k));\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.target.closest && e.target.closest('[data-qt=\"daily\"]')) bump('daily'); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.target.closest && e.target.closest('#hb-tabs [data-tab=\"market\"], [data-hub-open=\"market\"]')) bump('hub_market'); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!(e.target.closest && e.target.closest('[data-blsock]'))) return;\n    const g = G(), n0 = g && runeCount(g.player);\n    setTimeout(() => { const gg = G(); if (gg && runeCount(gg.player) < n0) bump('runesock'); }, 120);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const b = e.target && e.target.closest && e.target.closest('[data-act^=\"ls:\"]'), g = G();\n    if (!b || !g) return;\n    e.stopPropagation(); e.preventDefault();\n    if (NC.SQ && NC.SQ.isOpen && NC.SQ.isOpen('mentor')) NC.SQ.close('mentor');\n    if (NC.HUD) NC.HUD.panel('pause', false); // (the old teacher's window)\n    talk(g, b.dataset.act.slice(3), true);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const t = e.target && e.target.closest ? e.target.closest('#qdlg [data-qd=\"auto\"], #journey [data-jauto]') : null;\n    const g = G();\n    if (!t || !g || !g.player) return;\n    if (t.closest('#journey')) { // (the journey's other steps keep their own AUTO)\n      const Js = J().state, D = NC.JOURNEY_DATA, raw = D && D.stages[Js.stage] && D.stages[Js.stage].steps[Js.step];\n      if (!raw || !raw.auto || raw.auto.k !== 'story') return;\n    }\n    e.stopPropagation(); e.preventDefault();"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function look() { const p = W.game && W.game.player; seen = new Map(Array.isArray(p && p.bag) ? p.bag.map((c) => [c.u, c]) : []); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const b = e.target && e.target.closest && e.target.closest('.sp-pop [data-c=\"a\"], .sp-pop [data-c=\"b\"]');\n    if (!b || !pendingChoice) return;\n    send({ op: 'choose', id: pendingChoice.id, choice: b.dataset.c });\n    pendingChoice = null;\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const wait = waiting();\n    if (!W.ready && !wait) return;\n    const b = e.target && e.target.closest && e.target.closest('button[data-cook], button[data-eat]');\n    if (!b || b.disabled || !b.closest('.ck-book, .ck-root, #cookbook, [id^=\"ck-\"]')) return;\n    if (wait) { e.stopPropagation(); toast(WAIT_SAY); return; }\n    const win = b.closest('[id]') || document;\n    if (b.dataset.eat) { e.stopPropagation(); NC.Cook.eat(NC.game, b.dataset.eat); return; }\n    const eat = (win.queryS"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!W.ready) return;\n    const win = e.target && e.target.closest && e.target.closest('#guildwin');\n    if (!win) return;\n    const b = e.target.closest('[data-g]');\n    if (!b || b.disabled) return;\n    const a = b.dataset.g;\n    if (a === 'invname') { askByName($('gw-invq')); e.stopPropagation(); e.preventDefault(); return; } // (the name box: below)\n    const n = $('gw-name'), col = win.querySelector('.gw-color.on'), gem = win.querySelector('.gw-gem.on'), sel = win.querySelector"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const b = e.target && e.target.closest && e.target.closest('[data-add],[data-unf]');\n    if (!b || b.disabled || !W.ready || !NC.Hub || NC.Hub.page !== 'friends' || !b.closest('#hb-page')) return;\n    e.stopPropagation(); e.preventDefault();\n    if (b.dataset.add) addFriend(b.dataset.add); else removeFriend(b.dataset.unf);\n    setTimeout(() => NC.Hub.refresh && NC.Hub.refresh(), 0);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (GW.on() && e.target && e.target.closest && e.target.closest('[data-gw=score]')) send({ kind: 'score' }); }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.target.closest && e.target.closest('[data-sh-hud]')) askLeave(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const b = e.target && e.target.closest && e.target.closest('#hb-tabs [data-tab]');\n    if (!b || !SQ.on() || !PAGES[b.dataset.tab]) return;\n    e.stopPropagation(); e.preventDefault();\n    go(b.dataset.tab);\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const b = e.target && e.target.closest && e.target.closest('#sq [data-sbopen]');\n    if (!b) return;\n    st.set = b.dataset.sbopen;\n    SQ.close('lookpiece');\n    SQ.setBonusOpen('set');\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const t = target(e);\n    const corner = t && document.documentElement.classList.contains('mob') && (function () { const r = t.getBoundingClientRect(), k = SQ.k || 1; return e.clientX >= r.right - 24 * k && e.clientY <= r.top + 24 * k; })();\n    if (held || corner) { e.preventDefault(); e.stopPropagation(); if (corner && !held) show(t, true); held = false; }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const c = e.target.closest && e.target.closest('#sq [data-cl]');\n    if (!c) return;\n    e.preventDefault(); e.stopPropagation();\n    if (pinned && card && c.dataset.cl === card.key + '|' + card.n && SQ.isOpen('chatcard')) hide(); else show(c, true);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const b = e.target && e.target.closest && e.target.closest('[data-pj]');\n    if (!b) return;\n    e.preventDefault(); e.stopPropagation();\n    open(b.dataset.pj);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "e => {\n    if (!state.enabled || panel.contains(e.target)) return;\n    const el = getTargetAt(e.clientX, e.clientY);\n    if (el) {\n      selectTarget(el, true);\n      pin.textContent = 'Unpin';\n    }\n  }"
+        }
+      ],
+      "fullscreenchange": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (win && !win.hidden) renderSets(); }"
+        }
+      ],
+      "webkitfullscreenchange": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "() => { if (win && !win.hidden) renderSets(); }"
+        }
+      ],
+      "focusout": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { const t = e.target; if (on && t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) setTimeout(refit, 300); }"
+        }
+      ],
+      "contextmenu": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const s = slotOf(e.target);\n    if (!s) return;\n    e.preventDefault(); e.stopPropagation();\n    if (!(press && press.type === 'touch')) Q.picker(s.n, s.el); // (a finger held on a slot: its picker opens when it lets go in place)\n  }"
+        }
+      ],
+      "pointerdown": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const s = slotOf(e.target);\n    if (!s || e.button > 0 || (press && press.type === 'touch')) return;\n    endPress();\n    const p = (press = { n: s.n, el: s.el, pointerId: e.pointerId, x: e.clientX, y: e.clientY, type: e.pointerType || 'mouse' });\n    p.t = setTimeout(() => {\n      if (press !== p) return;\n      if (p.type === 'touch') {\n        // (the drag is measured from where the finger is at the lift, not from where it came down: a drift within the slop\n        // during the ho"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e && e.isTrusted !== false && root && root.contains && root.contains(e.target)) rejoin = null; }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function look() { const p = W.game && W.game.player; seen = new Map(Array.isArray(p && p.bag) ? p.bag.map((c) => [c.u, c]) : []); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { const t = e && e.target; if (cur && t && t.closest && t.closest(THUMBS)) fold('thumb'); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    if (e.pointerType !== 'touch') return;\n    clearTimeout(press); held = false;\n    const t = target(e);\n    if (pinned && t !== cur) hide();\n    if (t) press = setTimeout(function () { held = true; show(t, true); }, 450);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const el = SQ.el('chatcard');\n    if (!pinned || !el || el.hidden || el.contains(e.target) || (e.target.closest && e.target.closest('#sq [data-cl]'))) return;\n    hide();\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "e => {\n    if (panel.contains(e.target)) return;\n    const target = e.target instanceof Element ? e.target : null;\n    const canvas = target && (target instanceof HTMLCanvasElement ? target : target.closest('canvas'));\n    if (!canvas && target) {\n      const r = target.getBoundingClientRect();\n      const img = target instanceof HTMLImageElement ? target : target.querySelector('img');\n      const parent = target.parentElement;\n      state.clickRecords.push({\n        time: new Date().toLocaleTim"
+        }
+      ],
+      "pointermove": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!ours(e)) return;\n    const p = press;\n    if (p.opened) return; // (the picker is open: no drag)\n    if (!p.dragging) {\n      p.lx = e.clientX; p.ly = e.clientY;\n      const d = Math.hypot(e.clientX - p.x, e.clientY - p.y);\n      if (p.type === 'touch' && !p.lifted) { if (d > 10) endPress(); return; }\n      if (d <= (p.type === 'touch' ? 10 : 6)) return; // (a finger's slop, about Android's 8 dp; a mouse's 6 px)\n      startDrag(p, e);\n      return;\n    }\n    moveDrag(p, e);\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "e => {\n    if (!state.enabled || state.pinned) return;\n    const el = getTargetAt(e.clientX, e.clientY);\n    if (el && el !== state.target) selectTarget(el, false);\n  }"
+        }
+      ],
+      "pointerup": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!ours(e)) return;\n    const p = press;\n    if (p.opened) { endPress(); eatClick(); return; }\n    if (p.dragging) return endPress(slotOf(document.elementFromPoint(e.clientX, e.clientY)));\n    endPress();\n    if (p.lifted) { eatClick(); Q.picker(p.n, p.el); }\n  }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function () { clearTimeout(press); }"
+        }
+      ],
+      "pointercancel": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (ours(e)) endPress(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function () { clearTimeout(press); }"
+        }
+      ],
+      "lostpointercapture": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (ours(e) && press.dragging && e.target === press.el) endPress(); }"
+        }
+      ],
+      "dragstart": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (slotOf(e.target)) e.preventDefault(); }"
+        }
+      ],
+      "mousedown": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (pick && !pick.contains(e.target) && !(Date.now() < eatUntil && slotOf(e.target))) closePick(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.shiftKey && bagKey(e.target)) e.preventDefault(); }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "function () { if (!pinned) hide(); }"
+        }
+      ],
+      "keydown": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e.code === 'Escape') { if (pick) { e.preventDefault(); e.stopPropagation(); } closePick(); if (!(press && press.opened)) endPress(); } }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (e && e.isTrusted !== false && root && root.contains && root.contains(e.target)) rejoin = null; }"
+        },
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    if (!e.target || e.target.id !== 'gw-invq') return;\n    e.stopPropagation();\n    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); askByName(e.target); }\n  }"
+        }
+      ],
+      "dragover": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => { if (!slotOf(e.target)) return; if (dragging || (e.dataTransfer && [...(e.dataTransfer.types || [])].includes('text/nc-quick'))) { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; } }"
+        }
+      ],
+      "drop": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const s = slotOf(e.target);\n    if (!s) return;\n    const id = (e.dataTransfer && e.dataTransfer.getData('text/nc-quick')) || dragging;\n    if (!id) return;\n    e.preventDefault(); e.stopPropagation();\n    if (REG[id]) Q.set(s.n, id); else if (NC.game && NC.game.toast) NC.game.toast('ใส่ช่องลัดได้เฉพาะของที่กดใช้ได้ (ยา อาหาร ใบคูณ น้ำมัน)');\n    dragging = '';\n  }"
+        }
+      ],
+      "dragend": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "() => { dragging = ''; }"
+        }
+      ],
+      "error": [
+        {
+          "useCapture": true,
+          "passive": false,
+          "once": false,
+          "listener": "(e) => {\n    const t = e.target;\n    if (t && t.tagName === 'IMG' && t.dataset && t.dataset.gem) { const g = t.dataset.gem; t.dataset.gem = ''; t.removeAttribute('crossorigin'); t.src = g; }\n  }"
+        }
+      ],
+      "mouseover": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    if (pinned) return;\n    const t = target(e);\n    if (t === cur) return;\n    if (t) show(t); else hide();\n  }"
+        },
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const c = e.target.closest && e.target.closest('#sq [data-cl]');\n    if (!c || pinned) return;\n    const now = card && c.dataset.cl === card.key + '|' + card.n && SQ.isOpen('chatcard');\n    if (now) clearTimeout(hideT); else show(c, false);\n  }"
+        }
+      ],
+      "mouseout": [
+        {
+          "useCapture": false,
+          "passive": false,
+          "once": false,
+          "listener": "function (e) {\n    const c = e.target.closest && e.target.closest('#sq [data-cl]');\n    if (!c || pinned || (e.relatedTarget && c.contains(e.relatedTarget))) return;\n    hideT = setTimeout(hide, 140);\n  }"
+        }
+      ]
+    }
+  }
+}
