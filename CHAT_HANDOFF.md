@@ -1,6 +1,6 @@
 # NightCamp Helper — Chat Handoff
 
-Last updated: 2026-12-15 03:30 (Thailand, UTC+7)
+Last updated: 2026-12-15 04:12 (Thailand, UTC+7)
 
 Repository: https://github.com/Oops-wA-mZ/nightcamp-helper
 
@@ -243,3 +243,44 @@ Do not restart movement discovery: keyboard movement is already confirmed. Do no
 
 ---
 This handoff summarizes the verified project state as of 2026-12-15 03:30 Thailand time (UTC+7). If later code or test evidence conflicts with this document, inspect the newer evidence and update this file rather than blindly following stale notes.
+
+
+## 13. Latest verified handoff — 2026-12-15 04:12 Thailand (UTC+7)
+
+This section is the newest status and supersedes any conflicting Phase 3D version/status statements in earlier sections above.
+
+### Phase 3D current source
+- Branch: `feature/phase3d-navigation-engine`
+- File: `nightcamp-helper-phase3d-navigation-engine.user.js`
+- Current GitHub source fetched immediately before this handoff: version **0.3.3**.
+- Direct userscript URL:
+  https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/feature/phase3d-navigation-engine/nightcamp-helper-phase3d-navigation-engine.user.js
+- GitHub file:
+  https://github.com/Oops-wA-mZ/nightcamp-helper/blob/feature/phase3d-navigation-engine/nightcamp-helper-phase3d-navigation-engine.user.js
+
+### Current implementation confirmed by source readback
+- A* path planning on the live collision grid using `world.GW`, `world.GH`, and `world.CELL`.
+- Uses live `player.r` and `world.fits()` for traversability.
+- 8-direction neighbor search with diagonal corner-cutting prevention.
+- Asynchronous planning batches of 700 expansions; maximum 30,000 expansions.
+- Replans when the target moves more than 30 world units.
+- Collision-checked line-of-sight waypoint lookahead; current `LOOKAHEAD_NODES = 18`.
+- Each shortcut segment is sampled at intervals no greater than half a grid cell and checked with `world.fits()`.
+- Test timeout is 3,000 ms (3 seconds).
+- STOP cancels pending planning/animation and releases movement keys.
+
+### Latest live test result — user-confirmed
+- User tested the preceding 3-second navigation version and reported: “ไม่ติด แต่มันสับขาหลอก เมื่อเวลาเลี้ยงบอล” — it did not get stuck, but swayed left/right while moving toward the NPC.
+- After collision-checked lookahead was introduced at 12 nodes, user reported the swaying improved.
+- Lookahead was then increased to 18 nodes in version 0.3.3.
+- At 2026-12-15 04:12 Thailand time, user reported: **“ดีขึ้น”** (“better”).
+- Record this as an improvement confirmed by the user, not as fully eliminated swaying. Obstacle avoidance and the improved steering have been exercised by the user in live gameplay, but do not claim the swaying is completely gone.
+- The latest user test did not report a new collision/stuck issue.
+
+### Next recommended step
+Continue with a small, isolated steering refinement only after reviewing the current 0.3.3 source. Consider direction hysteresis / minimum direction-change persistence to reduce residual left-right oscillation, but do not blindly increase lookahead further: preserve collision checks and test in-game after each change. Keep the 3-second safety timeout and immediate STOP. Do not modify Phase 3B or connect navigation to auto-buy yet.
+
+### Project invariants
+- Never hard-code NPC coordinates; resolve target coordinates dynamically.
+- Keep Phase 3B unchanged.
+- Treat live gameplay results as user-confirmed evidence; syntax checks and GitHub readback alone are not runtime verification.
