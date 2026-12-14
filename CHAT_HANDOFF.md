@@ -1,6 +1,6 @@
 # NightCamp Helper — Chat Handoff
 
-Last updated: 2026-12-15
+Last updated: 2026-12-15 03:30 (Thailand, UTC+7)
 
 Repository: https://github.com/Oops-wA-mZ/nightcamp-helper
 
@@ -52,18 +52,24 @@ Branch: `feature/phase3d-navigation-engine`
 
 https://github.com/Oops-wA-mZ/nightcamp-helper/blob/feature/phase3d-navigation-engine/nightcamp-helper-phase3d-navigation-engine.user.js
 
-These files exist on their respective branches. Their presence on GitHub does not mean all phases are merged into `main` or that every feature has passed live-game testing.
+### Phase 3D — Movement Trace diagnostic
+Branch: `feature/phase3d-movement-trace`
+
+https://github.com/Oops-wA-mZ/nightcamp-helper/blob/feature/phase3d-movement-trace/nightcamp-phase3d-movement-trace.user.js
+
+Direct userscript URL:
+https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/feature/phase3d-movement-trace/nightcamp-phase3d-movement-trace.user.js
 
 ## 3. Current status
 
 | Phase | Purpose | Status |
 |---|---|---|
-| 1 | Ready Gated | File exists on GitHub; consult its branch and handoff notes for detailed verification status. |
+| 1 | Ready Gated | File exists on GitHub; consult its branch and prior notes for detailed verification status. |
 | 2 | HUD + Basic Controls | File exists on GitHub; do not assume every control is verified in live gameplay. |
 | 3A | Live Inspector | Built and used for inspecting game DOM, events, canvas, and game state. |
-| 3B | Auto Buy Potions | Small red/HP and blue/SP potion purchasing works in the user's test. **Do not modify this phase unnecessarily.** |
-| 3C | Dynamic NPC Tracker | User confirmed it detects all NPCs. Actual NPC-movement change detection has not yet been tested because the game had not updated NPC positions. |
-| 3D | Navigation Engine | Prototype exists, but the character did not move in the user's test. Movement integration is unresolved. |
+| 3B | Auto Buy Potions | Small red/HP and blue/SP potion purchasing works in the user's test. **Do not modify this phase.** |
+| 3C | Dynamic NPC Tracker | User confirmed it detects all NPCs. Actual movement-change detection has not yet been verified. |
+| 3D | Navigation Engine | User confirmed it can walk toward the selected NPC among three NPCs. It currently walks in a straight line and gets stuck against obstacles. Obstacle avoidance/pathfinding is NOT implemented. |
 
 ## 4. Critical project rules
 
@@ -71,10 +77,12 @@ These files exist on their respective branches. Their presence on GitHub does no
 - Read current NPC objects and coordinates dynamically from `window.__nc.game.world`.
 - Keep phases isolated. Do not modify a working phase unless required and agreed.
 - **Do not modify Phase 3B** while investigating Phase 3D.
-- Do not connect automatic potion buying to navigation until Phase 3D has demonstrated reliable movement in the live game.
+- Do not connect automatic potion buying to navigation until navigation is reliable in live gameplay.
 - Navigation must have an immediate STOP control.
 - Do not claim runtime success based only on syntax checks, static assertions, or successful GitHub commits.
 - Work incrementally and ask for one small diagnostic at a time.
+- Console diagnostics should provide a convenient Copy button or automatic copy where possible; browser clipboard calls from DevTools may fail with “Document is not focused”. Prefer a visible textarea + select + `document.execCommand('copy')` fallback when appropriate.
+- Navigation must remain reusable for both NPC targets and a future moving party-member target; always re-resolve live target coordinates.
 
 ## 5. Phase 3B potion behavior to preserve
 
@@ -91,58 +99,122 @@ Do not buy medium or large potions. Keep the design extensible for other item ty
 The tracker reads `window.__nc.game.world` dynamically and was confirmed by the user to find all NPCs.
 
 Previously observed world objects:
-- Shop NPC Uncle Coco: `game.world.shop`
-- Forge NPC: `game.world.forge`
-- Cook NPC: `game.world.cook`
+- Shop NPC ลุงโกโก้: `game.world.shop`
+- Forge NPC ป๋าหมูหริ่ง: `game.world.forge`
+- Cook NPC ป้าหมีหม้อดำ: `game.world.cook`
 
 Previously observed coordinates are historical diagnostic values only. **Never use them as constants or fallback coordinates.** Always read the live object's current `x/y`.
 
-## 7. Phase 3D — current movement investigation
+## 7. Phase 3D — confirmed movement integration
 
-### What was tried
-The Phase 3D prototype scans NPC targets, computes a direction vector, writes `game.input.mx/my`, and provides a STOP button and a provider-oriented navigation API.
+### Confirmed by live user testing
+- The Phase 3D navigation prototype now moves toward the selected NPC. User confirmed target selection/navigation works for three NPCs.
+- Movement is driven by synthetic `KeyboardEvent` keydown/keyup events dispatched to `window`; user confirmed the character moves.
+- Use `event.code` values (e.g. `KeyW`, `KeyA`, `KeyS`, `KeyD`), not `event.key`, because keyboard layout can make `key` show Thai characters.
+- Directly setting `game.input.mx/my` is not a reliable movement method: game update recalculates those values from its private held-key set.
 
-The user tested it and confirmed that the character did not walk. Do not ask the user to retry the same non-working prototype as if it were fixed.
+### Game keyboard handler evidence
+File:
+https://github.com/Oops-wA-mZ/nightcamp-helper/blob/main/keyboard-handler.txt
 
-### Evidence collected
-- Right-click on the game canvas generated trusted pointer events.
-- A diagnostic log showed that at the observed `pointerup` capture point, `input.mx/my` had changed and `player.moving` was true. This does not by itself prove which exact handler caused movement.
-- Synthetic pointer events were untrusted and did not move the character. JavaScript-created events cannot be made trusted.
-- Inspection of `pointer-listeners.txt` found a window `keydown` listener that adds pressed keys to a closure-local `held` Set, and a `keyup` listener that calls `held.delete(e.code)`.
-- The user manually walked with WASD while watching Phase 3D diagnostics and confirmed that `input.mx/my` changes in response to key presses.
+Observed logic:
+```js
+addEventListener('keydown', (e) => {
+    if (editing(e.target) && e.code !== 'Escape') return;
+    if (e.target?.matches?.('.hud-open') && (e.code === 'Space' || e.code === 'Enter')) return;
+    if (MOVE[e.code] || e.code === 'Space') e.preventDefault();
+    held.add(e.code);
+    if (e.repeat) return;
+    const I = game.input;
+    // other skill/UI handling
+});
+addEventListener('keyup', (e) => held.delete(e.code));
+addEventListener('blur', () => { held.clear(); game.mouse.down = false; });
+```
 
-### Current hypothesis — not yet proven
-The game likely derives movement input from the held-key state; directly assigning `input.mx/my` may only change a downstream value and may not initiate movement. The exact `held` mapping, update loop, and safe way (if any) to invoke movement from a userscript remain unknown.
+Movement input is derived during update:
+```js
+function readInput() {
+    const I = game.input;
+    let mx = 0, my = 0;
+    for (const k of held) if (MOVE[k]) { mx += MOVE[k][0]; my += MOVE[k][1]; }
+    I.mx = Math.sign(mx); I.my = Math.sign(my);
+}
+```
 
-### Next investigation
-1. Continue from the existing listener evidence and inspect the relevant code path more completely.
-2. Determine how the game maps held keys to movement input and whether there is a supported/accessible game API.
-3. Test the smallest safe movement command.
-4. Verify immediate STOP behavior.
-5. Only then implement dynamic NPC navigation.
-6. Keep the navigation controller generic so a future Party Target Provider can follow a moving party member after teleporting to them.
+The `held` Set is closure-local. Do not assume it is directly accessible. Keyboard events dispatched to `window` successfully reach the game handler.
 
-Do not assume synthetic keyboard events will work. Do not claim that direct mutation of the closure-local `held` Set is possible until proven.
+### Movement trace evidence
+Diagnostic JSON:
+https://github.com/Oops-wA-mZ/nightcamp-helper/blob/main/7.txt
 
-## 8. Intended reusable navigation architecture
+The trace captured real trusted WASD key events and showed:
+- `KeyW` → input (0, -1)
+- `KeyS` → input (0, 1)
+- `KeyA` → input (-1, 0)
+- `KeyD` → input (1, 0)
+
+The trace also showed player world coordinates changing in the corresponding directions. This confirms the keyboard movement mapping. Earlier endpoint snapshots with input zero were taken after keys had been released and should not be treated as evidence that keyboard movement failed.
+
+### Current Phase 3D implementation facts
+- Current navigation source is version 0.2.0.
+- It re-resolves the selected target during animation frames and sends/releases WASD key events according to direction.
+- It has a test timeout of 1.2 seconds (`TEST_LIMIT_MS=1200`); this is still a test-mode limit, not a completed continuous navigation feature.
+- STOP cancels the animation loop and releases movement keys.
+- Navigation successfully walks toward selected NPCs, but it does not yet plan around obstacles. User observed the character walking into obstacles and getting stuck.
+
+## 8. Phase 3D — collision/map investigation
+
+User provided the live map/collision structure:
+https://github.com/Oops-wA-mZ/nightcamp-helper/blob/main/collision-structure.txt
+
+Important observed values:
+- `mapId: camp`
+- `W: 6200`, `H: 5000`
+- `CELL: 10`
+- `GW: 620`, `GH: 500`
+- `GS: 0.5`
+- `blocks` is an empty array; `blockH: 0`
+- `solid`, `terrainSolid`, and `solidOwn` are `Uint8Array` objects.
+- `world.isSolid(x, y)` calculates grid coordinates using `Math.floor(x / CELL)`; out-of-bounds cells are solid; otherwise it checks `solid[gy * GW + gx] === 1`.
+- `world.fits(x, y, r)` first checks `isSolid(x,y)`, then checks eight points around a radius `r` (with vertical offset scaled by 0.6). It returns false if any sampled point is solid.
+- Player position at the time of that capture was approximately `x=2675.86, y=2902`; this is only a historical snapshot, never a hard-coded position.
+
+### Obstacle avoidance direction
+A* pathfinding over the collision grid is a candidate approach, followed by the existing keyboard movement controller. The planner must account for the player's collision footprint, avoid diagonal corner cutting, and re-plan when the NPC moves. Do not implement using a guessed player radius or guessed map conversion.
+
+### Radius investigation status
+We initially asked the user to search DevTools Sources for `fits(`; DevTools returned about 150 matches, too many to inspect manually. A follow-up Console snippet that listed loaded JavaScript URLs was not the required evidence; it only enumerated script resources and did not inspect call sites.
+
+The most recent assistant supplied a small Console test that calls `world.fits(player.x, player.y, r)` at several trial radii [5, 10, 15, 20, 25, 30, 35, 40] and auto-copies the JSON result. **The user has not yet supplied the output of this test.** Treat it as pending, not completed. Note: this test only checks whether the player's current position is considered valid for each radius; it does not establish the exact radius used internally by the game. We still need to locate or infer the actual collision radius from reliable game evidence before choosing a pathfinding clearance.
+
+## 9. Intended reusable navigation architecture
 
 Use one shared navigation engine with pluggable target providers:
 
 - NPC Target Provider
 - Party Target Provider (future)
 - Shared Movement Controller
+- Path Planner / Obstacle Avoidance
 - Arrival Detection
 - Stop Controller
 
 The target provider must supply a live target identity, current world coordinates, and map ID. Re-read moving targets dynamically rather than navigating to stale coordinates.
 
-## 9. Immediate next task for the next chat
+## 10. Immediate next task for the next chat
 
-Start with Phase 3D. Review the existing Phase 3D source and the pointer/keyboard listener evidence already committed to the repository. Focus on understanding the game's actual keyboard movement path and the closure-local `held` Set.
+Continue Phase 3D obstacle avoidance investigation.
 
-Do not restart the project, repeat broad scans, or rewrite unrelated phases. Do not change Phase 3B. Make a small evidence-based change only after the movement mechanism is understood, then ask the user to test that specific change.
+1. Ask the user for the result of the last Console `world.fits(player.x, player.y, r)` radius probe (or provide a simpler retry if clipboard failed).
+2. Explain carefully what that probe does and does not prove; it only tests the current player position at trial radii.
+3. Use collision grid and `isSolid/fits` evidence to design a safe path planner. Determine the actual player collision radius/footprint and grid alignment before coding.
+4. Prefer extracting a small relevant source snippet automatically over asking the user to inspect 150 DevTools search hits manually.
+5. Once enough evidence exists, implement a small isolated change on the Phase 3D branch only; preserve existing key event movement and STOP release behavior.
+6. Ask the user to test obstacle avoidance in the live game. Do not claim pathfinding works until that test passes.
 
-## 10. Repository workflow and safety
+Do not restart movement discovery: keyboard movement is already confirmed. Do not modify Phase 3B. Do not treat the loaded-script URL list as collision call-site evidence.
+
+## 11. Repository workflow and safety
 
 - Before editing a file, fetch its latest content and blob SHA from the correct branch.
 - Make a targeted patch on the intended phase branch.
@@ -152,4 +224,4 @@ Do not restart the project, repeat broad scans, or rewrite unrelated phases. Do 
 - Do not commit credentials, bot tokens, or secrets.
 
 ---
-This handoff summarizes the known project state as of 2026-12-15. If later code or test evidence conflicts with this document, inspect the newer evidence and update this file rather than blindly following stale notes.
+This handoff summarizes the verified project state as of 2026-12-15 03:30 Thailand time (UTC+7). If later code or test evidence conflicts with this document, inspect the newer evidence and update this file rather than blindly following stale notes.
