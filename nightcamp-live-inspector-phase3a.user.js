@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Live Inspector - Phase 3A
 // @namespace    nightcamp-helper
-// @version      0.2.0
+// @version      0.2.1
 // @description  Live DOM inspector overlay for NightCamp (separate from Phase 2)
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -245,6 +245,7 @@
     if (state.tab === 'html') return sanitizedHTML(state.target);
     if (state.tab === 'css') return computedCSS(state.target);
     if (state.tab === 'events') return eventInfo(state.target);
+    if (state.tab === 'canvas') return canvasInfo();
     return parentInfo(state.target);
   }
 
