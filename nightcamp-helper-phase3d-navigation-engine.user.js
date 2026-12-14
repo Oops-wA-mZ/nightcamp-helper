@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         NightCamp Helper - Phase 3D Navigation Engine
 // @namespace    nightcamp-helper
-// @version      0.2.0
-// @description  ระบบนำทางกลางแบบทดลอง ส่ง WASD KeyboardEvent ให้ game held-set
+// @version      0.3.0
+// @description  ระบบนำทาง NPC ด้วย A* บน collision grid และควบคุมผ่าน WASD KeyboardEvent
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
 // @grant        none
@@ -21,6 +21,10 @@
   const MAX_OBJECTS = 700;
   const TEST_LIMIT_MS = 1200;
   const ARRIVE_DISTANCE = 55;
+  const PLAN_BATCH = 700;
+  const MAX_EXPANSIONS = 30000;
+  const WAYPOINT_REACHED = 8;
+  const TARGET_REPLAN_DISTANCE = 30;
   const providers = new Map();
   let candidates = [];
   let selectedKey = '';
@@ -32,6 +36,14 @@
   let lastReason = 'พร้อมทดสอบ';
   let lastVector = { x: 0, y: 0 };
   let lastMap = '';
+  let currentPath = [];
+  let pathIndex = 0;
+  let planning = false;
+  let planTimer = 0;
+  let planToken = 0;
+  let lastPlannedTarget = null;
+  let lastPlanAt = 0;
+  let planInfo = 'ยังไม่มีเส้นทาง';
 
   const $ = (tag, css, text) => {
     const node = document.createElement(tag);
@@ -86,7 +98,7 @@
   body.appendChild(actions);
 
   const note = $('div', 'color:#9eabc0;font-size:11px;',
-    'โหมดทดลอง: ควบคุมผ่าน WASD KeyboardEvent ตามเป้าหมายสด ยังไม่มีระบบหลบสิ่งกีดขวาง / A*. กด STOP เพื่อปล่อยปุ่มทันที');
+    'A* ทดลองบน collision grid โดยใช้ player.r และ world.fits() วางเส้นทางเป็น waypoint; ยังจำกัดเวลาทดลอง 1.2 วินาที กด STOP เพื่อหยุดทันที');
   body.appendChild(note);
   document.documentElement.appendChild(panel);
 
@@ -242,6 +254,13 @@
 
   function stop(reason) {
     if (rafId) cancelAnimationFrame(rafId);
+    if (planTimer) clearTimeout(planTimer);
+    planTimer = 0;
+    planToken++;
+    planning = false;
+    currentPath = [];
+    pathIndex = 0;
+    lastPlannedTarget = null;
     rafId = 0;
     releaseMovementKeys();
     const game = gameNow();
@@ -257,6 +276,180 @@
     renderInfo();
   }
 
+  function heuristic(gx, gy, tx, ty) {
+    const dx = gx - tx, dy = gy - ty;
+    return Math.max(0, Math.hypot(dx, dy) * 10 - ARRIVE_DISTANCE);
+  }
+
+  function makeMinHeap() {
+    const a = [];
+    return {
+      get size() { return a.length; },
+      push(v) {
+        let i = a.length;
+        a.push(v);
+        while (i > 0) {
+          const p = (i - 1) >> 1;
+          if (a[p].f <= v.f) break;
+          a[i] = a[p]; i = p;
+        }
+        a[i] = v;
+      },
+      pop() {
+        if (!a.length) return null;
+        const root = a[0], tail = a.pop();
+        if (a.length) {
+          let i = 0;
+          while (true) {
+            let c = i * 2 + 1;
+            if (c >= a.length) break;
+            if (c + 1 < a.length && a[c + 1].f < a[c].f) c++;
+            if (a[c].f >= tail.f) break;
+            a[i] = a[c]; i = c;
+          }
+          a[i] = tail;
+        }
+        return root;
+      }
+    };
+  }
+
+  function requestPathPlan(game, player, target) {
+    const world = game && game.world;
+    const cell = world && Number(world.CELL);
+    const gw = world && Number(world.GW);
+    const gh = world && Number(world.GH);
+    const radius = Number(player && player.r);
+    if (!world || typeof world.fits !== 'function' ||
+        !(cell > 0) || !(gw > 0) || !(gh > 0) ||
+        !Number.isFinite(radius) || radius <= 0) {
+      return stop('หยุด: ไม่มี collision grid / fits() / player.r ที่ใช้วางเส้นทางได้');
+    }
+
+    releaseMovementKeys();
+    currentPath = [];
+    pathIndex = 0;
+    planning = true;
+    planInfo = 'กำลังคำนวณ A*...';
+    const token = ++planToken;
+    const startX = Math.floor(player.x / cell);
+    const startY = Math.floor(player.y / cell);
+    const goalX = target.x;
+    const goalY = target.y;
+    const startIndex = startY * gw + startX;
+    const total = gw * gh;
+    const gScore = new Float64Array(total);
+    gScore.fill(Infinity);
+    const parent = new Int32Array(total);
+    parent.fill(-1);
+    const closed = new Uint8Array(total);
+    const walkCache = new Int8Array(total);
+    const heap = makeMinHeap();
+    const startG = startIndex;
+    const startH = heuristic(startX, startY, goalX / cell, goalY / cell);
+    gScore[startG] = 0;
+    heap.push({ id: startG, x: startX, y: startY, f: startH, g: 0 });
+    let expanded = 0;
+    const dirs = [
+      [-1, 0, 10], [1, 0, 10], [0, -1, 10], [0, 1, 10],
+      [-1, -1, 14], [1, -1, 14], [-1, 1, 14], [1, 1, 14]
+    ];
+
+    function walkable(x, y) {
+      if (x < 0 || y < 0 || x >= gw || y >= gh) return false;
+      const id = y * gw + x;
+      if (id === startG) return true;
+      if (walkCache[id]) return walkCache[id] === 1;
+      const cx = x * cell + cell / 2;
+      const cy = y * cell + cell / 2;
+      let ok = false;
+      try { ok = !!world.fits(cx, cy, radius); } catch (_) {}
+      walkCache[id] = ok ? 1 : -1;
+      return ok;
+    }
+
+    function finish(pathIds) {
+      if (token !== planToken || !active) return;
+      const liveGame = gameNow();
+      const liveProvider = providers.get(activeProvider);
+      const liveTarget = liveProvider && liveProvider.resolve(activeTargetId);
+      if (!liveGame || !liveGame.player || !liveTarget ||
+          String(liveGame.mapId) !== target.mapId) {
+        return stop('หยุด: เป้าหมายหรือแผนที่เปลี่ยนระหว่างคำนวณเส้นทาง');
+      }
+      if (Math.hypot(liveTarget.x - goalX, liveTarget.y - goalY) > TARGET_REPLAN_DISTANCE) {
+        planning = false;
+        return requestPathPlan(liveGame, liveGame.player, liveTarget);
+      }
+      currentPath = pathIds.map(id => ({
+        x: (id % gw) * cell + cell / 2,
+        y: (Math.floor(id / gw)) * cell + cell / 2
+      }));
+      pathIndex = currentPath.length > 1 ? 1 : 0;
+      lastPlannedTarget = { x: goalX, y: goalY };
+      lastPlanAt = performance.now();
+      planning = false;
+      planInfo = 'A* สำเร็จ · ' + currentPath.length + ' จุด';
+      if (!currentPath.length) return stop('ไม่พบ waypoint ที่เดินได้');
+      rafId = requestAnimationFrame(frame);
+      renderInfo();
+    }
+
+    function batch() {
+      planTimer = 0;
+      if (token !== planToken || !active) return;
+      let count = 0;
+      while (heap.size && count < PLAN_BATCH && expanded < MAX_EXPANSIONS) {
+        const cur = heap.pop();
+        if (!cur || closed[cur.id]) continue;
+        closed[cur.id] = 1;
+        expanded++;
+        count++;
+
+        const worldX = cur.x * cell + cell / 2;
+        const worldY = cur.y * cell + cell / 2;
+        if (Math.hypot(worldX - goalX, worldY - goalY) <= ARRIVE_DISTANCE) {
+          const ids = [];
+          let id = cur.id;
+          while (id !== -1 && ids.length <= total) {
+            ids.push(id);
+            id = parent[id];
+          }
+          ids.reverse();
+          return finish(ids);
+        }
+
+        for (const [ox, oy, cost] of dirs) {
+          const nx = cur.x + ox, ny = cur.y + oy;
+          if (!walkable(nx, ny)) continue;
+          if (ox && oy && (!walkable(cur.x + ox, cur.y) || !walkable(cur.x, cur.y + oy))) continue;
+          const nid = ny * gw + nx;
+          if (closed[nid]) continue;
+          const ng = cur.g + cost;
+          if (ng >= gScore[nid]) continue;
+          gScore[nid] = ng;
+          parent[nid] = cur.id;
+          heap.push({
+            id: nid, x: nx, y: ny,
+            g: ng,
+            f: ng + heuristic(nx, ny, goalX / cell, goalY / cell)
+          });
+        }
+      }
+      if (heap.size && expanded < MAX_EXPANSIONS) {
+        planInfo = 'กำลังหาเส้นทาง · ตรวจ ' + expanded + ' ช่อง';
+        renderInfo();
+        planTimer = setTimeout(batch, 0);
+      } else {
+        planning = false;
+        stop('หาเส้นทางไม่สำเร็จ · ตรวจ ' + expanded + ' ช่อง (ขีดจำกัด ' + MAX_EXPANSIONS + ')');
+      }
+    }
+
+    renderInfo();
+    planTimer = setTimeout(batch, 0);
+  }
+
   function frame() {
     if (!active) return;
     const game = gameNow();
@@ -270,14 +463,35 @@
     if (!target) return stop('หยุดอัตโนมัติ: หาเป้าหมายไม่พบ');
     if (String(game.mapId) !== target.mapId) return stop('หยุดอัตโนมัติ: เปลี่ยนแผนที่');
 
-    const dx = target.x - player.x;
-    const dy = target.y - player.y;
-    const distance = Math.hypot(dx, dy);
+    const distance = Math.hypot(target.x - player.x, target.y - player.y);
     if (!Number.isFinite(distance)) return stop('หยุดอัตโนมัติ: พิกัดไม่ถูกต้อง');
     if (distance <= ARRIVE_DISTANCE) return stop('ถึงระยะเป้าหมายแล้ว');
+    if (planning) {
+      rafId = requestAnimationFrame(frame);
+      return;
+    }
+    if (!currentPath.length) {
+      requestPathPlan(game, player, target);
+      return;
+    }
+    if (lastPlannedTarget &&
+        Math.hypot(target.x - lastPlannedTarget.x, target.y - lastPlannedTarget.y) > TARGET_REPLAN_DISTANCE) {
+      requestPathPlan(game, player, target);
+      return;
+    }
 
-    const mx = Math.sign(dx);
-    const my = Math.sign(dy);
+    let waypoint = currentPath[pathIndex];
+    while (waypoint && Math.hypot(waypoint.x - player.x, waypoint.y - player.y) <= WAYPOINT_REACHED) {
+      pathIndex++;
+      waypoint = currentPath[pathIndex];
+    }
+    if (!waypoint) {
+      requestPathPlan(game, player, target);
+      return;
+    }
+
+    const mx = Math.sign(waypoint.x - player.x);
+    const my = Math.sign(waypoint.y - player.y);
     setMovementVector(mx, my);
     lastVector = { x: mx, y: my };
     renderInfo();
@@ -303,8 +517,8 @@
     activeProvider = providerId;
     activeTargetId = targetId;
     startedAt = performance.now();
-    lastReason = 'กำลังทดสอบเดินแบบเส้นตรง';
-    rafId = requestAnimationFrame(frame);
+    lastReason = 'กำลังคำนวณเส้นทาง A*';
+    requestPathPlan(game, game.player, target);
     renderInfo();
     return true;
   }
@@ -317,8 +531,10 @@
     const distance = player && target
       ? Math.hypot(target.x - player.x, target.y - player.y) : null;
     info.textContent = [
-      'สถานะ: ' + (active ? 'กำลังทดสอบ' : 'หยุด'),
+      'สถานะ: ' + (active ? (planning ? 'กำลังวางเส้นทาง' : 'กำลังเดิน') : 'หยุด'),
       'ผลล่าสุด: ' + lastReason,
+      'Path: ' + planInfo,
+      'Waypoint: ' + (currentPath.length ? Math.min(pathIndex + 1, currentPath.length) + '/' + currentPath.length : '—'),
       'Map: ' + (game ? String(game.mapId) : '—'),
       'Player: ' + (player ? Number(player.x).toFixed(1) + ', ' + Number(player.y).toFixed(1) : '—'),
       'Target: ' + (target ? target.name + ' (' + target.x.toFixed(1) + ', ' + target.y.toFixed(1) + ')' : '—'),
@@ -363,5 +579,5 @@
     if (panel.style.display !== 'none') scanNpcTargets();
   }, REFRESH_MS);
   setInterval(renderInfo, 250);
-  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.2.0 loaded. Movement uses synthetic WASD key events; test is time-limited to 1.2s.');
+  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.0 loaded. A* uses world.fits() and player.r; movement test remains limited to 1.2s.');
 })();
