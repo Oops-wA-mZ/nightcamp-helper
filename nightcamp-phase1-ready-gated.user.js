@@ -11,6 +11,9 @@
 (function () {
   'use strict';
 
+  // HUD ทั้งหมดทำงานเฉพาะเอกสารหลัก ไม่สร้างซ้ำใน iframe
+  if (window.self !== window.top) return;
+
   // ป้องกันการเริ่มซ้ำใน frame เดียวกัน
   const BOOT_KEY = '__ncHelperP1BootState';
   if (window[BOOT_KEY] || document.getElementById('nc-helper-p1')) return;
