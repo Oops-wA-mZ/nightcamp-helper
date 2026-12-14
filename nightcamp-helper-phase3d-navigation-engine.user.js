@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Helper - Phase 3D Navigation Engine
 // @namespace    nightcamp-helper
-// @version      0.3.5
+// @version      0.3.6
 // @description  ระบบนำทาง NPC ด้วย A* บน collision grid และควบคุมผ่าน WASD KeyboardEvent
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -27,6 +27,10 @@
   const DIRECTION_SWITCH_DELAY_MS = 140;
   const DIRECTION_SAFETY_CELLS = 2.5;
   const TARGET_REPLAN_DISTANCE = 30;
+  const STUCK_CHECK_MS = 1200;
+  const STUCK_PROGRESS_DISTANCE = 10;
+  const MAX_AVOID_CELLS = 60;
+  const RETRY_PLAN_MS = 650;
   const providers = new Map();
   let candidates = [];
   let selectedKey = '';
@@ -47,6 +51,10 @@
   let lastPlannedTarget = null;
   let lastPlanAt = 0;
   let planInfo = 'ยังไม่มีเส้นทาง';
+  let progressAnchor = null;
+  let progressSince = 0;
+  let recoveryCount = 0;
+  const avoidCells = new Set();
 
   const $ = (tag, css, text) => {
     const node = document.createElement(tag);
@@ -264,6 +272,10 @@
     currentPath = [];
     pathIndex = 0;
     lastPlannedTarget = null;
+    progressAnchor = null;
+    progressSince = 0;
+    recoveryCount = 0;
+    avoidCells.clear();
     rafId = 0;
     releaseMovementKeys();
     const game = gameNow();
@@ -337,6 +349,8 @@
     pendingVectorSince = 0;
     currentPath = [];
     pathIndex = 0;
+    progressAnchor = null;
+    progressSince = 0;
     planning = true;
     planInfo = 'กำลังคำนวณ A*...';
     const token = ++planToken;
@@ -367,6 +381,7 @@
       if (x < 0 || y < 0 || x >= gw || y >= gh) return false;
       const id = y * gw + x;
       if (id === startG) return true;
+      if (avoidCells.has(id)) return false;
       if (walkCache[id]) return walkCache[id] === 1;
       const cx = x * cell + cell / 2;
       const cy = y * cell + cell / 2;
@@ -450,7 +465,29 @@
         planTimer = setTimeout(batch, 0);
       } else {
         planning = false;
-        stop('หาเส้นทางไม่สำเร็จ · ตรวจ ' + expanded + ' ช่อง (ขีดจำกัด ' + MAX_EXPANSIONS + ')');
+        // ถ้าเป็นการแก้ทาง ให้คลายข้อห้ามเก่าทีละช่องแล้วลอง A* ใหม่
+        // หากยังไม่พบทาง ก็ยังคงบอทไว้และ retry แทนการหยุดเดินถาวร
+        if (active) {
+          if (avoidCells.size) {
+            const oldest = avoidCells.values().next().value;
+            avoidCells.delete(oldest);
+          }
+          planInfo = 'ยังไม่พบทาง · ปรับข้อห้ามแล้วลองใหม่ (' + expanded + ' ช่อง)';
+          renderInfo();
+          planTimer = setTimeout(() => {
+            planTimer = 0;
+            if (!active) return;
+            const retryGame = gameNow();
+            const retryProvider = providers.get(activeProvider);
+            const retryTarget = retryProvider && retryProvider.resolve(activeTargetId);
+            if (!retryGame || !retryGame.player || !retryTarget || retryGame.paused ||
+                String(retryGame.mapId) !== retryTarget.mapId) {
+              stop('หยุดอัตโนมัติ: สถานะเกมหรือเป้าหมายไม่ปลอดภัยระหว่างแก้เส้นทาง');
+              return;
+            }
+            requestPathPlan(retryGame, retryGame.player, retryTarget);
+          }, RETRY_PLAN_MS);
+        }
       }
     }
 
@@ -585,6 +622,47 @@
     const my = direction.y;
     setMovementVector(mx, my);
     lastVector = { x: mx, y: my };
+
+    // ตรวจการคืบหน้าจากตำแหน่งจริง ไม่อิงจำนวนเฟรม เพราะช่วงเวลา RAF อาจไม่สม่ำเสมอ
+    const now = performance.now();
+    if (mx || my) {
+      if (!progressAnchor) {
+        progressAnchor = { x: player.x, y: player.y };
+        progressSince = now;
+      } else {
+        const progress = Math.hypot(player.x - progressAnchor.x, player.y - progressAnchor.y);
+        if (progress >= STUCK_PROGRESS_DISTANCE) {
+          // มีความคืบหน้าแล้ว ล้างประวัติทางตันเพื่อไม่กีดกันเส้นทางที่กลับมาใช้ได้
+          progressAnchor = { x: player.x, y: player.y };
+          progressSince = now;
+          recoveryCount = 0;
+          avoidCells.clear();
+        } else if (now - progressSince >= STUCK_CHECK_MS) {
+          const blockedX = Math.floor(waypoint.x / cell);
+          const blockedY = Math.floor(waypoint.y / cell);
+          if (blockedX >= 0 && blockedY >= 0 && blockedX < Number(world.GW) && blockedY < Number(world.GH)) {
+            avoidCells.add(blockedY * Number(world.GW) + blockedX);
+          }
+          while (avoidCells.size > MAX_AVOID_CELLS) {
+            avoidCells.delete(avoidCells.values().next().value);
+          }
+          recoveryCount++;
+          planInfo = 'ติดสิ่งกีดขวาง · กำลังเปลี่ยนเส้นทางอัตโนมัติ ครั้งที่ ' + recoveryCount;
+          releaseMovementKeys();
+          lastVector = { x: 0, y: 0 };
+          pendingVector = null;
+          pendingVectorSince = 0;
+          progressAnchor = null;
+          progressSince = 0;
+          renderInfo();
+          requestPathPlan(game, player, target);
+          return;
+        }
+      }
+    } else {
+      progressAnchor = null;
+      progressSince = 0;
+    }
     renderInfo();
     rafId = requestAnimationFrame(frame);
   }
@@ -624,6 +702,7 @@
       'สถานะ: ' + (active ? (planning ? 'กำลังวางเส้นทาง' : 'กำลังเดิน') : 'หยุด'),
       'ผลล่าสุด: ' + lastReason,
       'Path: ' + planInfo,
+      'Auto recovery: ' + recoveryCount + ' · จุดหลีกเลี่ยง ' + avoidCells.size,
       'Waypoint: ' + (currentPath.length ? Math.min(pathIndex + 1, currentPath.length) + '/' + currentPath.length : '—'),
       'Map: ' + (game ? String(game.mapId) : '—'),
       'Player: ' + (player ? Number(player.x).toFixed(1) + ', ' + Number(player.y).toFixed(1) : '—'),
@@ -669,5 +748,5 @@
     if (panel.style.display !== 'none') scanNpcTargets();
   }, REFRESH_MS);
   setInterval(renderInfo, 250);
-  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.5 loaded. Continuous navigation until arrival; STOP remains available.');
+  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.6 loaded. Automatic stuck recovery and route replanning enabled; STOP remains available.');
 })();
