@@ -477,6 +477,11 @@
 
   function stableDirection(world, player, desiredX, desiredY, cell, radius) {
     const desired = { x: desiredX, y: desiredY };
+    if (!world || typeof world.fits !== 'function' || !(cell > 0) || !Number.isFinite(radius)) {
+      pendingVector = null;
+      pendingVectorSince = 0;
+      return desired;
+    }
     if (!desired.x && !desired.y) {
       pendingVector = null;
       pendingVectorSince = 0;
