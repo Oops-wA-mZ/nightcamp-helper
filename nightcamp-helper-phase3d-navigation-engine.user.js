@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Helper - Phase 3D Navigation Engine
 // @namespace    nightcamp-helper
-// @version      0.3.2
+// @version      0.3.3
 // @description  ระบบนำทาง NPC ด้วย A* บน collision grid และควบคุมผ่าน WASD KeyboardEvent
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -24,7 +24,7 @@
   const PLAN_BATCH = 700;
   const MAX_EXPANSIONS = 30000;
   const WAYPOINT_REACHED = 8;
-  const LOOKAHEAD_NODES = 12;
+  const LOOKAHEAD_NODES = 18;
   const TARGET_REPLAN_DISTANCE = 30;
   const providers = new Map();
   let candidates = [];
@@ -611,5 +611,5 @@
     if (panel.style.display !== 'none') scanNpcTargets();
   }, REFRESH_MS);
   setInterval(renderInfo, 250);
-  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.2 loaded. A* uses world.fits() and player.r with collision-checked lookahead steering; movement test remains limited to 3s.');
+  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.3 loaded. A* uses world.fits() and player.r with longer collision-checked lookahead steering; movement test remains limited to 3s.');
 })();
