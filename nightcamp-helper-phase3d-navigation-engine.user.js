@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Helper - Phase 3D Navigation Engine
 // @namespace    nightcamp-helper
-// @version      0.3.3
+// @version      0.3.4
 // @description  ระบบนำทาง NPC ด้วย A* บน collision grid และควบคุมผ่าน WASD KeyboardEvent
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -25,6 +25,8 @@
   const MAX_EXPANSIONS = 30000;
   const WAYPOINT_REACHED = 8;
   const LOOKAHEAD_NODES = 18;
+  const DIRECTION_SWITCH_DELAY_MS = 140;
+  const DIRECTION_SAFETY_CELLS = 2.5;
   const TARGET_REPLAN_DISTANCE = 30;
   const providers = new Map();
   let candidates = [];
@@ -36,6 +38,8 @@
   let activeTargetId = '';
   let lastReason = 'พร้อมทดสอบ';
   let lastVector = { x: 0, y: 0 };
+  let pendingVector = null;
+  let pendingVectorSince = 0;
   let lastMap = '';
   let currentPath = [];
   let pathIndex = 0;
@@ -273,6 +277,8 @@
     activeProvider = '';
     activeTargetId = '';
     lastVector = { x: 0, y: 0 };
+    pendingVector = null;
+    pendingVectorSince = 0;
     lastReason = reason || 'หยุดแล้ว';
     renderInfo();
   }
@@ -328,6 +334,9 @@
     }
 
     releaseMovementKeys();
+    lastVector = { x: 0, y: 0 };
+    pendingVector = null;
+    pendingVectorSince = 0;
     currentPath = [];
     pathIndex = 0;
     planning = true;
@@ -466,6 +475,51 @@
     return true;
   }
 
+  function stableDirection(world, player, desiredX, desiredY, cell, radius) {
+    const desired = { x: desiredX, y: desiredY };
+    if (!desired.x && !desired.y) {
+      pendingVector = null;
+      pendingVectorSince = 0;
+      return desired;
+    }
+
+    const current = lastVector;
+    if (!current.x && !current.y) return desired;
+    if (current.x === desired.x && current.y === desired.y) {
+      pendingVector = null;
+      pendingVectorSince = 0;
+      return current;
+    }
+
+    // เปลี่ยนทิศทันทีเมื่อทิศเดิมหันสวนทาง หรือมีสิ่งกีดขวางอยู่ข้างหน้า
+    const dot = current.x * desired.x + current.y * desired.y;
+    const length = Math.hypot(current.x, current.y) || 1;
+    const safeDistance = cell * DIRECTION_SAFETY_CELLS;
+    const safeX = player.x + (current.x / length) * safeDistance;
+    const safeY = player.y + (current.y / length) * safeDistance;
+    const oldDirectionClear = dot > 0 &&
+      segmentClear(world, player.x, player.y, safeX, safeY, radius, cell);
+
+    if (!oldDirectionClear) {
+      pendingVector = null;
+      pendingVectorSince = 0;
+      return desired;
+    }
+
+    const now = performance.now();
+    if (!pendingVector || pendingVector.x !== desired.x || pendingVector.y !== desired.y) {
+      pendingVector = desired;
+      pendingVectorSince = now;
+      return current;
+    }
+
+    if (now - pendingVectorSince < DIRECTION_SWITCH_DELAY_MS) return current;
+
+    pendingVector = null;
+    pendingVectorSince = 0;
+    return desired;
+  }
+
   function frame() {
     if (!active) return;
     const game = gameNow();
@@ -522,8 +576,11 @@
       }
     }
 
-    const mx = Math.sign(waypoint.x - player.x);
-    const my = Math.sign(waypoint.y - player.y);
+    const desiredX = Math.sign(waypoint.x - player.x);
+    const desiredY = Math.sign(waypoint.y - player.y);
+    const direction = stableDirection(world, player, desiredX, desiredY, cell, radius);
+    const mx = direction.x;
+    const my = direction.y;
     setMovementVector(mx, my);
     lastVector = { x: mx, y: my };
     renderInfo();
@@ -611,5 +668,5 @@
     if (panel.style.display !== 'none') scanNpcTargets();
   }, REFRESH_MS);
   setInterval(renderInfo, 250);
-  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.3 loaded. A* uses world.fits() and player.r with longer collision-checked lookahead steering; movement test remains limited to 3s.');
+  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.4 loaded. A* uses collision-checked lookahead plus safe direction hysteresis; movement test remains limited to 3s.');
 })();
