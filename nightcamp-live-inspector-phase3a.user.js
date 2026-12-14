@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Live Inspector - Phase 3A
 // @namespace    nightcamp-helper
-// @version      0.4.0
+// @version      0.5.0
 // @description  Live DOM inspector overlay for NightCamp (separate from Phase 2)
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -55,7 +55,7 @@
   }
 
   function initializeInspector() {
-  const state = { enabled: true, pinned: false, target: null, tab: 'html', canvasRecords: [] };
+  const state = { enabled: true, pinned: false, target: null, tab: 'html', canvasRecords: [], clickRecords: [] };
   let targetObserver = null;
   let refreshQueued = false;
   const $ = (tag, cls, txt) => {
@@ -110,7 +110,7 @@
 
   const tabs = $('div', 'ni-tabs');
   const tabButtons = {};
-  ['html', 'css', 'events', 'parent', 'canvas'].forEach(name => {
+  ['html', 'css', 'events', 'parent', 'click', 'canvas'].forEach(name => {
     const b = $('button', '', name.toUpperCase());
     b.addEventListener('click', () => { state.tab = name; render(); });
     tabs.appendChild(b);
@@ -287,7 +287,26 @@
     if (state.tab === 'css') return computedCSS(state.target);
     if (state.tab === 'events') return eventInfo(state.target);
     if (state.tab === 'canvas') return canvasInfo();
+    if (state.tab === 'click') return clickInfo();
     return parentInfo(state.target);
+  }
+
+  function clickInfo() {
+    return state.clickRecords.length
+      ? state.clickRecords.slice().reverse().map((r, i) => [
+          '#' + (state.clickRecords.length - i),
+          'time: ' + r.time,
+          'event: ' + r.event + ' · pointer: ' + r.pointerType + ' · button: ' + r.button,
+          'tag: ' + r.tag,
+          'selector: ' + r.selector,
+          'screen X/Y: ' + r.screenX + ', ' + r.screenY,
+          'element rect: left ' + r.left + ', top ' + r.top + ', width ' + r.width + ', height ' + r.height,
+          'text: ' + r.text,
+          'image src: ' + r.src,
+          'image alt: ' + r.alt,
+          'parent: ' + r.parent
+        ].join('\\n')).join('\\n\\n--------------------\\n\\n')
+      : 'ยังไม่มีข้อมูลคลิก DOM\\n\\nคลิกไอคอนยาแดงหรือยาฟ้า แล้วข้อมูล TAG, Selector, พิกัดหน้าจอ, ขนาดและ Parent จะแสดงที่นี่';
   }
 
   function canvasInfo() {
@@ -333,6 +352,33 @@
     if (panel.contains(e.target)) return;
     const target = e.target instanceof Element ? e.target : null;
     const canvas = target && (target instanceof HTMLCanvasElement ? target : target.closest('canvas'));
+    if (!canvas && target) {
+      const r = target.getBoundingClientRect();
+      const img = target instanceof HTMLImageElement ? target : target.querySelector('img');
+      const parent = target.parentElement;
+      state.clickRecords.push({
+        time: new Date().toLocaleTimeString(),
+        event: 'pointerdown',
+        pointerType: e.pointerType || 'unknown',
+        button: e.button,
+        tag: target.tagName.toLowerCase(),
+        selector: safeSelector(target),
+        screenX: Math.round(e.clientX),
+        screenY: Math.round(e.clientY),
+        left: Math.round(r.left),
+        top: Math.round(r.top),
+        width: Math.round(r.width),
+        height: Math.round(r.height),
+        text: (target.innerText || target.textContent || '').trim().slice(0, 100) || '—',
+        src: img ? (img.getAttribute('src') || '—') : '—',
+        alt: img ? (img.getAttribute('alt') || '—') : '—',
+        parent: parent ? safeSelector(parent) : '—'
+      });
+      if (state.clickRecords.length > 20) state.clickRecords.shift();
+      state.tab = 'click';
+      selectTarget(target, true);
+      pin.textContent = 'Unpin';
+    }
     if (canvas) {
       // คลิกบนเกม Canvas ให้เลือก Canvas และเปิดแท็บบันทึกพิกัดทันที
       state.tab = 'canvas';
@@ -491,7 +537,7 @@
   head.addEventListener('pointercancel', () => { drag.active = false; });
 
   render();
-  console.info('[NightCamp Inspector] Phase 3A loaded after map readiness. Hover to inspect; canvas clicks show coordinates.');
+  console.info('[NightCamp Inspector] Phase 3A v0.5.0 loaded after map readiness. DOM clicks show selector and screen coordinates; canvas clicks show canvas coordinates.');
   }
 
   waitForGameReady();
