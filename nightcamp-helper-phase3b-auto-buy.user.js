@@ -76,7 +76,7 @@
     if (byImage) return byImage;
     return cards.find(card => {
       const name = card.querySelector('.m')?.textContent || '';
-      return name.trim().split(/\\s+/)[0] === label;
+      return name.trim().split(/\s+/)[0] === label;
     }) || null;
   };
   const cartCount = (card) => {
