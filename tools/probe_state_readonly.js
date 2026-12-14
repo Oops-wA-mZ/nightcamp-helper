@@ -182,9 +182,40 @@
     } : '[window.__ncOnline unavailable]'
   };
 
+  const reportText = JSON.stringify(report, null, 2);
+
   console.log('NightCamp Read-only State Probe — report below');
   console.log(report);
-  console.log('Tip: expand game.player, game.input, game.world and ncTopLevel in the Console. ' +
-    'If a field says Getter/Setter not executed, do not force-read it; send that note with the report.');
+  console.log('JSON report is also being copied to Clipboard...');
+
+  // Copy automatically; use a temporary textarea as a fallback when Clipboard API is blocked.
+  (async () => {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(reportText);
+        console.info('✅ Probe report copied to Clipboard. Paste it into probe-result.txt on GitHub.');
+        return;
+      }
+      throw new Error('Clipboard API unavailable');
+    } catch (clipboardError) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = reportText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        textarea.remove();
+        if (!copied) throw new Error('execCommand copy returned false');
+        console.info('✅ Probe report copied using fallback. Paste it into probe-result.txt on GitHub.');
+      } catch (fallbackError) {
+        console.warn('⚠️ Automatic copy was blocked. Use the report object above, right-click it and choose Copy object.');
+        console.warn('Clipboard error:', String(clipboardError), 'Fallback error:', String(fallbackError));
+      }
+    }
+  })();
+
   return report;
 })();
