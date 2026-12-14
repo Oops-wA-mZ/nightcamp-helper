@@ -13,9 +13,48 @@
 
   const ROOT_ID = 'nc-live-inspector';
   const KEY = '__ncLiveInspectorBoot';
+
+  // HUD ทั้งหมดทำงานเฉพาะเอกสารหลัก ไม่สร้างซ้ำใน iframe
+  if (window.self !== window.top) return;
   if (window[KEY] || document.getElementById(ROOT_ID)) return;
   window[KEY] = true;
 
+  // รอจนเข้าแมพและการเชื่อมต่อเกมพร้อมต่อเนื่อง ก่อนสร้าง Inspector
+  function waitForGameReady() {
+    let stableReadyCount = 0;
+    const REQUIRED_STABLE_CHECKS = 3;
+    const CHECK_INTERVAL_MS = 500;
+
+    function check() {
+      const g = window.__nc && window.__nc.game;
+      const p = g && g.player;
+      const canvas = document.querySelector('canvas#view');
+      const online = window.__ncOnline;
+      const socket = online && online.O && online.O.socket;
+      const rect = canvas && canvas.getBoundingClientRect();
+      const ready = !!(
+        document.body && g && p &&
+        g.mapId !== undefined &&
+        Number.isFinite(p.x) && Number.isFinite(p.y) &&
+        canvas && canvas.isConnected &&
+        canvas.width > 0 && canvas.height > 0 &&
+        rect && rect.width > 0 && rect.height > 0 &&
+        online && online.ready === true &&
+        online.O && online.O.status === 'online' &&
+        socket && socket.open === true
+      );
+
+      stableReadyCount = ready ? stableReadyCount + 1 : 0;
+      if (stableReadyCount >= REQUIRED_STABLE_CHECKS) {
+        initializeInspector();
+        return;
+      }
+      window.setTimeout(check, CHECK_INTERVAL_MS);
+    }
+    check();
+  }
+
+  function initializeInspector() {
   const state = { enabled: true, pinned: false, target: null, tab: 'html', canvasRecords: [] };
   let targetObserver = null;
   let refreshQueued = false;
@@ -294,6 +333,12 @@
     if (panel.contains(e.target)) return;
     const target = e.target instanceof Element ? e.target : null;
     const canvas = target && (target instanceof HTMLCanvasElement ? target : target.closest('canvas'));
+    if (canvas) {
+      // คลิกบนเกม Canvas ให้เลือก Canvas และเปิดแท็บบันทึกพิกัดทันที
+      state.tab = 'canvas';
+      selectTarget(canvas, true);
+      pin.textContent = 'Unpin';
+    }
     const point = canvas ? canvasPoint(canvas, e.clientX, e.clientY) : null;
     const before = canvas ? sampleCanvas(canvas, point.canvasX, point.canvasY) : { data: null, note: 'event target is not inside a canvas' };
     const record = {
@@ -446,5 +491,8 @@
   head.addEventListener('pointercancel', () => { drag.active = false; });
 
   render();
-  console.info('[NightCamp Inspector] Phase 3A loaded. Hover to inspect; click game element to pin.');
+  console.info('[NightCamp Inspector] Phase 3A loaded after map readiness. Hover to inspect; canvas clicks show coordinates.');
+  }
+
+  waitForGameReady();
 })();
