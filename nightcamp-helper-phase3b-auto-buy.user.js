@@ -65,12 +65,19 @@
     const on = window.__ncOnline, O = on && on.O;
     return !!(on && on.ready === true && O && O.status === 'online' && O.socket && O.socket.open === true);
   };
-  const itemCard = (src) => {
-    const img = Array.from(document.querySelectorAll('#sq img')).find(n => {
-      const s = n.getAttribute('src') || '';
-      return s === src || s.endsWith('/' + src);
-    });
-    return img && img.closest('.it');
+  const itemCard = (src, label) => {
+    const cards = Array.from(document.querySelectorAll('#sq .it'));
+    // Prefer the exact small-potion image; use the visible item name as a safe fallback.
+    const byImage = cards.find(card => Array.from(card.querySelectorAll('img')).some(img => {
+      const raw = img.getAttribute('src') || '';
+      const clean = raw.split('?')[0].split('#')[0];
+      return clean === src || clean.endsWith('/' + src);
+    }));
+    if (byImage) return byImage;
+    return cards.find(card => {
+      const name = card.querySelector('.m')?.textContent || '';
+      return name.trim().split(/\\s+/)[0] === label;
+    }) || null;
   };
   const cartCount = (card) => {
     const b = card && card.querySelector('button.ghost.bt');
@@ -86,25 +93,40 @@
   };
   const waitForCards = async () => {
     for (let i = 0; i < 40; i++) {
-      const r = itemCard('assets/ic_potion.png');
-      const b = itemCard('assets/ic_sppotion.png');
+      const r = itemCard('assets/ic_potion.png', 'ยาแดงเล็ก');
+      const b = itemCard('assets/ic_sppotion.png', 'ยาฟ้าเล็ก');
       if (r && b) return { red: r, blue: b };
       await wait(200);
     }
     return null;
   };
-  const addToCart = async (card, quantity) => {
-    const button = card.querySelector('button.ghost.bt');
-    if (!button) throw new Error('ไม่พบปุ่มใส่ตะกร้าของไอเทม');
+  const addToCart = async (kind, quantity) => {
+    const findCard = () => kind === 'red'
+      ? itemCard('assets/ic_potion.png', 'ยาแดงเล็ก')
+      : itemCard('assets/ic_sppotion.png', 'ยาฟ้าเล็ก');
+    let card = findCard();
     let current = cartCount(card);
-    if (current === null) throw new Error('อ่านจำนวนในตะกร้าไม่ได้');
+    if (current === null) throw new Error('อ่านจำนวนในตะกร้าไม่ได้: ' + kind);
     if (current > quantity) throw new Error('ในตะกร้ามี ' + current + ' ชิ้น มากกว่าที่ต้องซื้อ ' + quantity + ' ชิ้น กรุณาจัดการตะกร้าก่อน');
     for (let i = current; i < quantity; i++) {
-      const liveButton = card.querySelector('button.ghost.bt');
-      if (!liveButton) throw new Error('ปุ่มใส่ตะกร้าหายไประหว่างทำงาน');
+      card = findCard();
+      const liveButton = card && card.querySelector('button.ghost.bt');
+      if (!liveButton) throw new Error('ไม่พบปุ่มใส่ตะกร้าของ ' + (kind === 'red' ? 'ยาแดงเล็ก' : 'ยาฟ้าเล็ก'));
       liveButton.click();
-      await wait(140);
+      // Wait for the game's own cart counter to confirm this click before continuing.
+      let confirmed = false;
+      for (let attempt = 0; attempt < 20; attempt++) {
+        await wait(50);
+        card = findCard();
+        const observed = cartCount(card);
+        if (observed === i + 1) { confirmed = true; break; }
+        if (observed !== null && observed > i + 1) {
+          throw new Error('จำนวนในตะกร้าเพิ่มเกินที่คาดไว้: ' + observed);
+        }
+      }
+      if (!confirmed) throw new Error('เกมไม่ยืนยันการเพิ่ม ' + (kind === 'red' ? 'ยาแดงเล็ก' : 'ยาฟ้าเล็ก') + ' ครั้งที่ ' + (i + 1));
     }
+    card = findCard();
     current = cartCount(card);
     if (current !== quantity) throw new Error('จำนวนในตะกร้าไม่ตรง (ต้องการ ' + quantity + ', พบ ' + current + ')');
   };
@@ -140,11 +162,11 @@
         ![cards.red, cards.blue].includes(b.closest('.it')));
       if (otherCart) throw new Error('พบสินค้าอื่นค้างในตะกร้า กรุณาเคลียร์ตะกร้าก่อน');
 
-      if (needRed) await addToCart(cards.red, needRed);
-      if (needBlue) await addToCart(cards.blue, needBlue);
+      if (needRed) await addToCart('red', needRed);
+      if (needBlue) await addToCart('blue', needBlue);
 
-      const redNow = cartCount(cards.red);
-      const blueNow = cartCount(cards.blue);
+      const redNow = cartCount(itemCard('assets/ic_potion.png', 'ยาแดงเล็ก'));
+      const blueNow = cartCount(itemCard('assets/ic_sppotion.png', 'ยาฟ้าเล็ก'));
       if (redNow !== needRed || blueNow !== needBlue) {
         throw new Error('ตรวจจำนวนในตะกร้าไม่ผ่าน จึงไม่กดยืนยันซื้อ');
       }
