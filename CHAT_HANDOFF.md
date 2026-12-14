@@ -375,3 +375,36 @@ Preserve v0.3.6 as the current baseline. Continue live testing for:
 
 Do not modify Phase 3B or connect Auto Buy to Navigation without the user's approval. Never hard-code NPC coordinates; always resolve live target positions.
 
+## 16. Latest verified handoff — 2026-12-15 (Thailand, UTC+7)
+
+This section supersedes earlier Phase 3E progress notes where they conflict.
+
+### Phase 3D baseline
+- Keep Phase 3D v0.3.6 on `feature/phase3d-navigation-engine` as the current live-tested baseline.
+- User confirmed automatic stuck recovery: when the character hits an obstacle, it reorients/replans and continues walking.
+- Do not change the working navigation behavior without a specific reason and a focused test.
+- Preserve the user's explicit requirement: a blocked route should trigger route adjustment and continued navigation, not terminate the bot. Explicit STOP and genuine safety/availability conditions remain valid stops.
+
+### Phase 3E — navigate to and interact with shop NPC
+- Current target: ลุงโกโก้ (shop NPC), dynamically found through the live NPC data; never hard-code coordinates.
+- User confirmed ลุงโกโก้ appears in the Phase 3D target selector.
+- User selected ลุงโกโก้, started navigation, and confirmed the character arrived ("ถึง").
+- User manually clicked ลุงโกโก้ and confirmed the shop UI opens ("ร้านเปิด"). This proves manual interaction works, but does NOT prove automated interaction works.
+- Next subtask is to identify the game's actual click/interaction mechanism so the helper can open the shop after reaching the NPC.
+
+### Shop interaction diagnostic — current state
+- A Console diagnostic was run to observe pointer events and before/after snapshots around the user's manual click on ลุงโกโก้.
+- The diagnostic stored its result at `window.__ncShopProbe` and logged `SHOP PROBE RESULT`.
+- User pasted only Chrome DevTools' collapsed object summary. It showed four events, several changed object groups (including `game.world.ground.__glE.b`, `game.world.ground.__glE.used`, `game.world.groundDay.__glE.b`, `game.world.groundDay.__glE.used`, and `game.saveT`), and `visibleUI: []`.
+- That abbreviated summary is insufficient to identify the exact interaction action or shop-open state. `visibleUI: []` only means the diagnostic's generic DOM selectors did not find a matching visible UI element; the game UI may be rendered on canvas or use different DOM structure.
+- The assistant supplied a follow-up Console snippet that serializes `window.__ncShopProbe` with `JSON.stringify(..., null, 2)` and copies the complete JSON using a textarea + `document.execCommand('copy')` fallback.
+- The user has NOT yet provided the complete JSON. Do not infer the interaction mechanism from the collapsed summary.
+
+### Immediate next step
+When the user returns, ask them to paste the complete JSON output from the serialization snippet (they can run the original Shop Probe first if `window.__ncShopProbe` is missing, then run the serializer). Inspect the full `events`, `changed`, `before`, and `after` data before proposing any interaction implementation. If the JSON is too large or copy fails, provide one focused diagnostic to extract the relevant event and state fields automatically; do not make them expand many nested objects manually.
+
+### User workflow and communication
+- User was sleepy and explicitly ended work for today. Do not continue asking for tests now; resume only when they return.
+- Work incrementally, one simple action at a time. Avoid making the user manually expand many nested Console objects. Prefer automatic extraction and clipboard copy.
+- Do not claim automated shop opening is implemented or tested.
+- Phase 3B remains protected and must not be modified.
