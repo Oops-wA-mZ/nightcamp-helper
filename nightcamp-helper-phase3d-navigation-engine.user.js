@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Helper - Phase 3D Navigation Engine
 // @namespace    nightcamp-helper
-// @version      0.3.1
+// @version      0.3.2
 // @description  ระบบนำทาง NPC ด้วย A* บน collision grid และควบคุมผ่าน WASD KeyboardEvent
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -24,6 +24,7 @@
   const PLAN_BATCH = 700;
   const MAX_EXPANSIONS = 30000;
   const WAYPOINT_REACHED = 8;
+  const LOOKAHEAD_NODES = 12;
   const TARGET_REPLAN_DISTANCE = 30;
   const providers = new Map();
   let candidates = [];
@@ -450,6 +451,21 @@
     planTimer = setTimeout(batch, 0);
   }
 
+  function segmentClear(world, x1, y1, x2, y2, radius, cell) {
+    const distance = Math.hypot(x2 - x1, y2 - y1);
+    const step = Math.max(1, cell * 0.5);
+    const samples = Math.max(1, Math.ceil(distance / step));
+    for (let i = 1; i <= samples; i++) {
+      const t = i / samples;
+      const x = x1 + (x2 - x1) * t;
+      const y = y1 + (y2 - y1) * t;
+      try {
+        if (!world.fits(x, y, radius)) return false;
+      } catch (_) { return false; }
+    }
+    return true;
+  }
+
   function frame() {
     if (!active) return;
     const game = gameNow();
@@ -488,6 +504,22 @@
     if (!waypoint) {
       requestPathPlan(game, player, target);
       return;
+    }
+
+    // เลือก waypoint ที่ไกลที่สุดในระยะ lookahead ซึ่งลากเส้นตรงไปถึงได้โดย fits() ตลอดแนว
+    const world = game.world;
+    const cell = Number(world && world.CELL);
+    const radius = Number(player.r);
+    if (world && typeof world.fits === 'function' && cell > 0 && Number.isFinite(radius)) {
+      const maxIndex = Math.min(currentPath.length - 1, pathIndex + LOOKAHEAD_NODES);
+      for (let i = maxIndex; i > pathIndex; i--) {
+        const candidate = currentPath[i];
+        if (segmentClear(world, player.x, player.y, candidate.x, candidate.y, radius, cell)) {
+          waypoint = candidate;
+          pathIndex = i;
+          break;
+        }
+      }
     }
 
     const mx = Math.sign(waypoint.x - player.x);
@@ -579,5 +611,5 @@
     if (panel.style.display !== 'none') scanNpcTargets();
   }, REFRESH_MS);
   setInterval(renderInfo, 250);
-  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.1 loaded. A* uses world.fits() and player.r; movement test remains limited to 3s.');
+  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.2 loaded. A* uses world.fits() and player.r with collision-checked lookahead steering; movement test remains limited to 3s.');
 })();
