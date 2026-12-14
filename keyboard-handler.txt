@@ -1,0 +1,156 @@
+addEventListener('keydown', (e) => {
+    if (editing(e.target) && e.code !== 'Escape') return;
+    if (e.target?.matches?.('.hud-open') && (e.code === 'Space' || e.code === 'Enter')) return;
+    if (MOVE[e.code] || e.code === 'Space') e.preventDefault();
+    held.add(e.code);
+    if (e.repeat) return;
+    const I = game.input;
+    // Tab: the skill bar's other page (the owner's pick of 22 Nov 2026; every letter was taken, and the key left of 1
+    // changes the language on a Thai keyboard). Not at the front door, not while a dialog holds the keys (its Tab ring:
+    // js/online/update.js, js/online/checkin.js), and not in a guild war, where Tab is the scoreboard's (js/gwar_ui.js):
+    // the bar's own button turns the page there. (e.defaultPrevented says nothing here: season 2's layer takes every
+    // Tab's default away first, tools/proto/proto_s2_native.js.)
+    if (e.code === 'Tab' && NC.Bar && game.player && game.world && !e.ctrlKey && !e.altKey && !e.metaKey && !tabBusy()) { e.preventDefault(); NC.Bar.flip(); }
+    // the eight skill keys: input[<key>] as always, and with the bar's page 2 on screen the slot this press stands for
+    // (input.slot[<key>] = '2:<key>', js/skilltree.js NC.Bar). A press with no slot named is page 1's own, so whatever sets
+    // input[<key>] itself (the quest's AUTO) and whatever clears it (a stun, a duel's lock) works as before; js/entities.js casts
+    const slot = (k) => { I[k] = true; if (NC.Bar && NC.Bar.page()) (I.slot || (I.slot = {}))[k] = NC.Bar.slot(k); };
+    if (e.code === 'KeyQ') slot('q');
+    if (e.code === 'KeyE') slot('e');
+    if (e.code === 'KeyR') slot('r');
+    if (e.code === 'KeyF') slot('f');
+    if (e.code === 'Digit1') I.potion = true;
+    if (e.code === 'Digit2') I.sppotion = true;
+    if (e.code === 'Digit9') I.quick3 = true; // (quick slots 3 / 4, js/quickslots.js: 1 2 the bottles, 3-6 the skills, 7 8 the arts)
+    if (e.code === 'Digit0') I.quick4 = true;
+    if (/^Digit[3-6]$/.test(e.code)) slot(e.code[5]); // skill slots 3-6 (skilltree.js)
+    if (e.code === 'KeyJ' || e.code === 'Space') I.attackTap = true;
+    if (e.code === 'KeyM') game.paused = NC.HUD.panel('bigmap');
+    if (e.code === 'KeyI') game.paused = NC.HUD.panel('bag');
+    if (e.code === 'KeyC') game.paused = NC.HUD.panel('status');
+    if (e.code === 'KeyK') game.paused = NC.HUD.panel('skills');
+    if (e.code === 'Escape') game.paused = NC.HUD.panel('pause');
+  });
+  addEventListener('keyup', (e) => held.delete(e.code));
+  addEventListener('blur', () => { held.clear(); game.mouse.down = false; });
+  addEventListener('focusin', (e) => { if (editing(e.target)) { held.clear(); game.mouse.down = false; } });
+  cv.addEventListener('mousemove', (e) => {
+    game.mouse.cssX = e.clientX; game.mouse.cssY = e.clientY;
+    game.mouse.sx = e.clientX * cv.width / innerWidth; game.mouse.sy = e.clientY * cv.height / innerHeight; game.mouse.active = true;
+  });
+  cv.addEventListener('mousedown', (e) => { if (e.button === 0) game.mouse.down = true; });
+  addEventListener('mouseup', (e) => { if (e.button === 0) game.mouse.down = false; });
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.querySelectorAll('[data-panel]').forEach((b) =>
+    b.addEventListener('click', () => { game.paused = NC.HUD.panel(b.dataset.panel); })
+  );
+  document.querySelectorAll('[data-close]').forEach((b) =>
+    b.addEventListener('click', () => { NC.HUD.panel(b.dataset.close, false); game.paused = false; })
+  );
+
+  function readInput() {
+    const I = game.input;
+    let mx = 0, my = 0;
+    for (const k of held) if (MOVE[k]) { mx += MOVE[k][0]; my += MOVE[k][1]; }
+    I.mx = Math.sign(mx); I.my = Math.sign(my);
+    I.attack = held.has('KeyJ') || held.has('Space') || I.attackTap;
+    I.attackTap = false;
+  }
+
+  // ---------------- update ----------------
+  function update(dt) {
+    const I = game.input, world = game.world, p = game.player;
+    readInput();
+    game.time += dt;
+    game.minutes += dt * 0.5 * (NC.clockRate ? NC.clockRate(game) : 1); // one game minute every two seconds (daytime runs faster: js/daynight.js)
+    game.mouse.wx = game.cam.x + game.mouse.sx / game.scale;
+    game.mouse.wy = game.cam.y + game.mouse.sy / game.scale;
+
+    const online = NC.Online && NC.Online.active;
+    if (online) {
+      NC.Online.update(game, dt);
+    } else {
+    NC.updatePlayer(game, dt);
+    NC.updateHeroAnim(game, dt);
+    if (NC.Party) NC.Party.update(game, dt); // the party's AI friends (party.js)
+    I.q = I.e = I.r = I.f = I.potion = I.sppotion = I.quick3 = I.quick4 = I.potionRed = I.potionBlue = false; // (potionRed / potionBlue: AUTO's colours, js/autofarm.js)
+    I[3] = I[4] = I[5] = I[6] = false;
+    I.slot = null; // (the slots this frame's presses stood for, above)
+
+    updateEnemies(dt);
+    game.enemies = game.enemies.filter((e) => !e.dead);
+    // enemies keep a little distance from each other
+    const E = game.enemies;
+    if (NC.Perf && NC.Perf.mobs) spaceOut(E);
+    else for (let i = 0; i < E.length; i++)
+      for (let j = i + 1; j < E.length; j++) {
+        const a = E[i], b = E[j], d = NC.dist(a.x, a.y, b.x, b.y), m = a.r + b.r + 6;
+        if (d > 0 && d < m) {
+          const push = (m - d) / 2, ux = (b.x - a.x) / d, uy = (b.y - a.y) / d;
+          NC.tryMove(world, a, -ux * push, -uy * push); NC.tryMove(world, b, ux * push, uy * push);
+        }
+      }
+    for (const r of game.respawns) {
+      r.t -= dt;
+      if (r.t <= 0 && NC.dist(r.x, r.y, p.x, p.y) > 700) {
+        r.done = true;
+        const e = NC.makeEnemy(r.type, r.x, r.y, NC.spawnLevel(world, r.type, r.x, r.y));
+        game.enemies.push(e);
+        FX.puff(r.x, r.y - 20, 5, { speed: 60, color: '90,80,120' });
+      }
+    }
+    game.respawns = game.respawns.filter((r) => !r.done);
+    }
+    // the monster under the mouse (its name, level and HP show; the target frame follows it)
+    game.hover = null;
+    if (game.mouse.active) {
+      let best = 1e9;
+      for (const e of game.enemies) {
+        const dx = game.mouse.wx - e.x, dy = game.mouse.wy - (e.y - 60);
+        if (Math.abs(dx) < 60 && dy > -110 && dy < 80 && Math.abs(dx) + Math.abs(dy) < best) { best = Math.abs(dx) + Math.abs(dy); game.hover = e; }
+      }
+    }
+    if (game.target && (game.target.dead || game.time - game.targetT > 8)) game.target = null;
+    if (!online) NC.updateLoot(game, dt);
+    if (!online && (game.saveT += dt) > 10) { game.saveT = 0; NC.saveGame(game); }
+
+    // portals: stand in one for a moment to jump to the other
+    // (not while the farm's AUTO drives the hero: a knock-back, a flight or a step round a rock that ends in a warp took him
+    // to the next floor or out of a dungeon and AUTO stopped, "เปลี่ยนแมพ", Feedback 05 F16, 23 Nov 2026. The warp waits as
+    // a used one does, cool, until he steps out of it: AUTO's own walks keep out of warps, js/autofarm.js nearWarp)
+    const autoHolds = !!(NC.Auto && NC.Auto.on);
+    for (const [i, pt] of game.portals.entries()) {
+      const inside = p.dead <= 0 && ((p.x - pt.x) / 70) ** 2 + ((p.y - pt.y) / 42) ** 2 < 1;
+      if (inside && autoHolds) pt.cool = true;
+      pt.charge = inside && !pt.cool ? pt.charge + dt : 0;
+      if (!inside) pt.cool = false;
+      if (pt.charge > 0.55) {
+        if (online) { pt.charge = 0; pt.cool = true; NC.Online.warp(pt.id || `local-${i}`); continue; }
+        // a warp at the map edge: load the next map (maps.js)
+        if (pt.to) { pt.charge = 0; FX.ring(p.x, p.y, 20, 180, '140,230,255', 0.5); NC.Maps.go(game, pt.to, pt.at); break; }
+        const to = game.portals[pt.link !== undefined ? pt.link : (i + 1) % game.portals.length];
+        to.cool = true; pt.charge = 0;
+        FX.ring(p.x, p.y, 20, 180, '140,230,255', 0.5);
+        p.x = to.x; p.y = to.y; p.vx = p.vy = 0;
+        game.cam.x = p.x - game.vw / 2; game.cam.y = p.y - 60 - game.vh / 2;
+        FX.ring(p.x, p.y, 20, 200, '255,220,120', 0.6);
+        FX.stars(p.x, p.y - 50, 12, '255,230,140', { speed: 260 });
+      }
+      if (Math.random() < dt * 10) FX.add({ type: 'ember', x: pt.x + NC.rand(-60, 60), y: pt.y + NC.rand(-20, 20), vx: 0, vy: NC.rand(-90, -50), life: NC.rand(0.6, 1.1) });
+    }
+
+    // ambient: falling leaves, torch embers, fireflies
+    if (Math.random() < dt * 2.2 && !(world.camp && NC.CampWinter)) // (the camp in winter: snow instead, js/campwinter.js)
+      FX.add({ type: 'leaf', x: game.cam.x + Math.random() * game.vw, y: game.cam.y - 20, vx: NC.rand(10, 50), vy: NC.rand(50, 90), life: 12,
+        rot: NC.rand(0, TAU), spin: NC.rand(-2, 2), ph: NC.rand(0, 6), color: NC.pick(['#d6ebc0', '#b6d99a', '#eef6de', '#9fca86']),
+        update(l, d) { l.x += Math.sin(l.t * 1.7 + l.ph) * 30 * d; } });
+    for (const L of world.lights)
+      if (L.owner.name === 'torch' && Math.random() < dt * 7 && Math.abs(L.x - p.x) < game.vw && Math.abs(L.y - p.y) < game.vh)
+        FX.add({ type: 'ember', x: L.x + NC.rand(-8, 8), y: L.y + 10, vx: NC.rand(-12, 12), vy: NC.rand(-80, -40), life: NC.rand(0.5, 0.9) });
+    while (game.flies.length < 26)
+      game.flies.push({ x: p.x + NC.rand(-1100, 1100), y: p.y + NC.rand(-650, 650), ph: NC.rand(0, 9), s: NC.rand(0.5, 1.2) });
+    for (const f of game.flies) {
+      f.x += Math.sin(game.time * 0.7 * f.s + f.ph) * 22 * dt; f.y += Math.cos(game.time * 0.5 * f.s + f.ph * 2) * 16 * dt;
+      if (Math.abs(f.x - p.x) > 1300) f.x = p.x + NC.rand(-1100, 1100);
+      if (Math.abs(f.y - p.y) > 800) f.y = p.y + NC.rand(-650, 650);
+    }
