@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         NightCamp Helper - Phase 3D Navigation Engine
 // @namespace    nightcamp-helper
-// @version      0.1.0
-// @description  ระบบนำทางกลางแบบทดลอง ใช้เป้าหมายพิกัดสด และทดสอบ movement input อย่างปลอดภัย
+// @version      0.2.0
+// @description  ระบบนำทางกลางแบบทดลอง ส่ง WASD KeyboardEvent ให้ game held-set
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
 // @grant        none
@@ -86,7 +86,7 @@
   body.appendChild(actions);
 
   const note = $('div', 'color:#9eabc0;font-size:11px;',
-    'โหมดทดลอง: เดินเป็นเส้นตรง ยังไม่มีระบบหลบสิ่งกีดขวาง / A*. กด STOP ได้ทันที');
+    'โหมดทดลอง: ควบคุมผ่าน WASD KeyboardEvent ตามเป้าหมายสด ยังไม่มีระบบหลบสิ่งกีดขวาง / A*. กด STOP เพื่อปล่อยปุ่มทันที');
   body.appendChild(note);
   document.documentElement.appendChild(panel);
 
@@ -204,9 +204,46 @@
     resolve: resolveNpcTarget
   });
 
+  const movementKeys = new Set();
+
+  function sendKey(code, down) {
+    const key = code === 'KeyW' ? 'w' : code === 'KeyA' ? 'a' : code === 'KeyS' ? 's' : 'd';
+    window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', {
+      key, code, bubbles: true, cancelable: true
+    }));
+  }
+
+  function setMovementVector(mx, my) {
+    const wanted = new Set();
+    if (my < 0) wanted.add('KeyW');
+    if (my > 0) wanted.add('KeyS');
+    if (mx < 0) wanted.add('KeyA');
+    if (mx > 0) wanted.add('KeyD');
+    for (const code of movementKeys) {
+      if (!wanted.has(code)) {
+        sendKey(code, false);
+        movementKeys.delete(code);
+      }
+    }
+    for (const code of wanted) {
+      if (!movementKeys.has(code)) {
+        sendKey(code, true);
+        movementKeys.add(code);
+      }
+    }
+  }
+
+  function releaseMovementKeys() {
+    for (const code of Array.from(movementKeys)) {
+      sendKey(code, false);
+      movementKeys.delete(code);
+    }
+  }
+
   function stop(reason) {
     if (rafId) cancelAnimationFrame(rafId);
     rafId = 0;
+    releaseMovementKeys();
     const game = gameNow();
     const input = game && game.input;
     if (input && typeof input === 'object') {
@@ -239,14 +276,9 @@
     if (!Number.isFinite(distance)) return stop('หยุดอัตโนมัติ: พิกัดไม่ถูกต้อง');
     if (distance <= ARRIVE_DISTANCE) return stop('ถึงระยะเป้าหมายแล้ว');
 
-    const mx = dx / distance;
-    const my = dy / distance;
-    try {
-      input.mx = mx;
-      input.my = my;
-    } catch (_) {
-      return stop('เขียนค่า game.input ไม่สำเร็จ');
-    }
+    const mx = Math.sign(dx);
+    const my = Math.sign(dy);
+    setMovementVector(mx, my);
     lastVector = { x: mx, y: my };
     renderInfo();
     rafId = requestAnimationFrame(frame);
@@ -331,5 +363,5 @@
     if (panel.style.display !== 'none') scanNpcTargets();
   }, REFRESH_MS);
   setInterval(renderInfo, 250);
-  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.1.0 loaded. Experimental movement test is time-limited to 1.2s.');
+  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.2.0 loaded. Movement uses synthetic WASD key events; test is time-limited to 1.2s.');
 })();
