@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Live Inspector - Phase 3A
 // @namespace    nightcamp-helper
-// @version      0.3.0
+// @version      0.4.0
 // @description  Live DOM inspector overlay for NightCamp (separate from Phase 2)
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
