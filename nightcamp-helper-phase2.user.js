@@ -388,6 +388,7 @@
     const g = getG();
     if (!g || !g.player) {
       rows.conn.textContent = 'รอเกมโหลด...';
+      if (botActive) stopBot('Watchdog ตรวจไม่พบ game/player', true);
       return;
     }
     const p = g.player;
