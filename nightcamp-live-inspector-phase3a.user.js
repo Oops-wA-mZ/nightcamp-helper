@@ -105,7 +105,8 @@
   const copyHtml = $('button', '', 'Copy HTML');
   const copySelector = $('button', '', 'Copy Selector');
   const copyCss = $('button', '', 'Copy CSS');
-  toolbar.append(copyHtml, copySelector, copyCss);
+  const copyClickData = $('button', '', 'Copy Click Data');
+  toolbar.append(copyHtml, copySelector, copyCss, copyClickData);
   panel.appendChild(toolbar);
 
   const tabs = $('div', 'ni-tabs');
@@ -474,6 +475,7 @@
   copyHtml.addEventListener('click', () => state.target && copyText(sanitizedHTML(state.target)));
   copySelector.addEventListener('click', () => state.target && copyText(safeSelector(state.target)));
   copyCss.addEventListener('click', () => state.target && copyText(computedCSS(state.target)));
+  copyClickData.addEventListener('click', () => copyText(state.tab === 'canvas' ? canvasInfo() : clickInfo()));
   mode.addEventListener('click', () => {
     state.enabled = !state.enabled;
     mode.textContent = 'Hover: ' + (state.enabled ? 'ON' : 'OFF');
