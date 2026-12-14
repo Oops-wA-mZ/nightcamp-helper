@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Live Inspector - Phase 3A
 // @namespace    nightcamp-helper
-// @version      0.2.1
+// @version      0.3.0
 // @description  Live DOM inspector overlay for NightCamp (separate from Phase 2)
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -28,7 +28,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #${ROOT_ID}{position:fixed;z-index:2147483646;top:12px;right:12px;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:#151821;color:#e8edf5;border:1px solid #394253;border-radius:10px;box-shadow:0 12px 38px #0009;font:12px/1.45 system-ui,Segoe UI,sans-serif;user-select:text}
+    #${ROOT_ID}{position:fixed;z-index:2147483646;top:12px;left:12px;right:auto;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:#151821;color:#e8edf5;border:1px solid #394253;border-radius:10px;box-shadow:0 12px 38px #0009;font:12px/1.45 system-ui,Segoe UI,sans-serif;user-select:text}
     #${ROOT_ID} *{box-sizing:border-box}
     #${ROOT_ID} .ni-head{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#222a38;border-radius:10px 10px 0 0;cursor:move;user-select:none}
     #${ROOT_ID} .ni-title{font-weight:700;flex:1}
@@ -51,6 +51,8 @@
 
   const panel = $('section');
   panel.id = ROOT_ID;
+  panel.style.left = '12px';
+  panel.style.top = '12px';
   const head = $('div', 'ni-head');
   const title = $('span', 'ni-title', 'NightCamp · Live Inspector');
   const mode = $('button', '', 'Hover: ON');
@@ -254,11 +256,13 @@
       ? state.canvasRecords.slice().reverse().map((r, i) => [
           '#' + (state.canvasRecords.length - i),
           'time: ' + r.time,
+          'event: ' + r.event + ' · pointer: ' + r.pointerType + ' · button: ' + r.button,
+          'target: ' + r.target,
           'canvas: ' + r.selector,
           'screen: ' + r.screenX + ', ' + r.screenY,
           'canvas px: ' + r.canvasX + ', ' + r.canvasY,
           'size: ' + r.canvasWidth + ' × ' + r.canvasHeight,
-          'pixel diff (80×80): ' + (r.diff === null ? 'unavailable' : r.diff + ' changed pixels'),
+          'pixel diff (80×80): ' + (r.diff === null ? 'pending / unavailable' : r.diff + ' changed pixels'),
           'readback: ' + r.note
         ].join('\\n')).join('\\n\\n--------------------\\n\\n')
       : 'ยังไม่มีข้อมูลคลิก Canvas\\n\\nเลือกแท็บนี้แล้วคลิกบริเวณขวดยาแดงหรือขวดยาฟ้าในเกม ระบบจะบันทึกพิกัดและเปรียบเทียบพิกเซลบริเวณที่คลิกก่อน/หลัง โดยไม่ขัดขวางคลิกของเกม';
@@ -284,45 +288,47 @@
     }
   }
 
-  let pendingCanvasClick = null;
+  // Record every pointerdown, not only click events. Some game controls consume
+  // pointer events without producing a bubbling/click event.
   document.addEventListener('pointerdown', e => {
     if (panel.contains(e.target)) return;
-    const canvas = e.target instanceof HTMLCanvasElement ? e.target : (e.target && e.target.closest ? e.target.closest('canvas') : null);
-    if (!canvas) { pendingCanvasClick = null; return; }
-    const point = canvasPoint(canvas, e.clientX, e.clientY);
-    pendingCanvasClick = {
-      canvas, point, before: sampleCanvas(canvas, point.canvasX, point.canvasY),
+    const target = e.target instanceof Element ? e.target : null;
+    const canvas = target && (target instanceof HTMLCanvasElement ? target : target.closest('canvas'));
+    const point = canvas ? canvasPoint(canvas, e.clientX, e.clientY) : null;
+    const before = canvas ? sampleCanvas(canvas, point.canvasX, point.canvasY) : { data: null, note: 'event target is not inside a canvas' };
+    const record = {
+      time: new Date().toLocaleTimeString(),
+      event: 'pointerdown',
+      pointerType: e.pointerType || 'unknown',
+      button: e.button,
+      target: target ? safeSelector(target) : String(e.target),
+      selector: canvas ? safeSelector(canvas) : 'NO CANVAS',
       screenX: Math.round(e.clientX), screenY: Math.round(e.clientY),
-      time: new Date().toLocaleTimeString()
+      canvasX: point ? point.canvasX : null, canvasY: point ? point.canvasY : null,
+      canvasWidth: canvas ? canvas.width : null, canvasHeight: canvas ? canvas.height : null,
+      diff: null, note: before.note
     };
-  }, true);
+    state.canvasRecords.push(record);
+    if (state.canvasRecords.length > 20) state.canvasRecords.shift();
+    if (state.tab === 'canvas') render();
 
-  document.addEventListener('click', e => {
-    const pending = pendingCanvasClick;
-    if (!pending || panel.contains(e.target)) return;
-    pendingCanvasClick = null;
-    setTimeout(() => {
-      const after = sampleCanvas(pending.canvas, pending.point.canvasX, pending.point.canvasY);
-      let diff = null;
-      if (pending.before.data && after.data && pending.before.data.length === after.data.length) {
-        diff = 0;
-        for (let i = 0; i < pending.before.data.length; i += 4) {
-          if (pending.before.data[i] !== after.data[i] ||
-              pending.before.data[i + 1] !== after.data[i + 1] ||
-              pending.before.data[i + 2] !== after.data[i + 2] ||
-              pending.before.data[i + 3] !== after.data[i + 3]) diff++;
+    if (canvas) {
+      setTimeout(() => {
+        const after = sampleCanvas(canvas, point.canvasX, point.canvasY);
+        if (before.data && after.data && before.data.length === after.data.length) {
+          let diff = 0;
+          for (let i = 0; i < before.data.length; i += 4) {
+            if (before.data[i] !== after.data[i] ||
+                before.data[i + 1] !== after.data[i + 1] ||
+                before.data[i + 2] !== after.data[i + 2] ||
+                before.data[i + 3] !== after.data[i + 3]) diff++;
+          }
+          record.diff = diff;
         }
-      }
-      state.canvasRecords.push({
-        time: pending.time, selector: safeSelector(pending.canvas),
-        screenX: pending.screenX, screenY: pending.screenY,
-        canvasX: pending.point.canvasX, canvasY: pending.point.canvasY,
-        canvasWidth: pending.canvas.width, canvasHeight: pending.canvas.height,
-        diff, note: after.note
-      });
-      if (state.canvasRecords.length > 20) state.canvasRecords.shift();
-      if (state.tab === 'canvas') render();
-    }, 120);
+        record.note = after.note;
+        if (state.tab === 'canvas') render();
+      }, 150);
+    }
   }, true);
 
   function render() {
@@ -415,7 +421,13 @@
   }, true);
 
   window.addEventListener('scroll', updateHighlight, true);
-  window.addEventListener('resize', updateHighlight);
+  window.addEventListener('resize', () => {
+    const r = panel.getBoundingClientRect();
+    panel.style.left = Math.max(0, Math.min(r.left, Math.max(0, innerWidth - panel.offsetWidth))) + 'px';
+    panel.style.top = Math.max(0, Math.min(r.top, Math.max(0, innerHeight - Math.min(40, panel.offsetHeight)))) + 'px';
+    panel.style.right = 'auto';
+    updateHighlight();
+  });
   const drag = { active: false, x: 0, y: 0, left: 0, top: 0 };
   head.addEventListener('pointerdown', e => {
     if (e.target === mode || e.target === pin || e.target === minimize) return;
@@ -426,8 +438,8 @@
   });
   head.addEventListener('pointermove', e => {
     if (!drag.active) return;
-    panel.style.left = Math.max(0, Math.min(innerWidth - panel.offsetWidth, drag.left + e.clientX - drag.x)) + 'px';
-    panel.style.top = Math.max(0, Math.min(innerHeight - 40, drag.top + e.clientY - drag.y)) + 'px';
+    panel.style.left = Math.max(0, Math.min(Math.max(0, innerWidth - panel.offsetWidth), drag.left + e.clientX - drag.x)) + 'px';
+    panel.style.top = Math.max(0, Math.min(Math.max(0, innerHeight - Math.min(40, panel.offsetHeight)), drag.top + e.clientY - drag.y)) + 'px';
     panel.style.right = 'auto';
   });
   head.addEventListener('pointerup', () => { drag.active = false; });
