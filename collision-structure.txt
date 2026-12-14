@@ -1,0 +1,50 @@
+VM3756:49 W: 6200
+H: 5000
+GS: 0.5
+GW: 620
+GH: 500
+CELL: 10
+blockH: 0
+
+isSolid typeof: function
+isSolid.length: 2
+isSolid.source: isSolid(x, y) {
+        const gx = Math.floor(x / CELL), gy = Math.floor(y / CELL);
+        if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) return true;
+        return solid[gy * GW + gx] === 1;
+      }
+
+fits typeof: function
+fits.length: 3
+fits.source: fits(x, y, r) {
+        if (this.isSolid(x, y)) return false;
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4;
+          if (this.isSolid(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.6)) return false;
+        }
+        return true;
+      }
+
+solid typeof: object
+solid.constructor: Uint8Array
+solid.keys: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+solid[0] typeof: number
+solid[0] sample: 1
+
+terrainSolid typeof: object
+terrainSolid.constructor: Uint8Array
+terrainSolid.keys: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+terrainSolid[0] typeof: number
+terrainSolid[0] sample: 1
+
+solidOwn typeof: object
+solidOwn.constructor: Uint8Array
+solidOwn.keys: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+solidOwn[0] typeof: number
+solidOwn[0] sample: 0
+
+blocks typeof: object
+blocks.constructor: Array
+blocks.keys: 
+
+Player position: {"x":2675.8578643762685,"y":2902,"vx":0,"vy":0}
