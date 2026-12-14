@@ -284,3 +284,45 @@ Continue with a small, isolated steering refinement only after reviewing the cur
 - Never hard-code NPC coordinates; resolve target coordinates dynamically.
 - Keep Phase 3B unchanged.
 - Treat live gameplay results as user-confirmed evidence; syntax checks and GitHub readback alone are not runtime verification.
+
+## 14. Latest verified handoff — 2026-12-15, 04:22 Thailand (UTC+7)
+
+This section supersedes older Phase 3D version, timeout, and test-status notes above.
+
+### Phase 3D current source
+- Branch: `feature/phase3d-navigation-engine`
+- File: `nightcamp-helper-phase3d-navigation-engine.user.js`
+- Current version: **0.3.5**
+- Source:
+  https://github.com/Oops-wA-mZ/nightcamp-helper/blob/feature/phase3d-navigation-engine/nightcamp-helper-phase3d-navigation-engine.user.js
+- Direct userscript:
+  https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/feature/phase3d-navigation-engine/nightcamp-helper-phase3d-navigation-engine.user.js
+- Phase 3D update commit: `020ec4c764d9a1c9e8f889096d6b7071823a69c7`
+
+### Change in v0.3.5
+- Removed the 3-second movement timeout completely.
+- Start button now says “เดินไปยังเป้าหมาย” (walk to target), instead of “ทดสอบเดิน 3 วินาที”.
+- Navigation continues until arrival at the target distance, or until a safety stop condition occurs.
+- Immediate STOP remains available and releases held movement keys.
+- Automatic stop conditions remain: target cannot be resolved, map changes, game is paused / required game state is unavailable, invalid distance, or arrival.
+- Existing A*, collision-checked lookahead, direction hysteresis, and dynamic target resolution are retained.
+- Source was fetched back from GitHub after the update. Readback confirmed version 0.3.5, no remaining `TEST_LIMIT_MS` / 3-second timeout text, updated button and status note, and retained STOP handling.
+- This readback is source verification; it is not a JavaScript syntax check.
+
+### Latest live gameplay result — user-confirmed
+After installing/testing v0.3.5, the user reported:
+- “ดีมาก เดินยาว ๆ สวยๆ เลย”
+- This confirms the user observed long continuous movement behaving very well in live gameplay after removing the 3-second limit.
+- Record this as a successful user-confirmed continuous-navigation test.
+- Do not overstate this as exhaustive testing of every map, NPC movement pattern, or obstacle layout; further edge-case testing can follow.
+
+### Next recommended step
+Keep v0.3.5 unchanged while continuing live tests. Next useful test: try a longer route with several obstacles and confirm arrival / STOP responsiveness. Do not connect Phase 3D to Phase 3B Auto Buy until the user approves navigation reliability. Do not modify Phase 3B.
+
+### Project invariants remain
+- Never hard-code NPC coordinates; resolve live positions dynamically.
+- Keep Phase 3B unchanged.
+- STOP must remain immediate and release movement keys.
+- Preserve the reusable provider-based navigation architecture for future party-member following.
+- Distinguish source readback from actual live gameplay verification.
+
