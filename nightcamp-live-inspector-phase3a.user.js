@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Live Inspector - Phase 3A
 // @namespace    nightcamp-helper
-// @version      0.5.0
+// @version      0.6.0
 // @description  Live DOM inspector overlay for NightCamp (separate from Phase 2)
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -111,7 +111,7 @@
 
   const tabs = $('div', 'ni-tabs');
   const tabButtons = {};
-  ['html', 'css', 'events', 'parent', 'click', 'canvas'].forEach(name => {
+  ['html', 'css', 'events', 'parent', 'click', 'canvas', 'game'].forEach(name => {
     const b = $('button', '', name.toUpperCase());
     b.addEventListener('click', () => { state.tab = name; render(); });
     tabs.appendChild(b);
@@ -289,6 +289,7 @@
     if (state.tab === 'events') return eventInfo(state.target);
     if (state.tab === 'canvas') return canvasInfo();
     if (state.tab === 'click') return clickInfo();
+    if (state.tab === 'game') return gameInfo();
     return parentInfo(state.target);
   }
 
@@ -325,6 +326,89 @@
           'readback: ' + r.note
         ].join('\\n')).join('\\n\\n--------------------\\n\\n')
       : 'ยังไม่มีข้อมูลคลิก Canvas\\n\\nเลือกแท็บนี้แล้วคลิกบริเวณขวดยาแดงหรือขวดยาฟ้าในเกม ระบบจะบันทึกพิกัดและเปรียบเทียบพิกเซลบริเวณที่คลิกก่อน/หลัง โดยไม่ขัดขวางคลิกของเกม';
+  }
+
+  function gameInfo() {
+    const root = window.__nc && window.__nc.game;
+    if (!root) return 'ไม่พบ window.__nc.game';
+
+    const lines = [];
+    const describe = (value) => {
+      if (value === null) return 'null';
+      if (Array.isArray(value)) return 'Array(' + value.length + ')';
+      if (typeof value === 'object') return value.constructor && value.constructor.name || 'Object';
+      return typeof value + ': ' + String(value).slice(0, 100);
+    };
+    const keysOf = (obj) => {
+      try { return Object.keys(obj || {}).slice(0, 100); }
+      catch (_) { return []; }
+    };
+    const player = root.player;
+    lines.push('GAME ROOT');
+    lines.push('mapId: ' + String(root.mapId));
+    lines.push('keys: ' + keysOf(root).join(', '));
+    lines.push('');
+    lines.push('PLAYER');
+    lines.push('type: ' + describe(player));
+    lines.push('keys: ' + keysOf(player).join(', '));
+    if (player) {
+      for (const k of keysOf(player)) {
+        if (/^(x|y|id|name|map|mapId|direction|dir|target|moving|position)$/i.test(k)) {
+          try { lines.push(k + ': ' + describe(player[k]) + ' = ' + String(player[k]).slice(0, 160)); }
+          catch (_) { lines.push(k + ': [unreadable]'); }
+        }
+      }
+    }
+
+    lines.push('');
+    lines.push('NPC / ENTITY CANDIDATES (bounded scan)');
+    const seen = new WeakSet();
+    let visited = 0;
+    const hits = [];
+    function walk(obj, path, depth) {
+      if (!obj || typeof obj !== 'object' || depth > 4 || visited > 350 || seen.has(obj)) return;
+      seen.add(obj);
+      visited++;
+      const keys = keysOf(obj);
+      const pathMatch = /npc|character|entity|entities|mob|monster|actor|town|shop|merchant|object|unit/i.test(path);
+      const keyMatch = keys.some(k => /npc|character|entity|entities|mob|monster|actor|town|shop|merchant|object|unit/i.test(k));
+      if ((pathMatch || keyMatch) && hits.length < 80) {
+        const coords = [];
+        for (const k of keys) {
+          if (/^(x|y|id|name|type|kind|mapId|map|tileX|tileY|worldX|worldY)$/i.test(k)) {
+            try {
+              const v = obj[k];
+              if (v === null || ['string','number','boolean'].includes(typeof v)) coords.push(k + '=' + String(v));
+              else if (v && typeof v === 'object') coords.push(k + '={' + keysOf(v).slice(0, 12).join(',') + '}');
+            } catch (_) {}
+          }
+        }
+        hits.push(path + ' [' + describe(obj) + '] keys={' + keys.slice(0, 35).join(', ') + '}' +
+          (coords.length ? ' values: ' + coords.join(' | ') : ''));
+      }
+      if (depth === 4) return;
+      for (const k of keys) {
+        if (/token|cookie|auth|password|secret|session|socket|canvas|context/i.test(k)) continue;
+        let v;
+        try { v = obj[k]; } catch (_) { continue; }
+        if (v && typeof v === 'object') {
+          if (Array.isArray(v)) {
+            if (v.length && v.length <= 200) {
+              for (let i = 0; i < Math.min(v.length, 12); i++) walk(v[i], path + '.' + k + '[' + i + ']', depth + 1);
+            }
+          } else {
+            walk(v, path + '.' + k, depth + 1);
+          }
+        }
+        if (visited > 350 || hits.length >= 80) break;
+      }
+    }
+    walk(root, 'game', 0);
+    lines.push('visited objects: ' + visited);
+    lines.push(hits.length ? hits.join('\\n') : 'ยังไม่พบ key หรือ path ที่สื่อถึง NPC/entity ในระดับที่ตรวจ');
+    lines.push('');
+    lines.push('หมายเหตุ: เป็นการอ่านชื่อ property แบบจำกัดขอบเขต ไม่แก้ไขข้อมูลเกม');
+    return lines.join('\\n');
   }
 
   function canvasPoint(canvas, x, y) {
