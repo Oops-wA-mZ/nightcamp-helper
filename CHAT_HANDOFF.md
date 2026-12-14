@@ -183,10 +183,28 @@ Important observed values:
 ### Obstacle avoidance direction
 A* pathfinding over the collision grid is a candidate approach, followed by the existing keyboard movement controller. The planner must account for the player's collision footprint, avoid diagonal corner cutting, and re-plan when the NPC moves. Do not implement using a guessed player radius or guessed map conversion.
 
-### Radius investigation status
-We initially asked the user to search DevTools Sources for `fits(`; DevTools returned about 150 matches, too many to inspect manually. A follow-up Console snippet that listed loaded JavaScript URLs was not the required evidence; it only enumerated script resources and did not inspect call sites.
+### Radius investigation status — confirmed
+The player object exposes `player.r`, and the user provided the live Console output showing `player.r = 20`. The `world.fits(player.x, player.y, r)` probe at the same player position returned true for radii 5, 10, 15, and 20, and false for 25, 30, 35, and 40. This corroborates `player.r = 20`; use the live `player.r` value rather than hard-coding 20. The probe itself only tests the current position, while `player.r` is the actual exposed player field.
 
-The most recent assistant supplied a small Console test that calls `world.fits(player.x, player.y, r)` at several trial radii [5, 10, 15, 20, 25, 30, 35, 40] and auto-copies the JSON result. **The user has not yet supplied the output of this test.** Treat it as pending, not completed. Note: this test only checks whether the player's current position is considered valid for each radius; it does not establish the exact radius used internally by the game. We still need to locate or infer the actual collision radius from reliable game evidence before choosing a pathfinding clearance.
+A previous search for `fits(` returned about 150 DevTools matches. A script-URL listing was not useful for identifying call sites; do not repeat either broad manual search or URL enumeration.
+
+## 9. Phase 3D A* obstacle-avoidance prototype — not live-tested yet
+
+Updated Phase 3D source on branch `feature/phase3d-navigation-engine` to version 0.3.0:
+https://github.com/Oops-wA-mZ/nightcamp-helper/blob/feature/phase3d-navigation-engine/nightcamp-helper-phase3d-navigation-engine.user.js
+
+Changes:
+- Added an A* path planner over the live `world.GW/GH/CELL` collision grid.
+- Uses live `player.r` and `world.fits(cellCenterX, cellCenterY, player.r)` to decide whether grid-cell centers are traversable.
+- Uses 8-direction movement with a diagonal corner-cutting guard (both adjacent cardinal cells must be traversable).
+- Plans toward a walkable cell within the existing 55-unit NPC arrival distance.
+- Computes the path in small asynchronous batches (700 expansions per batch), with a 30,000 expansion cap.
+- Follows path waypoints using the existing synthetic WASD key event movement mechanism.
+- Re-plans when the target moves more than 30 world units from the last planned target.
+- STOP cancels pending path planning and releases all navigation keys.
+- The existing 1.2-second test timeout remains in place.
+
+GitHub update was read back and checked for expected A*, `fits()`, `player.r`, corner-cutting guard, and STOP cancellation. JavaScript parse check passed in the execution environment. **No live gameplay test of A* or obstacle avoidance has been performed yet.** Do not describe obstacle avoidance as working until the user tests it in-game. Potential issues to watch: planner expansion cap, time spent planning within the 1.2s test window, waypoint overshoot, and performance on large detours.
 
 ## 9. Intended reusable navigation architecture
 
@@ -201,7 +219,7 @@ Use one shared navigation engine with pluggable target providers:
 
 The target provider must supply a live target identity, current world coordinates, and map ID. Re-read moving targets dynamically rather than navigating to stale coordinates.
 
-## 10. Immediate next task for the next chat
+## 11. Immediate next task for the next chat
 
 Continue Phase 3D obstacle avoidance investigation.
 
@@ -214,7 +232,7 @@ Continue Phase 3D obstacle avoidance investigation.
 
 Do not restart movement discovery: keyboard movement is already confirmed. Do not modify Phase 3B. Do not treat the loaded-script URL list as collision call-site evidence.
 
-## 11. Repository workflow and safety
+## 12. Repository workflow and safety
 
 - Before editing a file, fetch its latest content and blob SHA from the correct branch.
 - Make a targeted patch on the intended phase branch.
