@@ -1,0 +1,225 @@
+{
+  "total": 5,
+  "events": [
+    {
+      "type": "pointerdown",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "input": {
+        "3": false,
+        "4": false,
+        "5": false,
+        "6": false,
+        "mx": 0,
+        "my": 0,
+        "attack": false,
+        "q": false,
+        "e": false,
+        "r": false,
+        "potion": false,
+        "sppotion": false,
+        "potionRed": false,
+        "potionBlue": false,
+        "attackTap": false,
+        "quick4": false,
+        "quick3": false,
+        "f": false,
+        "slot": null
+      },
+      "mouse": {
+        "sx": 535,
+        "sy": 368,
+        "cssX": 535,
+        "cssY": 368,
+        "wx": 2173.8918918918916,
+        "wy": 2077.097297297297,
+        "down": false,
+        "active": true
+      },
+      "player": {
+        "x": 2249.2,
+        "y": 2302.6,
+        "moving": false,
+        "vx": 0,
+        "vy": 0
+      }
+    },
+    {
+      "type": "pointerup",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "input": {
+        "3": false,
+        "4": false,
+        "5": false,
+        "6": false,
+        "mx": -0.3167597416957848,
+        "my": -0.9485058070675264,
+        "attack": false,
+        "q": false,
+        "e": false,
+        "r": false,
+        "potion": false,
+        "sppotion": false,
+        "potionRed": false,
+        "potionBlue": false,
+        "attackTap": false,
+        "quick4": false,
+        "quick3": false,
+        "f": false,
+        "slot": null
+      },
+      "mouse": {
+        "sx": 535,
+        "sy": 368,
+        "cssX": 535,
+        "cssY": 368,
+        "wx": 2171.5544825616194,
+        "wy": 2070.098155577494,
+        "down": false,
+        "active": true
+      },
+      "player": {
+        "x": 2240.461386161865,
+        "y": 2276.4330826802093,
+        "moving": true,
+        "vx": -86.05271119275537,
+        "vy": -257.67635698674803
+      }
+    },
+    {
+      "type": "mouseup",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "input": {
+        "3": false,
+        "4": false,
+        "5": false,
+        "6": false,
+        "mx": -0.3167597416957848,
+        "my": -0.9485058070675264,
+        "attack": false,
+        "q": false,
+        "e": false,
+        "r": false,
+        "potion": false,
+        "sppotion": false,
+        "potionRed": false,
+        "potionBlue": false,
+        "attackTap": false,
+        "quick4": false,
+        "quick3": false,
+        "f": false,
+        "slot": null
+      },
+      "mouse": {
+        "sx": 535,
+        "sy": 368,
+        "cssX": 535,
+        "cssY": 368,
+        "wx": 2171.5544825616194,
+        "wy": 2070.098155577494,
+        "down": false,
+        "active": true
+      },
+      "player": {
+        "x": 2240.461386161865,
+        "y": 2276.4330826802093,
+        "moving": true,
+        "vx": -86.05271119275537,
+        "vy": -257.67635698674803
+      }
+    },
+    {
+      "type": "auxclick",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "input": {
+        "3": false,
+        "4": false,
+        "5": false,
+        "6": false,
+        "mx": -0.3167597416957848,
+        "my": -0.9485058070675264,
+        "attack": false,
+        "q": false,
+        "e": false,
+        "r": false,
+        "potion": false,
+        "sppotion": false,
+        "potionRed": false,
+        "potionBlue": false,
+        "attackTap": false,
+        "quick4": false,
+        "quick3": false,
+        "f": false,
+        "slot": null
+      },
+      "mouse": {
+        "sx": 535,
+        "sy": 368,
+        "cssX": 535,
+        "cssY": 368,
+        "wx": 2171.5544825616194,
+        "wy": 2070.098155577494,
+        "down": false,
+        "active": true
+      },
+      "player": {
+        "x": 2240.461386161865,
+        "y": 2276.4330826802093,
+        "moving": true,
+        "vx": -86.05271119275537,
+        "vy": -257.67635698674803
+      }
+    },
+    {
+      "type": "contextmenu",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "input": {
+        "3": false,
+        "4": false,
+        "5": false,
+        "6": false,
+        "mx": -0.3167597416957848,
+        "my": -0.9485058070675264,
+        "attack": false,
+        "q": false,
+        "e": false,
+        "r": false,
+        "potion": false,
+        "sppotion": false,
+        "potionRed": false,
+        "potionBlue": false,
+        "attackTap": false,
+        "quick4": false,
+        "quick3": false,
+        "f": false,
+        "slot": null
+      },
+      "mouse": {
+        "sx": 535,
+        "sy": 368,
+        "cssX": 535,
+        "cssY": 368,
+        "wx": 2171.5544825616194,
+        "wy": 2070.098155577494,
+        "down": false,
+        "active": true
+      },
+      "player": {
+        "x": 2240.461386161865,
+        "y": 2276.4330826802093,
+        "moving": true,
+        "vx": -86.05271119275537,
+        "vy": -257.67635698674803
+      }
+    }
+  ]
+}
