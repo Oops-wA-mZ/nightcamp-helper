@@ -198,15 +198,54 @@
     if(was||reason)pushLog('บอทหยุด'+(reason?': '+reason:''));
     rows.bot.textContent='หยุด';rows.bot.style.color='#ffb454';
   }
+  let startPending=false;
   function startBot(){
+    if(botActive||startPending)return;
     const g=getG(),p=g&&g.player,on=window.__ncOnline,O=on&&on.O;
     const connected=!!(on&&on.ready===true&&O&&O.status==='online'&&O.socket&&O.socket.open===true);
     if(!p||!connected){pushLog('Start ไม่สำเร็จ: เกมยังไม่ออนไลน์/ข้อมูลผู้เล่นไม่พร้อม');return;}
     if(p.dead){pushLog('Start ไม่สำเร็จ: ตัวละครเสียชีวิต');return;}
-    if(!setAutoFarm(true)){pushLog('Start ไม่สำเร็จ: เปิด Auto ไม่สำเร็จ');return;}
-    clearPotionTimers();botActive=true;startBtn.disabled=true;stopBtn.disabled=false;startBtn.style.opacity='.55';stopBtn.style.opacity='1';
-    rows.bot.textContent='ทำงาน';rows.bot.style.color='#7ee787';
-    pushLog('บอทเริ่มทำงาน · Auto ON · HP<'+(ui.hpThreshold||50)+'% · SP<'+(ui.spThreshold||30)+'%');
+
+    const autoBtn=document.querySelector('button[data-a="autoT"]');
+    if(!autoBtn){pushLog('Start ไม่สำเร็จ: ไม่พบปุ่ม Auto');return;}
+    startPending=true;
+    startBtn.disabled=true;
+    startBtn.textContent='กำลังเริ่ม...';
+    pushLog('กำลังตรวจสอบและเปิด Auto');
+
+    if(!autoBtn.classList.contains('on'))autoBtn.click();
+
+    // เกมอาจอัปเดต class หลังจบ handler; poll สั้น ๆ แทนการตัดสินทันที
+    const startedAt=Date.now();
+    const verifyAuto=()=>{
+      if(!startPending)return;
+      const current=document.querySelector('button[data-a="autoT"]');
+      const currentGame=getG(),currentPlayer=currentGame&&currentGame.player;
+      const currentOnline=window.__ncOnline,currentO=currentOnline&&currentOnline.O;
+      const stillConnected=!!(currentOnline&&currentOnline.ready===true&&currentO&&currentO.status==='online'&&currentO.socket&&currentO.socket.open===true);
+
+      if(!currentGame||!currentPlayer||currentPlayer.dead||!stillConnected){
+        startPending=false;startBtn.disabled=false;startBtn.textContent='Start';
+        pushLog('Start ยกเลิก: สถานะเกม/การเชื่อมต่อเปลี่ยนระหว่างเริ่ม');
+        return;
+      }
+      if(current&&current.classList.contains('on')){
+        startPending=false;
+        clearPotionTimers();botActive=true;
+        startBtn.disabled=true;startBtn.textContent='Start';
+        stopBtn.disabled=false;startBtn.style.opacity='.55';stopBtn.style.opacity='1';
+        rows.bot.textContent='ทำงาน';rows.bot.style.color='#7ee787';
+        pushLog('บอทเริ่มทำงาน · Auto ON · HP<'+(ui.hpThreshold||50)+'% · SP<'+(ui.spThreshold||30)+'%');
+        return;
+      }
+      if(Date.now()-startedAt>=1200){
+        startPending=false;startBtn.disabled=false;startBtn.textContent='Start';
+        pushLog('Start ไม่สำเร็จ: Auto ไม่เปลี่ยนเป็น ON ภายในเวลาที่กำหนด');
+        return;
+      }
+      setTimeout(verifyAuto,50);
+    };
+    setTimeout(verifyAuto,50);
   }
   function pressPotionKey(key,kind){
     const code=key==='1'?49:50,ev={key,code:key==='1'?'Digit1':'Digit2',keyCode:code,which:code,bubbles:true,cancelable:true};
