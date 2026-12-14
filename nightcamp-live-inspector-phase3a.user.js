@@ -283,13 +283,13 @@
   }
 
   function currentText() {
+    if (state.tab === 'game') return gameInfo();
     if (!state.target || !state.target.isConnected) return '';
     if (state.tab === 'html') return sanitizedHTML(state.target);
     if (state.tab === 'css') return computedCSS(state.target);
     if (state.tab === 'events') return eventInfo(state.target);
     if (state.tab === 'canvas') return canvasInfo();
     if (state.tab === 'click') return clickInfo();
-    if (state.tab === 'game') return gameInfo();
     return parentInfo(state.target);
   }
 
@@ -510,7 +510,16 @@
   function render() {
     const el = state.target;
     Object.entries(tabButtons).forEach(([name, b]) => b.classList.toggle('ni-active', name === state.tab));
+    copyClickData.textContent = state.tab === 'game' ? 'Copy Game Data' : state.tab === 'canvas' ? 'Copy Canvas Data' : 'Copy Click Data';
     body.replaceChildren();
+    if (state.tab === 'game') {
+      status.textContent = 'GAME DATA · อ่านข้อมูลเกมแบบไม่แก้ไข';
+      body.appendChild($('div', 'ni-label', 'GAME PREVIEW'));
+      const gamePre = $('pre');
+      gamePre.textContent = gameInfo();
+      body.appendChild(gamePre);
+      return;
+    }
     if (!el || !el.isConnected) {
       status.textContent = 'ยังไม่ได้เลือกองค์ประกอบ';
       body.appendChild($('div', 'ni-muted', 'ชี้เมาส์บนหน้าเกม หรือคลิก Pin เพื่อค้างองค์ประกอบที่เลือก'));
@@ -559,7 +568,7 @@
   copyHtml.addEventListener('click', () => state.target && copyText(sanitizedHTML(state.target)));
   copySelector.addEventListener('click', () => state.target && copyText(safeSelector(state.target)));
   copyCss.addEventListener('click', () => state.target && copyText(computedCSS(state.target)));
-  copyClickData.addEventListener('click', () => copyText(state.tab === 'canvas' ? canvasInfo() : clickInfo()));
+  copyClickData.addEventListener('click', () => copyText(state.tab === 'game' ? gameInfo() : state.tab === 'canvas' ? canvasInfo() : clickInfo()));
   mode.addEventListener('click', () => {
     state.enabled = !state.enabled;
     mode.textContent = 'Hover: ' + (state.enabled ? 'ON' : 'OFF');
@@ -623,7 +632,7 @@
   head.addEventListener('pointercancel', () => { drag.active = false; });
 
   render();
-  console.info('[NightCamp Inspector] Phase 3A v0.5.0 loaded after map readiness. DOM clicks show selector and screen coordinates; canvas clicks show canvas coordinates.');
+  console.info('[NightCamp Inspector] Phase 3A v0.6.0 loaded after map readiness. GAME tab reports bounded read-only game diagnostics.');
   }
 
   waitForGameReady();
