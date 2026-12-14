@@ -326,3 +326,52 @@ Keep v0.3.5 unchanged while continuing live tests. Next useful test: try a longe
 - Preserve the reusable provider-based navigation architecture for future party-member following.
 - Distinguish source readback from actual live gameplay verification.
 
+## 15. Latest verified handoff — 2026-12-15 (Thailand, UTC+7)
+
+This section supersedes all older Phase 3D version, movement timeout, obstacle avoidance, and live-test status statements above.
+
+### Phase 3D current source
+- Branch: `feature/phase3d-navigation-engine`
+- File: `nightcamp-helper-phase3d-navigation-engine.user.js`
+- Current version: **0.3.6**
+- GitHub file:
+  https://github.com/Oops-wA-mZ/nightcamp-helper/blob/feature/phase3d-navigation-engine/nightcamp-helper-phase3d-navigation-engine.user.js
+- Direct userscript:
+  https://raw.githubusercontent.com/Oops-wA-mZ/nightcamp-helper/feature/phase3d-navigation-engine/nightcamp-helper-phase3d-navigation-engine.user.js
+- Latest implementation commit: `71c17a4cda1eda4787d8c8071be0a63fef6b8d9f`
+- Latest file readback blob SHA: `d2063a868f358305db389595dc6bade9c958fe3b`
+
+### v0.3.6 — automatic stuck recovery
+- Detects lack of actual player-position progress while a movement vector is being sent (threshold: 1.2 seconds; minimum progress: 10 world units).
+- On detection, releases movement keys briefly, records the current blocked waypoint cell as an avoided cell, and requests a fresh A* route from the live player position.
+- A* avoids remembered blocked waypoint cells for the current recovery attempt, encouraging an alternate route instead of repeating the same local route.
+- If a planning attempt cannot find a route, the bot remains active, relaxes one old avoid-cell restriction, and retries after a short delay. It does not stop navigation merely because a route attempt failed.
+- Avoid-cell memory is bounded (maximum 60 cells) and is cleared after measurable movement progress, so temporary detours do not permanently blacklist map areas.
+- Recovery count and avoid-cell count are shown in the inspector.
+- Explicit STOP remains immediate and releases movement keys. Existing genuine safety stops remain for unavailable target, map change, paused/missing game state, invalid coordinates, and arrival.
+- A follow-up correction keeps the planner marked busy while a no-route retry is waiting, preventing animation frames from starting overlapping A* plans.
+- Phase 3B remains untouched.
+
+### Latest live gameplay result — user-confirmed
+The user installed/tested v0.3.6 and reported:
+- “ดีขึ้นมาก ๆ หัวชนแล้วเดินใใหม่ อารมณ์หันมองแล้วไปต่อเลย”
+- This confirms the new recovery behavior is substantially improved in live gameplay: when the character hits an obstacle / fails to make progress, it changes route and continues walking.
+- Treat this as a successful live test of the basic automatic stuck-recovery behavior.
+- Do not claim every obstacle layout, repeated-recovery edge case, or all map conditions are exhaustively tested.
+
+### User's explicit recovery requirement
+- A stuck/repeated blocked route must trigger another route adjustment and continued navigation, NOT terminate the bot.
+- If a route attempt fails, adjust/relax avoidance constraints and retry automatically.
+- Do not push the character against the same wall indefinitely.
+- The bot should stop only on explicit user STOP or genuine safety/availability conditions (e.g. target unavailable, map change, game paused or invalid state, or arrival).
+- User describes desired behavior as: hit obstacle → pause/reorient → choose another way → continue.
+
+### Next step
+Preserve v0.3.6 as the current baseline. Continue live testing for:
+1. repeated obstacles requiring more than one recovery;
+2. whether the bot avoids repeating the same blocked corridor;
+3. whether recovery remains responsive and STOP remains immediate;
+4. whether movement progress reliably clears temporary avoid-cell memory.
+
+Do not modify Phase 3B or connect Auto Buy to Navigation without the user's approval. Never hard-code NPC coordinates; always resolve live target positions.
+
