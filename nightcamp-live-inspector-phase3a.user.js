@@ -43,7 +43,7 @@
     #${ROOT_ID} .ni-muted{color:#9eabc0}
     #${ROOT_ID} .ni-grid{display:grid;grid-template-columns:100px 1fr;gap:5px 8px}
     #${ROOT_ID} .ni-close{padding:2px 7px}
-    #ni-live-highlight{position:fixed;z-index:2147483645;pointer-events:none;border:2px solid #38d996;background:#38d99618;box-shadow:0 0 0 99999px #00000008}
+    #ni-live-highlight{position:fixed;z-index:2147483645;pointer-events:none;border:2px solid #38d996;background:transparent;box-shadow:none;border-radius:2px}
   `;
   document.documentElement.appendChild(style);
 
@@ -146,11 +146,22 @@
     render();
   }
 
+  function isHighlightable(el, r) {
+    if (!(el instanceof Element) || !r || !r.width || !r.height) return false;
+    if (/^(html|body|canvas)$/i.test(el.tagName)) return false;
+    const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+    const vh = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+    const viewportArea = Math.max(1, vw * vh);
+    const areaRatio = (r.width * r.height) / viewportArea;
+    // Keep inspecting large containers possible, but never paint them over the game.
+    return areaRatio <= 0.22 && r.width <= vw * 0.85 && r.height <= vh * 0.85;
+  }
+
   function updateHighlight() {
     const el = state.target;
     if (!el || !el.isConnected) { highlight.style.display = 'none'; return; }
     const r = el.getBoundingClientRect();
-    if (!r.width || !r.height) { highlight.style.display = 'none'; return; }
+    if (!isHighlightable(el, r)) { highlight.style.display = 'none'; return; }
     Object.assign(highlight.style, {
       display: 'block', left: r.left + 'px', top: r.top + 'px',
       width: r.width + 'px', height: r.height + 'px'
@@ -206,7 +217,8 @@
       return;
     }
     const rect = el.getBoundingClientRect();
-    status.textContent = (state.pinned ? 'PINNED · ' : 'LIVE · ') + safeSelector(el);
+    const canHighlight = isHighlightable(el, rect);
+    status.textContent = (state.pinned ? 'PINNED · ' : 'LIVE · ') + safeSelector(el) + (canHighlight ? '' : ' · LARGE ELEMENT: highlight suppressed');
     const info = $('div', 'ni-value');
     const grid = $('div', 'ni-grid');
     const pairs = [
