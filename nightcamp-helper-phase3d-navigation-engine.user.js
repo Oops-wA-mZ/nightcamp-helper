@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Helper - Phase 3D Navigation Engine
 // @namespace    nightcamp-helper
-// @version      0.3.0
+// @version      0.3.1
 // @description  ระบบนำทาง NPC ด้วย A* บน collision grid และควบคุมผ่าน WASD KeyboardEvent
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -19,7 +19,7 @@
   const REFRESH_MS = 500;
   const MAX_DEPTH = 4;
   const MAX_OBJECTS = 700;
-  const TEST_LIMIT_MS = 1200;
+  const TEST_LIMIT_MS = 3000;
   const ARRIVE_DISTANCE = 55;
   const PLAN_BATCH = 700;
   const MAX_EXPANSIONS = 30000;
@@ -90,7 +90,7 @@
   const actions = $('div', 'display:grid;grid-template-columns:1fr 1fr;gap:7px;');
   const startBtn = $('button',
     'padding:9px;border:1px solid #397b58;border-radius:7px;background:#17452e;color:#fff;font:inherit;cursor:pointer;',
-    'ทดสอบเดิน 1.2 วินาที');
+    'ทดสอบเดิน 3 วินาที');
   const stopBtn = $('button',
     'padding:9px;border:1px solid #9b4b4b;border-radius:7px;background:#542525;color:#fff;font:inherit;cursor:pointer;',
     'STOP');
@@ -98,7 +98,7 @@
   body.appendChild(actions);
 
   const note = $('div', 'color:#9eabc0;font-size:11px;',
-    'A* ทดลองบน collision grid โดยใช้ player.r และ world.fits() วางเส้นทางเป็น waypoint; ยังจำกัดเวลาทดลอง 1.2 วินาที กด STOP เพื่อหยุดทันที');
+    'A* ทดลองบน collision grid โดยใช้ player.r และ world.fits() วางเส้นทางเป็น waypoint; ยังจำกัดเวลาทดลอง 3 วินาที กด STOP เพื่อหยุดทันที');
   body.appendChild(note);
   document.documentElement.appendChild(panel);
 
@@ -456,7 +456,7 @@
     const player = game && game.player;
     const input = game && game.input;
     if (!game || !player || !input || game.paused) return stop('หยุดอัตโนมัติ: เกมหยุด / ไม่มี player / input');
-    if (performance.now() - startedAt >= TEST_LIMIT_MS) return stop('ครบเวลาทดลอง 1.2 วินาทีแล้ว');
+    if (performance.now() - startedAt >= TEST_LIMIT_MS) return stop('ครบเวลาทดลอง 3 วินาทีแล้ว');
 
     const provider = providers.get(activeProvider);
     const target = provider && provider.resolve(activeTargetId);
@@ -579,5 +579,5 @@
     if (panel.style.display !== 'none') scanNpcTargets();
   }, REFRESH_MS);
   setInterval(renderInfo, 250);
-  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.0 loaded. A* uses world.fits() and player.r; movement test remains limited to 1.2s.');
+  console.info('[NightCamp Helper] Phase 3D Navigation Engine v0.3.1 loaded. A* uses world.fits() and player.r; movement test remains limited to 3s.');
 })();
