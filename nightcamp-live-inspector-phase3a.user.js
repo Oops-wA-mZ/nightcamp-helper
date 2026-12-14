@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NightCamp Live Inspector - Phase 3A
 // @namespace    nightcamp-helper
-// @version      0.1.0
+// @version      0.2.0
 // @description  Live DOM inspector overlay for NightCamp (separate from Phase 2)
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
@@ -16,7 +16,7 @@
   if (window[KEY] || document.getElementById(ROOT_ID)) return;
   window[KEY] = true;
 
-  const state = { enabled: true, pinned: false, target: null, tab: 'html' };
+  const state = { enabled: true, pinned: false, target: null, tab: 'html', canvasRecords: [] };
   let targetObserver = null;
   let refreshQueued = false;
   const $ = (tag, cls, txt) => {
@@ -69,7 +69,7 @@
 
   const tabs = $('div', 'ni-tabs');
   const tabButtons = {};
-  ['html', 'css', 'events', 'parent'].forEach(name => {
+  ['html', 'css', 'events', 'parent', 'canvas'].forEach(name => {
     const b = $('button', '', name.toUpperCase());
     b.addEventListener('click', () => { state.tab = name; render(); });
     tabs.appendChild(b);
@@ -248,6 +248,82 @@
     return parentInfo(state.target);
   }
 
+  function canvasInfo() {
+    return state.canvasRecords.length
+      ? state.canvasRecords.slice().reverse().map((r, i) => [
+          '#' + (state.canvasRecords.length - i),
+          'time: ' + r.time,
+          'canvas: ' + r.selector,
+          'screen: ' + r.screenX + ', ' + r.screenY,
+          'canvas px: ' + r.canvasX + ', ' + r.canvasY,
+          'size: ' + r.canvasWidth + ' × ' + r.canvasHeight,
+          'pixel diff (80×80): ' + (r.diff === null ? 'unavailable' : r.diff + ' changed pixels'),
+          'readback: ' + r.note
+        ].join('\\n')).join('\\n\\n--------------------\\n\\n')
+      : 'ยังไม่มีข้อมูลคลิก Canvas\\n\\nเลือกแท็บนี้แล้วคลิกบริเวณขวดยาแดงหรือขวดยาฟ้าในเกม ระบบจะบันทึกพิกัดและเปรียบเทียบพิกเซลบริเวณที่คลิกก่อน/หลัง โดยไม่ขัดขวางคลิกของเกม';
+  }
+
+  function canvasPoint(canvas, x, y) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      canvasX: Math.round((x - r.left) * canvas.width / Math.max(1, r.width)),
+      canvasY: Math.round((y - r.top) * canvas.height / Math.max(1, r.height))
+    };
+  }
+
+  function sampleCanvas(canvas, x, y) {
+    try {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return { data: null, note: '2D context unavailable' };
+      const sx = Math.max(0, Math.min(canvas.width - 80, x - 40));
+      const sy = Math.max(0, Math.min(canvas.height - 80, y - 40));
+      return { data: ctx.getImageData(sx, sy, Math.min(80, canvas.width), Math.min(80, canvas.height)).data, note: 'readable' };
+    } catch (err) {
+      return { data: null, note: 'pixel read blocked: ' + (err && err.name ? err.name : 'error') };
+    }
+  }
+
+  let pendingCanvasClick = null;
+  document.addEventListener('pointerdown', e => {
+    if (panel.contains(e.target)) return;
+    const canvas = e.target instanceof HTMLCanvasElement ? e.target : (e.target && e.target.closest ? e.target.closest('canvas') : null);
+    if (!canvas) { pendingCanvasClick = null; return; }
+    const point = canvasPoint(canvas, e.clientX, e.clientY);
+    pendingCanvasClick = {
+      canvas, point, before: sampleCanvas(canvas, point.canvasX, point.canvasY),
+      screenX: Math.round(e.clientX), screenY: Math.round(e.clientY),
+      time: new Date().toLocaleTimeString()
+    };
+  }, true);
+
+  document.addEventListener('click', e => {
+    const pending = pendingCanvasClick;
+    if (!pending || panel.contains(e.target)) return;
+    pendingCanvasClick = null;
+    setTimeout(() => {
+      const after = sampleCanvas(pending.canvas, pending.point.canvasX, pending.point.canvasY);
+      let diff = null;
+      if (pending.before.data && after.data && pending.before.data.length === after.data.length) {
+        diff = 0;
+        for (let i = 0; i < pending.before.data.length; i += 4) {
+          if (pending.before.data[i] !== after.data[i] ||
+              pending.before.data[i + 1] !== after.data[i + 1] ||
+              pending.before.data[i + 2] !== after.data[i + 2] ||
+              pending.before.data[i + 3] !== after.data[i + 3]) diff++;
+        }
+      }
+      state.canvasRecords.push({
+        time: pending.time, selector: safeSelector(pending.canvas),
+        screenX: pending.screenX, screenY: pending.screenY,
+        canvasX: pending.point.canvasX, canvasY: pending.point.canvasY,
+        canvasWidth: pending.canvas.width, canvasHeight: pending.canvas.height,
+        diff, note: after.note
+      });
+      if (state.canvasRecords.length > 20) state.canvasRecords.shift();
+      if (state.tab === 'canvas') render();
+    }, 120);
+  }, true);
+
   function render() {
     const el = state.target;
     Object.entries(tabButtons).forEach(([name, b]) => b.classList.toggle('ni-active', name === state.tab));
@@ -259,7 +335,7 @@
     }
     const rect = el.getBoundingClientRect();
     const canHighlight = isHighlightable(el, rect);
-    status.textContent = (state.pinned ? 'PINNED · ' : 'LIVE · ') + safeSelector(el) + (canHighlight ? '' : ' · LARGE ELEMENT: highlight suppressed');
+    status.textContent = (state.pinned ? 'PINNED · ' : 'LIVE · ') + safeSelector(el) + (canHighlight ? '' : ' · LARGE ELEMENT: highlight suppressed') + (state.tab === 'canvas' ? ' · Canvas click log' : '');
     const info = $('div', 'ni-value');
     const grid = $('div', 'ni-grid');
     const pairs = [
