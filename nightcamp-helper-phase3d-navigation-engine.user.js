@@ -464,7 +464,8 @@
         renderInfo();
         planTimer = setTimeout(batch, 0);
       } else {
-        planning = false;
+        // คง planning=true ระหว่างรอ retry เพื่อไม่ให้ animation frame เปิด A* ซ้อนกัน
+        planning = true;
         // ถ้าเป็นการแก้ทาง ให้คลายข้อห้ามเก่าทีละช่องแล้วลอง A* ใหม่
         // หากยังไม่พบทาง ก็ยังคงบอทไว้และ retry แทนการหยุดเดินถาวร
         if (active) {
