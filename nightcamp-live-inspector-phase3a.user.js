@@ -17,6 +17,8 @@
   window[KEY] = true;
 
   const state = { enabled: true, pinned: false, target: null, tab: 'html' };
+  let targetObserver = null;
+  let refreshQueued = false;
   const $ = (tag, cls, txt) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -138,10 +140,49 @@
     return el;
   }
 
+  function isInspectorNode(node) {
+    return node === panel || node === highlight ||
+      (node instanceof Node && (panel.contains(node) || highlight.contains(node)));
+  }
+
+  function watchTarget(el) {
+    if (targetObserver) targetObserver.disconnect();
+    targetObserver = null;
+    if (!(el instanceof Element) || el === document.body || el === document.documentElement ||
+        el.contains(panel) || el.contains(highlight)) return;
+
+    targetObserver = new MutationObserver(records => {
+      // Ignore mutations made by the Inspector itself, especially when a broad
+      // game container is selected. This prevents the Preview from observing itself.
+      const relevant = records.some(record => {
+        if (isInspectorNode(record.target)) return false;
+        const changedNodes = [...record.addedNodes, ...record.removedNodes];
+        if (changedNodes.length && changedNodes.every(isInspectorNode)) return false;
+        return true;
+      });
+      if (!relevant || refreshQueued) return;
+      refreshQueued = true;
+      requestAnimationFrame(() => {
+        refreshQueued = false;
+        if (!state.target || !state.target.isConnected) return;
+        updateHighlight();
+        render();
+      });
+    });
+
+    targetObserver.observe(el, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true
+    });
+  }
+
   function selectTarget(el, pinned) {
     if (!(el instanceof Element)) return;
     state.target = el;
     if (pinned !== undefined) state.pinned = pinned;
+    watchTarget(el);
     updateHighlight();
     render();
   }
