@@ -20,7 +20,7 @@
     if(!S.running||S.events.length>=S.maxEvents)return;
     let item;try{item=JSON.parse(JSON.stringify(data,(k,v)=>/authorization|cookie|token|password|passwd|secret|session|api[_-]?key/i.test(k)?'[REDACTED]':(typeof v==='string'?redactText(v,12000):v)))}catch(e){item={serializationError:String(e)}}
     const size=(()=>{try{return JSON.stringify(item).length*2+100}catch(_){return 200}})();
-    if(S.bytes+size>S.maxBytes){if(!S.limitNoted){S.limitNoted=true;S.events.push({n:S.events.length+1,t:iso(),type:'capture-limit',{}})}return}
+    if(S.bytes+size>S.maxBytes){if(!S.limitNoted){S.limitNoted=true;S.events.push({n:S.events.length+1,t:iso(),type:'capture-limit',data:{limit:true}})}return}
     S.bytes+=size;S.events.push({n:S.events.length+1,t:iso(),type,data:item});
     updateHud();
   }
