@@ -1,89 +1,441 @@
-
-(() => {
-  const g = window.__nc?.game;
-  const canvas = document.querySelector("#view");
-  if (!g || !canvas) {
-    console.error("ไม่พบ game หรือ canvas #view");
-    return;
-  }
-
-  const rect = canvas.getBoundingClientRect();
-  const found = [];
-  const seen = new WeakSet();
-
-  function scan(obj, path = "game", depth = 0) {
-    if (!obj || typeof obj !== "object" ||
-        seen.has(obj) || depth > 3 || found.length >= 100) return;
-
-    seen.add(obj);
-
-    let keys;
-    try { keys = Object.keys(obj); } catch { return; }
-
-    const interesting = keys.filter(k =>
-      /camera|cam|view|offset|scale|zoom|screen|viewport|transform/i.test(k)
-    );
-
-    for (const k of interesting) {
-      let v;
-      try { v = obj[k]; } catch { continue; }
-
-      if (v && typeof v === "object") {
-        const data = {};
-        for (const key of Object.keys(v).slice(0, 30)) {
-          try {
-            const value = v[key];
-            if (["number", "string", "boolean"].includes(typeof value))
-              data[key] = value;
-          } catch {}
-        }
-        found.push({ path: path + "." + k, type: "object", data });
-      } else {
-        found.push({ path: path + "." + k, value: v });
-      }
+VM974:84 {
+  "test": "NightCamp Camera Coordinate Probe",
+  "canvas": {
+    "id": "view",
+    "width": 767,
+    "height": 925,
+    "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 767,
+      "height": 925
     }
-
-    for (const k of keys) {
-      let v;
-      try { v = obj[k]; } catch { continue; }
-      if (v && typeof v === "object") scan(v, path + "." + k, depth + 1);
+  },
+  "player": {
+    "x": 1279.5,
+    "y": 2821.8,
+    "r": 20
+  },
+  "npc": {
+    "shop": {
+      "name": "ลุงโกโก้",
+      "x": 1604,
+      "y": 2562
     }
-  }
-
-  scan(g);
-
-  const result = {
-    test: "NightCamp Camera Coordinate Probe",
-    canvas: {
-      id: canvas.id,
-      width: canvas.width,
-      height: canvas.height,
-      rect: {
-        left: rect.left,
-        top: rect.top,
-        width: rect.width,
-        height: rect.height
+  },
+  "cameraCandidates": [
+    {
+      "path": "game.cam",
+      "type": "object",
+      "data": {
+        "x": 607.8567567567569,
+        "y": 1951.8
       }
     },
-    player: {
-      x: g.player.x,
-      y: g.player.y,
-      r: g.player.r
+    {
+      "path": "game.scale",
+      "value": 0.5709876543209876
     },
-    npc: {
-      shop: g.world?.shop && {
-        name: g.world.shop.name,
-        x: g.world.shop.x,
-        y: g.world.shop.y
+    {
+      "path": "game.world.camp",
+      "value": true
+    },
+    {
+      "path": "game.world.campFire",
+      "type": "object",
+      "data": {
+        "kind": "prop",
+        "name": "camp_fire",
+        "x": 3100,
+        "y": 2500,
+        "scale": 1,
+        "flip": false,
+        "sort": 2500
       }
     },
-    cameraCandidates: found
-  };
-
-  const output = JSON.stringify(result, null, 2);
-  console.log(output);
-
-  navigator.clipboard?.writeText(output)
-    .then(() => console.log("คัดลอกผลตรวจแล้ว"))
-    .catch(() => console.log("คัดลอก JSON จาก Console ได้เลย"));
-})();
+    {
+      "path": "game.world.props.0.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.1.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.2.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.3.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.4.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.5.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.6.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.7.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.8.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.9.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.10.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.11.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.12.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.13.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.14.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.15.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.16.scale",
+      "value": 0.92
+    },
+    {
+      "path": "game.world.props.17.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.18.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.19.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.20.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.21.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.22.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.23.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.24.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.25.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.26.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.27.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.28.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.29.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.30.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.31.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.32.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.33.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.34.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.35.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.36.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.37.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.38.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.39.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.40.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.41.scale",
+      "value": 1
+    },
+    {
+      "path": "game.world.props.42.scale",
+      "value": 1.011722805192694
+    },
+    {
+      "path": "game.world.props.43.scale",
+      "value": 0.8803520063217729
+    },
+    {
+      "path": "game.world.props.44.scale",
+      "value": 1.0933743915800005
+    },
+    {
+      "path": "game.world.props.45.scale",
+      "value": 1.004990170970559
+    },
+    {
+      "path": "game.world.props.46.scale",
+      "value": 1.116842178190127
+    },
+    {
+      "path": "game.world.props.47.scale",
+      "value": 1.0892614150932058
+    },
+    {
+      "path": "game.world.props.48.scale",
+      "value": 1.0226735256658865
+    },
+    {
+      "path": "game.world.props.49.scale",
+      "value": 0.9223313029902055
+    },
+    {
+      "path": "game.world.props.50.scale",
+      "value": 1.0516659577889367
+    },
+    {
+      "path": "game.world.props.51.scale",
+      "value": 0.9871472726156935
+    },
+    {
+      "path": "game.world.props.52.scale",
+      "value": 1.0175835268152877
+    },
+    {
+      "path": "game.world.props.53.scale",
+      "value": 0.9819757006643339
+    },
+    {
+      "path": "game.world.props.54.scale",
+      "value": 0.8432036310713737
+    },
+    {
+      "path": "game.world.props.55.scale",
+      "value": 0.9885180371860042
+    },
+    {
+      "path": "game.world.props.56.scale",
+      "value": 1.0535960807744413
+    },
+    {
+      "path": "game.world.props.57.scale",
+      "value": 0.8535044908570125
+    },
+    {
+      "path": "game.world.props.58.scale",
+      "value": 1.075625914875418
+    },
+    {
+      "path": "game.world.props.59.scale",
+      "value": 1.0492129086796194
+    },
+    {
+      "path": "game.world.props.60.scale",
+      "value": 0.9712194294482469
+    },
+    {
+      "path": "game.world.props.61.scale",
+      "value": 1.0026100351987406
+    },
+    {
+      "path": "game.world.props.62.scale",
+      "value": 1.0447489057015626
+    },
+    {
+      "path": "game.world.props.63.scale",
+      "value": 0.936710757324472
+    },
+    {
+      "path": "game.world.props.64.scale",
+      "value": 1.0470724206697195
+    },
+    {
+      "path": "game.world.props.65.scale",
+      "value": 1.0411933566490188
+    },
+    {
+      "path": "game.world.props.66.scale",
+      "value": 1.024764153715223
+    },
+    {
+      "path": "game.world.props.67.scale",
+      "value": 0.861634414391592
+    },
+    {
+      "path": "game.world.props.68.scale",
+      "value": 0.9644846208905801
+    },
+    {
+      "path": "game.world.props.69.scale",
+      "value": 0.9883122400892898
+    },
+    {
+      "path": "game.world.props.70.scale",
+      "value": 1.0602367399539798
+    },
+    {
+      "path": "game.world.props.71.scale",
+      "value": 1.0692605428909883
+    },
+    {
+      "path": "game.world.props.72.scale",
+      "value": 0.9653899884596466
+    },
+    {
+      "path": "game.world.props.73.scale",
+      "value": 1.0928565550176426
+    },
+    {
+      "path": "game.world.props.74.scale",
+      "value": 1.1081473201792686
+    },
+    {
+      "path": "game.world.props.75.scale",
+      "value": 0.9551438499288633
+    },
+    {
+      "path": "game.world.props.76.scale",
+      "value": 0.9042960381414741
+    },
+    {
+      "path": "game.world.props.77.scale",
+      "value": 0.9729371100245043
+    },
+    {
+      "path": "game.world.props.78.scale",
+      "value": 0.9199037533765658
+    },
+    {
+      "path": "game.world.props.79.scale",
+      "value": 1.0667685100389643
+    },
+    {
+      "path": "game.world.props.80.scale",
+      "value": 0.9242401191079989
+    },
+    {
+      "path": "game.world.props.81.scale",
+      "value": 0.945669325236231
+    },
+    {
+      "path": "game.world.props.82.scale",
+      "value": 1.0493530999217182
+    },
+    {
+      "path": "game.world.props.83.scale",
+      "value": 1.0866332110995427
+    },
+    {
+      "path": "game.world.props.84.scale",
+      "value": 1.0047275491803884
+    },
+    {
+      "path": "game.world.props.85.scale",
+      "value": 1.0543250585952773
+    },
+    {
+      "path": "game.world.props.86.scale",
+      "value": 0.843395444988273
+    },
+    {
+      "path": "game.world.props.87.scale",
+      "value": 1.0946671794448046
+    },
+    {
+      "path": "game.world.props.88.scale",
+      "value": 0.9756719458661973
+    },
+    {
+      "path": "game.world.props.89.scale",
+      "value": 1.0662099149357527
+    },
+    {
+      "path": "game.world.props.90.scale",
+      "value": 0.8411509341374039
+    },
+    {
+      "path": "game.world.props.91.scale",
+      "value": 0.8415826951898634
+    },
+    {
+      "path": "game.world.props.92.scale",
+      "value": 0.9049356011021882
+    },
+    {
+      "path": "game.world.props.93.scale",
+      "value": 1.0941902895271778
+    },
+    {
+      "path": "game.world.props.94.scale",
+      "value": 0.9392317678825929
+    },
+    {
+      "path": "game.world.props.95.scale",
+      "value": 0.9135515662655234
+    }
+  ]
+}
