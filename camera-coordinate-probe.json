@@ -1,0 +1,89 @@
+
+(() => {
+  const g = window.__nc?.game;
+  const canvas = document.querySelector("#view");
+  if (!g || !canvas) {
+    console.error("ไม่พบ game หรือ canvas #view");
+    return;
+  }
+
+  const rect = canvas.getBoundingClientRect();
+  const found = [];
+  const seen = new WeakSet();
+
+  function scan(obj, path = "game", depth = 0) {
+    if (!obj || typeof obj !== "object" ||
+        seen.has(obj) || depth > 3 || found.length >= 100) return;
+
+    seen.add(obj);
+
+    let keys;
+    try { keys = Object.keys(obj); } catch { return; }
+
+    const interesting = keys.filter(k =>
+      /camera|cam|view|offset|scale|zoom|screen|viewport|transform/i.test(k)
+    );
+
+    for (const k of interesting) {
+      let v;
+      try { v = obj[k]; } catch { continue; }
+
+      if (v && typeof v === "object") {
+        const data = {};
+        for (const key of Object.keys(v).slice(0, 30)) {
+          try {
+            const value = v[key];
+            if (["number", "string", "boolean"].includes(typeof value))
+              data[key] = value;
+          } catch {}
+        }
+        found.push({ path: path + "." + k, type: "object", data });
+      } else {
+        found.push({ path: path + "." + k, value: v });
+      }
+    }
+
+    for (const k of keys) {
+      let v;
+      try { v = obj[k]; } catch { continue; }
+      if (v && typeof v === "object") scan(v, path + "." + k, depth + 1);
+    }
+  }
+
+  scan(g);
+
+  const result = {
+    test: "NightCamp Camera Coordinate Probe",
+    canvas: {
+      id: canvas.id,
+      width: canvas.width,
+      height: canvas.height,
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height
+      }
+    },
+    player: {
+      x: g.player.x,
+      y: g.player.y,
+      r: g.player.r
+    },
+    npc: {
+      shop: g.world?.shop && {
+        name: g.world.shop.name,
+        x: g.world.shop.x,
+        y: g.world.shop.y
+      }
+    },
+    cameraCandidates: found
+  };
+
+  const output = JSON.stringify(result, null, 2);
+  console.log(output);
+
+  navigator.clipboard?.writeText(output)
+    .then(() => console.log("คัดลอกผลตรวจแล้ว"))
+    .catch(() => console.log("คัดลอก JSON จาก Console ได้เลย"));
+})();
