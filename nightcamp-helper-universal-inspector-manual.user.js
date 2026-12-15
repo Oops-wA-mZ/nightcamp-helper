@@ -25,7 +25,7 @@
   const now = () => new Date().toISOString();
   const safeString = (v, max = 12000) => {
     try {
-      if (typeof v === 'string') return v.slice(0, max);
+      if (typeof v === 'string') return v.replace(/(\"(?:authorization|cookie|token|access_token|refresh_token|password|passwd|secret|session)\"\\s*:\\s*)\"(?:\\\\.|[^\"])*\"/gi, '$1\"[REDACTED]\"').replace(/((?:access_token|refresh_token|token|password|passwd|secret|session)=)[^&\\s]+/gi, '$1[REDACTED]').slice(0, max);
       if (v instanceof ArrayBuffer) return '[ArrayBuffer ' + v.byteLength + ' bytes]';
       if (ArrayBuffer.isView(v)) return '[' + v.constructor.name + ' ' + v.byteLength + ' bytes]';
       if (typeof Blob !== 'undefined' && v instanceof Blob) return '[Blob ' + v.size + ' bytes ' + v.type + ']';
