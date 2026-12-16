@@ -424,3 +424,12 @@ Read `PROGRESS_REPORT.md` for the user-facing milestone report. This section sup
 - Updated static regression checks to match v1.4.4 and cover async warp result handling and diagnostics.
 - Static syntax check and the security-check assertions passed in the editing session.
 - **Not live-game verified.** The owner must keep the helper stopped until a controlled test is explicitly requested. This change improves async handling and diagnosis; it does not prove the game server accepts the warp request.
+
+
+## 2026-12-17 — v1.4.5 static-test alignment and audit
+- Audited the active implementation on `work/v1.2.1-feature-parity`; the current userscript is v1.4.5 (blob `e9474a5be9f43883e8b17a3c58d66e9d4a7111fa`). The separate movable HUD experiment on `fix/phase1-ready-gated` is read-only diagnostics and is not the main automation build.
+- Found the static security test still pinned to v1.4.4 in two assertions (userscript metadata and refreshed HUD title), even though the source had already advanced to v1.4.5. This caused a false CI failure; no runtime defect was implicated by those two assertions.
+- Updated only `tests/security-check.mjs` to assert v1.4.5. A follow-up source-vs-test audit found no remaining failing regex assertions.
+- GitHub Actions run #49867885665 on commit `bcf0dfba3f559e1b195e8085f5c8389e4a6b95c4` completed successfully: userscript syntax and static security checks passed.
+- This is static validation only. It does not prove the warp recovery, sale, potion purchase, repair, dash, or full farm loop works in a live game. Do not claim live-game success.
+- `main` remains untouched; no PR was merged. Continue on this branch and preserve fail-safe behavior where game state/API is not verified.
