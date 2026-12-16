@@ -1444,9 +1444,19 @@
             if (lowRed || lowBlue || overWeight || needRepair) {
                 STATE.busy = true;
                 const reason = overWeight ? `น้ำหนักเกิน (${data.weightPct}%)` : needRepair ? `ความทนทานอาวุธต่ำ (${data.minDurPct}%)` : `ยาเหลือน้อย (แดง ${data.potRed} / ฟ้า ${data.potBlue})`;
-                setStatus(`📦 ${reason} กำลังวาร์ปกลับค่าย...`);
+                setStatus(`📦 ${reason} — กำลังปิด Auto ก่อนกลับค่าย...`);
                 sendTelegram(`📦 ${reason} กำลังวาร์ปกลับค่ายเพื่อจัดการของและเติมยา`);
 
+                // Stop the game's native Auto before leaving the farm map.
+                // Never issue a warp while the native farming loop is still enabled.
+                const autoStopped = await setGameAutoEnabled(false);
+                if (!autoStopped) {
+                    setStatus('⛔ ไม่สามารถยืนยันการปิด Auto ได้ — ยกเลิกการกลับค่ายและหยุดไว้ก่อน');
+                    STATE.busy = false;
+                    return;
+                }
+
+                setStatus(`📦 ${reason} — ปิด Auto แล้ว กำลังวาร์ปกลับค่าย...`);
                 const issued = await warpToMap('ค่ายกลางป่า', 'camp');
                 await sleep(4500);
                 const arrived = getGameData().isAtCamp;
