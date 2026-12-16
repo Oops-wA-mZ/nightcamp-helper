@@ -1,0 +1,154 @@
+{
+  "globals": [],
+  "QUIBag": null,
+  "WBAG": null,
+  "NCShop": {
+    "npc": {
+      "type": "object",
+      "keys": [
+        "kind",
+        "npc",
+        "name",
+        "x",
+        "y",
+        "sort",
+        "dead",
+        "face",
+        "t",
+        "wave",
+        "say",
+        "sayT",
+        "near"
+      ]
+    },
+    "stall": {
+      "type": "object",
+      "keys": [
+        "x",
+        "y"
+      ]
+    },
+    "talk": {
+      "type": "number",
+      "value": 240
+    },
+    "POTIONS": {
+      "type": "object",
+      "keys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ]
+    },
+    "GREET": {
+      "type": "object",
+      "keys": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "CHAT": {
+      "type": "object",
+      "keys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "canTrade": {
+      "type": "function",
+      "source": "(game) => !!(here(game) && game.player && game.player.dead <= 0 &&\n    NC.dist(game.player.x, game.player.y, NPC.x, NPC.y) <= NC.Shop.talk)"
+    },
+    "called": {
+      "type": "function",
+      "source": "(game) => !!(NC.GemShop && NC.GemShop.cocoLeftMs && NC.GemShop.cocoLeftMs() > 0 && game && game.player && game.player.dead <= 0 &&\n    !(NC.MAPS && NC.MAPS[game.mapId] && NC.MAPS[game.mapId].pvp))"
+    },
+    "canStock": {
+      "type": "function",
+      "source": "(game) => NC.Shop.canTrade(game) || NC.Shop.called(game)"
+    },
+    "calledNpc": {
+      "type": "object",
+      "keys": [
+        "kind",
+        "npc",
+        "called",
+        "name",
+        "x",
+        "y",
+        "sort",
+        "dead",
+        "face",
+        "t",
+        "wave",
+        "say",
+        "sayT",
+        "near"
+      ]
+    },
+    "BUY_MAX": {
+      "type": "number",
+      "value": 100
+    },
+    "qtyOf": {
+      "type": "function",
+      "source": "(v) => { const s = String(v == null ? '' : v).trim(); if (!/^[0-9]+$/.test(s)) return 0; const n = +s; return n >= 1 && n <= NC.Shop.BUY_MAX ? n : 0; }"
+    },
+    "have": {
+      "type": "function",
+      "source": "(p, q) => (!p || !q ? 0 : q.mat ? NC.matCount(p, q.id) : p[q.key] || 0)"
+    },
+    "buy": {
+      "type": "function",
+      "source": "function (g, id, count) {\n    if (!ready || O.status !== 'online' || g !== game || !snap || !snap.self) { shopNotice('รอเชื่อมต่อเซิร์ฟเวอร์ก่อนซื้อของ'); return false; }\n    if (shopBuy) { shopNotice('กำลังรอผลซื้อของ'); return false; }\n    const item = (NC.Shop.POTIONS || []).find((q) => q.id === id);\n    if (!item || !Number.isInteger(count) || count < 1 || count > 100) return false;\n    if (!(NC.Shop.canStock || NC.Shop.canTrade)(g)) { shopNotice('กรุณาเดินเข้าใกล้ลุงโกโก้ก่อนซื้อของ'); renderShopBuy(); return false; } // (or Uncle Coco called: js/shop.js)\n    const cost = item.price * count;\n    if (g.player.coins < cost) { shopNotice('เหรียญไม่พอซื้อของ'); return false; }\n    const action = { action: 'buy', kind: id, count };\n    shopBuy = { action, item, count, cost, accepted: false };\n    W.send(action);\n    shopNotice('กำลังซื้อของ');\n    renderShopBuy();\n    return true;\n  }"
+    },
+    "soldToday": {
+      "type": "function",
+      "source": "(id) => {\n    const self = NC.Online && NC.Online.enabled && NC.Online.getState ? (NC.Online.getState().lastSnapshot || {}).self : null;\n    if (self) return (self.econ && self.market && self.econ.day === self.market.day ? (self.econ.sold || {})[id] : 0) || 0;\n    return ((NC.Econ && NC.Econ.state && NC.Econ.state.sold) || {})[id] || 0;\n  }"
+    },
+    "render": {
+      "type": "function",
+      "source": "function render() {\n    if (!win || win.hidden) return;\n    const g = G(), p = g.player, shop = nearHim(g);\n    const nextMode = shop ? 'shop' : 'pouch';\n    if (mode !== nextMode) bubble = shop ? pick(S.GREET || ['ยินดีต้อนรับจ้า~']) : AWAY;\n    mode = nextMode;\n    $('sp-title').textContent = 'ร้านลุงโกโก้';\n    $('sp-coins').textContent = fmt(p.coins);\n    $('sp-bubble').textContent = bubble;\n    win.querySelector('.sp-art').classList.toggle('away', !shop);\n    $('sp-mkt-go').hidden = !NC.KTrade;\n    for (const b of $('sp-tabs').children) {\n      b.classList.toggle('on', b.dataset.tab === tab);\n      b.disabled = false; // (2026-10-17, the user: no dead clicks — away from him every tab opens, with a way there)\n      b.title = !shop && STALL_ONLY[b.dataset.tab] ? STALL_ONLY[b.dataset.tab] + 'ได้ที่ร้านลุงโกโก้ กลางค่ายกลางป่า' : '';\n    }\n    // every click rebuilds the panel: keep where its lists were scrolled on the same tab (2026-10-19 Discord: clicking an\n    // item sent the list back to the top; the way js/hub.js keeps its page)\n    const panel = $('sp-panel'), sameTab = panel.dataset.tab === tab;\n    const tops = sameTab ? SCROLLERS.map((s) => { const el = panel.querySelector(s); return el ? el.scrollTop : 0; }) : [];\n    const a = document.activeElement, typing = a && panel.contains(a) && a.dataset.qty ? [a.dataset.qty, a.selectionStart, a.selectionEnd] : null; // (a redraw while typing a count keeps the caret)\n    if (tab === 'buy') renderBuy(p);\n    else if (tab === 'gear' && NC.GEAR) renderGear(p, shop);\n    else if (tab === 'reset') renderReset(p);\n    else renderSell(p, shop);\n    if (!shop || (tab === 'reset' && !atStall(g))) away(g);\n    fit();\n    panel.dataset.tab = tab;\n    if (sameTab) SCROLLERS.forEach((s, i) => { const el = tops[i] && panel.querySelector(s); if (el) el.scrollTop = tops[i]; });\n    const back = typing && tab === 'buy' && panel.querySelector(`[data-qty=\"${CSS.escape(typing[0])}\"]`);\n    if (back) { back.focus(); try { back.setSelectionRange(typing[1], typing[2]); } catch (e) { /* */ } }\n  }"
+    }
+  },
+  "buttons": [
+    {
+      "html": "<button class=\"kw-tab\" data-tab=\"sell\">ขายวัสดุ</button>",
+      "text": "ขายวัสดุ",
+      "onclick": null,
+      "listeners": {}
+    },
+    {
+      "html": "<button class=\"ghost tab on\" data-tab=\"sell\">ขาย<b>56</b></button>",
+      "text": "ขาย\n56",
+      "onclick": null,
+      "listeners": {}
+    },
+    {
+      "html": "<button class=\"ghost bt pr\" data-sellall=\"1\" style=\"height: 28px; padding: 0 12px\">ขายวัสดุทั้งหมด <span class=\"pr\" style=\"margin-left: 2px\"><img src=\"assets/shop/ic_coin.png\" alt=\"\">5,870</span></button>",
+      "text": "ขายวัสดุทั้งหมด\n5,870",
+      "onclick": null,
+      "listeners": {}
+    }
+  ]
+}

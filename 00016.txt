@@ -1,0 +1,12 @@
+{
+  "hasOwn": true,
+  "type": "function",
+  "descriptor": {
+    "configurable": true,
+    "enumerable": true,
+    "writable": true,
+    "getter": null,
+    "setter": null
+  },
+  "aspd": 157
+}

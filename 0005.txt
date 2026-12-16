@@ -1,0 +1,99 @@
+{
+  "player": {
+    "x": 819.6,
+    "y": 1737.2,
+    "vx": 0,
+    "vy": 0,
+    "moving": false,
+    "walk": 34.15761128203182,
+    "dash": null,
+    "dead": 0,
+    "hp": 351,
+    "maxHp": 351
+  },
+  "target": {
+    "type": "object",
+    "value": null,
+    "keys": []
+  },
+  "loot": {
+    "type": "Array",
+    "count": 0,
+    "samples": []
+  },
+  "enemies": {
+    "count": 50,
+    "samples": [
+      {
+        "data": {
+          "kind": "enemy",
+          "type": "frog",
+          "name": "กบบึงใส",
+          "x": 1075.4,
+          "y": 1966.6,
+          "hp": 1179,
+          "maxHp": 1179,
+          "state": "idle",
+          "tgt": null,
+          "hidden": false
+        }
+      },
+      {
+        "data": {
+          "kind": "enemy",
+          "type": "slime_blue",
+          "name": "สไลม์น้ำใส",
+          "x": 1969.6,
+          "y": 2753.2,
+          "hp": 1355,
+          "maxHp": 1355,
+          "state": "idle",
+          "tgt": null,
+          "hidden": false
+        }
+      },
+      {
+        "data": {
+          "kind": "enemy",
+          "type": "slime_blue",
+          "name": "สไลม์น้ำใส",
+          "x": 1636.9,
+          "y": 738.7,
+          "hp": 1230,
+          "maxHp": 1230,
+          "state": "idle",
+          "tgt": null,
+          "hidden": false
+        }
+      },
+      {
+        "data": {
+          "kind": "enemy",
+          "type": "frog",
+          "name": "กบบึงใส",
+          "x": 1916.7,
+          "y": 1562.5,
+          "hp": 1332,
+          "maxHp": 1332,
+          "state": "idle",
+          "tgt": null,
+          "hidden": false
+        }
+      },
+      {
+        "data": {
+          "kind": "enemy",
+          "type": "frog",
+          "name": "กบบึงใส",
+          "x": 836.4,
+          "y": 3173.3,
+          "hp": 1517,
+          "maxHp": 1517,
+          "state": "idle",
+          "tgt": null,
+          "hidden": false
+        }
+      }
+    ]
+  }
+}
