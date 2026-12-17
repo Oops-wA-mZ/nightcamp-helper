@@ -76,7 +76,7 @@
     return { hits: hits.slice(0, 500), structure: structure.slice(0, 100), visitedObjects: visited };
   }
 
-  function snapshot(reason) {
+  function snapshot(reason, deep = true) {
     const game = getGame();
     if (!game) return { at: startedAt(), reason, gameFound: false };
     const roots = {
@@ -108,7 +108,7 @@
       gameFound: true,
       mapId: safeGet(game, 'mapId') ?? safeGet(safeGet(game, 'world') || {}, 'mapId') ?? null,
       summary,
-      inspection: inspect(game, 'game')
+      inspection: deep ? inspect(game, 'game') : undefined
     };
   }
 
@@ -197,7 +197,7 @@
     const start = performance.now();
     state.timer = setInterval(() => {
       if (!state.running) return;
-      state.samples.push({ elapsedMs: Math.round(performance.now() - start), ...snapshot('sample') });
+      state.samples.push({ elapsedMs: Math.round(performance.now() - start), ...snapshot('sample', false) });
       if (performance.now() - start >= 10000) stop();
     }, 100);
   }
