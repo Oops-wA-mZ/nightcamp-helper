@@ -1,1 +1,6193 @@
 
+{
+  "tool": "NightCamp Mouse Navigation Probe",
+  "version": "0.1.0",
+  "startedAt": "2026-12-17T03:18:58.435Z",
+  "stoppedAt": "2026-12-17T03:19:08.436Z",
+  "sampleIntervalMs": 50,
+  "page": "https://play.nightcamp.app/",
+  "events": [
+    {
+      "type": "probe-start",
+      "iso": "2026-12-17T03:18:58.435Z"
+    },
+    {
+      "type": "pointerdown",
+      "t": 32160,
+      "iso": "2026-12-17T03:19:00.199Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 774,
+      "clientY": 449,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1992.9,
+          "y": 2072.8,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 32268,
+      "iso": "2026-12-17T03:19:00.307Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 774,
+      "clientY": 449,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1978.9692888965576,
+          "y": 2066.7278065270107,
+          "vx": -181.9013938776862,
+          "vy": -79.28816041263171,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.9167000087617968,
+          "my": -0.39957614285154913
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 32268,
+      "iso": "2026-12-17T03:19:00.307Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 774,
+      "clientY": 449,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1978.9692888965576,
+          "y": 2066.7278065270107,
+          "vx": -181.9013938776862,
+          "vy": -79.28816041263171,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.9167000087617968,
+          "my": -0.39957614285154913
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 32270,
+      "iso": "2026-12-17T03:19:00.309Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 774,
+      "clientY": 449,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1978.9692888965576,
+          "y": 2066.7278065270107,
+          "vx": -181.9013938776862,
+          "vy": -79.28816041263171,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.9167000087617968,
+          "my": -0.39957614285154913
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 33469,
+      "iso": "2026-12-17T03:19:01.508Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 774,
+      "clientY": 449,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1768.532775510599,
+          "y": 1952.3595699868588,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 33572,
+      "iso": "2026-12-17T03:19:01.611Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 774,
+      "clientY": 449,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1755.2183810564616,
+          "y": 1945.0276402338613,
+          "vx": -173.81839914109452,
+          "vy": -95.71778098289224,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.8759654042164773,
+          "my": -0.48237393235524595
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 33572,
+      "iso": "2026-12-17T03:19:01.611Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 774,
+      "clientY": 449,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1755.2183810564616,
+          "y": 1945.0276402338613,
+          "vx": -173.81839914109452,
+          "vy": -95.71778098289224,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.8759654042164773,
+          "my": -0.48237393235524595
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 33572,
+      "iso": "2026-12-17T03:19:01.611Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 774,
+      "clientY": 449,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1755.2183810564616,
+          "y": 1945.0276402338613,
+          "vx": -173.81839914109452,
+          "vy": -95.71778098289224,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.8759654042164773,
+          "my": -0.48237393235524595
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 34244,
+      "iso": "2026-12-17T03:19:02.283Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 748,
+      "clientY": 375,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1604.6897115081929,
+          "y": 1862.1349758515842,
+          "vx": -230.81179654454638,
+          "vy": -127.10272962521623,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.8759654042164808,
+          "my": -0.4823739323552397
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 34364,
+      "iso": "2026-12-17T03:19:02.403Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 748,
+      "clientY": 375,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1577.0326678501401,
+          "y": 1840.8497088145052,
+          "vx": -199.87883337749028,
+          "vy": -170.19076379110282,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.7356489967158669,
+          "my": -0.6773629408455547
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 34364,
+      "iso": "2026-12-17T03:19:02.404Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 748,
+      "clientY": 375,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1577.0326678501401,
+          "y": 1840.8497088145052,
+          "vx": -199.87883337749028,
+          "vy": -170.19076379110282,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.7356489967158669,
+          "my": -0.6773629408455547
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 34365,
+      "iso": "2026-12-17T03:19:02.404Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 748,
+      "clientY": 375,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1577.0326678501401,
+          "y": 1840.8497088145052,
+          "vx": -199.87883337749028,
+          "vy": -170.19076379110282,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.7356489967158669,
+          "my": -0.6773629408455547
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 35237,
+      "iso": "2026-12-17T03:19:03.276Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 748,
+      "clientY": 375,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1409.2974126227668,
+          "y": 1686.2746302783498,
+          "vx": -193.23590074582057,
+          "vy": -179.1427731722319,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.7333425493953859,
+          "my": -0.6798593275423057
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 35324,
+      "iso": "2026-12-17T03:19:03.363Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 748,
+      "clientY": 375,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1389.7074663352632,
+          "y": 1668.7352623910397,
+          "vx": -197.2507301795277,
+          "vy": -174.67841913869353,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.7537599022975584,
+          "my": -0.6571499141659956
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 35324,
+      "iso": "2026-12-17T03:19:03.363Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 748,
+      "clientY": 375,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1389.7074663352632,
+          "y": 1668.7352623910397,
+          "vx": -197.2507301795277,
+          "vy": -174.67841913869353,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.7537599022975584,
+          "my": -0.6571499141659956
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 35324,
+      "iso": "2026-12-17T03:19:03.363Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 748,
+      "clientY": 375,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1389.7074663352632,
+          "y": 1668.7352623910397,
+          "vx": -197.2507301795277,
+          "vy": -174.67841913869353,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.7537599022975584,
+          "my": -0.6571499141659956
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 36030,
+      "iso": "2026-12-17T03:19:04.069Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 912,
+      "clientY": 468,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1250.8060900950122,
+          "y": 1547.6184892215265,
+          "vx": -198.73021198017003,
+          "vy": -173.02760446627255,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.7541950384831753,
+          "my": -0.656650473179881
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 36124,
+      "iso": "2026-12-17T03:19:04.163Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 918,
+      "clientY": 477,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1253.7603682818556,
+          "y": 1530.2444216158524,
+          "vx": 101.66191194178325,
+          "vy": -171.4861249389242,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.776322975558049,
+          "my": -0.6303353374361119
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 36124,
+      "iso": "2026-12-17T03:19:04.163Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 918,
+      "clientY": 477,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1253.7603682818556,
+          "y": 1530.2444216158524,
+          "vx": 101.66191194178325,
+          "vy": -171.4861249389242,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.776322975558049,
+          "my": -0.6303353374361119
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 36124,
+      "iso": "2026-12-17T03:19:04.163Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 918,
+      "clientY": 477,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1253.7603682818556,
+          "y": 1530.2444216158524,
+          "vx": 101.66191194178325,
+          "vy": -171.4861249389242,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.776322975558049,
+          "my": -0.6303353374361119
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 36597,
+      "iso": "2026-12-17T03:19:04.636Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 960,
+      "clientY": 573,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1333.0687062290795,
+          "y": 1467.8943700303737,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 36720,
+      "iso": "2026-12-17T03:19:04.759Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 591,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1350.6754754358806,
+          "y": 1482.0845332542347,
+          "vx": 173.3769838337487,
+          "vy": 139.7330578350087,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7786041181255554,
+          "my": 0.6275154398402691
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 36720,
+      "iso": "2026-12-17T03:19:04.759Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 591,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1350.6754754358806,
+          "y": 1482.0845332542347,
+          "vx": 173.3769838337487,
+          "vy": 139.7330578350087,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7786041181255554,
+          "my": 0.6275154398402691
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 36721,
+      "iso": "2026-12-17T03:19:04.760Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 591,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1350.6754754358806,
+          "y": 1482.0845332542347,
+          "vx": 173.3769838337487,
+          "vy": 139.7330578350087,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7786041181255554,
+          "my": 0.6275154398402691
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 36900,
+      "iso": "2026-12-17T03:19:04.940Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 960,
+      "clientY": 601,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1383.2260782841615,
+          "y": 1508.3186686613003,
+          "vx": 202.0727112390938,
+          "vy": 162.86035909775106,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7786041181255542,
+          "my": 0.6275154398402705
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 37020,
+      "iso": "2026-12-17T03:19:05.059Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 607,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1400.2644112223509,
+          "y": 1537.3714750354256,
+          "vx": 100.13479501739305,
+          "vy": 236.92383575229917,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.28775682722936646,
+          "my": 0.9577035075548636
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 37020,
+      "iso": "2026-12-17T03:19:05.059Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 607,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1400.2644112223509,
+          "y": 1537.3714750354256,
+          "vx": 100.13479501739305,
+          "vy": 236.92383575229917,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.28775682722936646,
+          "my": 0.9577035075548636
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 37020,
+      "iso": "2026-12-17T03:19:05.060Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 607,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1400.2644112223509,
+          "y": 1537.3714750354256,
+          "vx": 100.13479501739305,
+          "vy": 236.92383575229917,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.28775682722936646,
+          "my": 0.9577035075548636
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 37157,
+      "iso": "2026-12-17T03:19:05.196Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 960,
+      "clientY": 607,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1410.7960088832476,
+          "y": 1570.4822486697462,
+          "vx": 69.93789029998338,
+          "vy": 252.609568642436,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.23216611973873585,
+          "my": 0.9726761500342542
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 37268,
+      "iso": "2026-12-17T03:19:05.307Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 609,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1419.5097683357715,
+          "y": 1595.2400926942832,
+          "vx": 93.02680251620521,
+          "vy": 245.77876519155035,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.385936818902989,
+          "my": 0.9225252147313056
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 37268,
+      "iso": "2026-12-17T03:19:05.307Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 609,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1419.5097683357715,
+          "y": 1595.2400926942832,
+          "vx": 93.02680251620521,
+          "vy": 245.77876519155035,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.385936818902989,
+          "my": 0.9225252147313056
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 37268,
+      "iso": "2026-12-17T03:19:05.307Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 960,
+      "clientY": 609,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1419.5097683357715,
+          "y": 1595.2400926942832,
+          "vx": 93.02680251620521,
+          "vy": 245.77876519155035,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.385936818902989,
+          "my": 0.9225252147313056
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 37525,
+      "iso": "2026-12-17T03:19:05.564Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1022,
+      "clientY": 606,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1439.8132986607136,
+          "y": 1643.7330640596547,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 37628,
+      "iso": "2026-12-17T03:19:05.667Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1025,
+      "clientY": 607,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1452.211176906792,
+          "y": 1652.4858229949,
+          "vx": 162.02890218201136,
+          "vy": 114.39053466992706,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.8169270237993463,
+          "my": 0.5767410491601431
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 37629,
+      "iso": "2026-12-17T03:19:05.668Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1025,
+      "clientY": 607,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1452.211176906792,
+          "y": 1652.4858229949,
+          "vx": 162.02890218201136,
+          "vy": 114.39053466992706,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.8169270237993463,
+          "my": 0.5767410491601431
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 37629,
+      "iso": "2026-12-17T03:19:05.668Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1025,
+      "clientY": 607,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1452.211176906792,
+          "y": 1652.4858229949,
+          "vx": 162.02890218201136,
+          "vy": 114.39053466992706,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.8169270237993463,
+          "my": 0.5767410491601431
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 37791,
+      "iso": "2026-12-17T03:19:05.830Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1040,
+      "clientY": 622,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1485.4003685080252,
+          "y": 1675.9170091684812,
+          "vx": 210.10072855519772,
+          "vy": 148.32868920492197,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.8169270237993458,
+          "my": 0.5767410491601435
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 37900,
+      "iso": "2026-12-17T03:19:05.939Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1061,
+      "clientY": 673,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1506.1189300274891,
+          "y": 1691.6568870650538,
+          "vx": 206.74122157256917,
+          "vy": 160.69560038948455,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7797855818495818,
+          "my": 0.6260466806393188
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 37900,
+      "iso": "2026-12-17T03:19:05.939Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1061,
+      "clientY": 673,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1506.1189300274891,
+          "y": 1691.6568870650538,
+          "vx": 206.74122157256917,
+          "vy": 160.69560038948455,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7797855818495818,
+          "my": 0.6260466806393188
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 37901,
+      "iso": "2026-12-17T03:19:05.940Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1061,
+      "clientY": 673,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1506.1189300274891,
+          "y": 1691.6568870650538,
+          "vx": 206.74122157256917,
+          "vy": 160.69560038948455,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7797855818495818,
+          "my": 0.6260466806393188
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 37998,
+      "iso": "2026-12-17T03:19:06.037Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1065,
+      "clientY": 683,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1526.68657283737,
+          "y": 1707.9722968927924,
+          "vx": 205.58697550383138,
+          "vy": 164.15758056236143,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7785649061010417,
+          "my": 0.627564089944506
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 38108,
+      "iso": "2026-12-17T03:19:06.147Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1065,
+      "clientY": 725,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1545.370023000702,
+          "y": 1726.3453533132758,
+          "vx": 181.1333006719892,
+          "vy": 190.13506258911545,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.6554808411345352,
+          "my": 0.7552118026789318
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 38108,
+      "iso": "2026-12-17T03:19:06.147Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1065,
+      "clientY": 725,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1545.370023000702,
+          "y": 1726.3453533132758,
+          "vx": 181.1333006719892,
+          "vy": 190.13506258911545,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.6554808411345352,
+          "my": 0.7552118026789318
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 38108,
+      "iso": "2026-12-17T03:19:06.147Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1065,
+      "clientY": 725,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1545.370023000702,
+          "y": 1726.3453533132758,
+          "vx": 181.1333006719892,
+          "vy": 190.13506258911545,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.6554808411345352,
+          "my": 0.7552118026789318
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 38198,
+      "iso": "2026-12-17T03:19:06.237Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1069,
+      "clientY": 737,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1562.9513036506983,
+          "y": 1745.875839136955,
+          "vx": 174.3499645092479,
+          "vy": 197.19636523900652,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.6527664654921621,
+          "my": 0.757559200015992
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 38319,
+      "iso": "2026-12-17T03:19:06.358Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1069,
+      "clientY": 754,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1583.6768706782364,
+          "y": 1774.0869339739513,
+          "vx": 149.50459458330474,
+          "vy": 216.50870334418326,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.5490378759126894,
+          "my": 0.8357974699730087
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 38319,
+      "iso": "2026-12-17T03:19:06.358Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1069,
+      "clientY": 754,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1583.6768706782364,
+          "y": 1774.0869339739513,
+          "vx": 149.50459458330474,
+          "vy": 216.50870334418326,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.5490378759126894,
+          "my": 0.8357974699730087
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 38319,
+      "iso": "2026-12-17T03:19:06.358Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1069,
+      "clientY": 754,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1583.6768706782364,
+          "y": 1774.0869339739513,
+          "vx": 149.50459458330474,
+          "vy": 216.50870334418326,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.5490378759126894,
+          "my": 0.8357974699730087
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 38417,
+      "iso": "2026-12-17T03:19:06.457Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1069,
+      "clientY": 754,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1598.3208733376828,
+          "y": 1795.9393024601252,
+          "vx": 145.66651238699455,
+          "vy": 219.4432322941813,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.5478360547175529,
+          "my": 0.8365857141689108
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 38508,
+      "iso": "2026-12-17T03:19:06.547Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1070,
+      "clientY": 757,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1607.8173377573526,
+          "y": 1810.6903415517875,
+          "vx": 141.83976148127894,
+          "vy": 221.9845277010774,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.528716382146163,
+          "my": 0.8487985551650478
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 38508,
+      "iso": "2026-12-17T03:19:06.548Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1070,
+      "clientY": 757,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1607.8173377573526,
+          "y": 1810.6903415517875,
+          "vx": 141.83976148127894,
+          "vy": 221.9845277010774,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.528716382146163,
+          "my": 0.8487985551650478
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 38509,
+      "iso": "2026-12-17T03:19:06.548Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1070,
+      "clientY": 757,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1607.8173377573526,
+          "y": 1810.6903415517875,
+          "vx": 141.83976148127894,
+          "vy": 221.9845277010774,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.528716382146163,
+          "my": 0.8487985551650478
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 38621,
+      "iso": "2026-12-17T03:19:06.660Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1161,
+      "clientY": 736,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1626.4982545178632,
+          "y": 1840.430642542917,
+          "vx": 139.5913905640458,
+          "vy": 223.47147489340085,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.5281056546689917,
+          "my": 0.8491786723102716
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 38734,
+      "iso": "2026-12-17T03:19:06.773Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1200,
+      "clientY": 721,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1644.0202884588366,
+          "y": 1859.611406764085,
+          "vx": 186.74308141483073,
+          "vy": 182.4084089675541,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7688692414098323,
+          "my": 0.6394060443989164
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 38734,
+      "iso": "2026-12-17T03:19:06.773Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1200,
+      "clientY": 721,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1644.0202884588366,
+          "y": 1859.611406764085,
+          "vx": 186.74308141483073,
+          "vy": 182.4084089675541,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7688692414098323,
+          "my": 0.6394060443989164
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 38735,
+      "iso": "2026-12-17T03:19:06.774Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1200,
+      "clientY": 721,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1644.0202884588366,
+          "y": 1859.611406764085,
+          "vx": 186.74308141483073,
+          "vy": 182.4084089675541,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7688692414098323,
+          "my": 0.6394060443989164
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 38829,
+      "iso": "2026-12-17T03:19:06.868Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1258,
+      "clientY": 707,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1663.635250179062,
+          "y": 1877.017907820826,
+          "vx": 199.07316524971594,
+          "vy": 171.4520707926946,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.7711960926561835,
+          "my": 0.6365976646767054
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 38925,
+      "iso": "2026-12-17T03:19:06.964Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1272,
+      "clientY": 712,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1686.9382281658718,
+          "y": 1887.12787354928,
+          "vx": 244.11497557160303,
+          "vy": 79.2311866561779,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.9834388836041661,
+          "my": 0.18124006790826255
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 38925,
+      "iso": "2026-12-17T03:19:06.964Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1272,
+      "clientY": 712,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1686.9382281658718,
+          "y": 1887.12787354928,
+          "vx": 244.11497557160303,
+          "vy": 79.2311866561779,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.9834388836041661,
+          "my": 0.18124006790826255
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 38925,
+      "iso": "2026-12-17T03:19:06.964Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1272,
+      "clientY": 712,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1686.9382281658718,
+          "y": 1887.12787354928,
+          "vx": 244.11497557160303,
+          "vy": 79.2311866561779,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.9834388836041661,
+          "my": 0.18124006790826255
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 39036,
+      "iso": "2026-12-17T03:19:07.076Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1284,
+      "clientY": 715,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1712.2325071370656,
+          "y": 1893.1499083012652,
+          "vx": 255.6647600593644,
+          "vy": 54.22992591779545,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.9848436664877627,
+          "my": 0.17344437891998848
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 39124,
+      "iso": "2026-12-17T03:19:07.164Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1285,
+      "clientY": 716,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1738.053908033382,
+          "y": 1897.7157539101474,
+          "vx": 259.3404909968118,
+          "vy": 43.02127996811934,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.9888715913155158,
+          "my": 0.1487715560485914
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 39125,
+      "iso": "2026-12-17T03:19:07.164Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1285,
+      "clientY": 716,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1738.053908033382,
+          "y": 1897.7157539101474,
+          "vx": 259.3404909968118,
+          "vy": 43.02127996811934,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.9888715913155158,
+          "my": 0.1487715560485914
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 39125,
+      "iso": "2026-12-17T03:19:07.164Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1285,
+      "clientY": 716,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1738.053908033382,
+          "y": 1897.7157539101474,
+          "vx": 259.3404909968118,
+          "vy": 43.02127996811934,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.9888715913155158,
+          "my": 0.1487715560485914
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 39251,
+      "iso": "2026-12-17T03:19:07.290Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 1211,
+      "clientY": 723,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1772.6799003136261,
+          "y": 1903.0972628800225,
+          "vx": 260.4085104858603,
+          "vy": 39.585632885086454,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.9890369076228416,
+          "my": 0.14766853205692307
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 39341,
+      "iso": "2026-12-17T03:19:07.380Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1169,
+      "clientY": 737,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1790.1468980459722,
+          "y": 1904.207812345497,
+          "vx": 262.21501721547367,
+          "vy": 10.875405890229791,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.999474574458668,
+          "my": -0.03241257488482388
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 39341,
+      "iso": "2026-12-17T03:19:07.380Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1169,
+      "clientY": 737,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1790.1468980459722,
+          "y": 1904.207812345497,
+          "vx": 262.21501721547367,
+          "vy": 10.875405890229791,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.999474574458668,
+          "my": -0.03241257488482388
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 39341,
+      "iso": "2026-12-17T03:19:07.380Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 1169,
+      "clientY": 737,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1790.1468980459722,
+          "y": 1904.207812345497,
+          "vx": 262.21501721547367,
+          "vy": 10.875405890229791,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.999474574458668,
+          "my": -0.03241257488482388
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 39461,
+      "iso": "2026-12-17T03:19:07.501Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 978,
+      "clientY": 694,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1825.1633881359353,
+          "y": 1903.7564627006097,
+          "vx": 263.06910609071394,
+          "vy": -8.447456969022896,
+          "moving": true
+        },
+        "input": {
+          "mx": 0.998835570659838,
+          "my": -0.04824419949212315
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 39558,
+      "iso": "2026-12-17T03:19:07.597Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 972,
+      "clientY": 694,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1828.061900615563,
+          "y": 1916.152761917831,
+          "vx": -45.88640851885384,
+          "vy": 162.19330397473908,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5822240480580584,
+          "my": 0.8130283868739686
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 39558,
+      "iso": "2026-12-17T03:19:07.597Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 972,
+      "clientY": 694,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1828.061900615563,
+          "y": 1916.152761917831,
+          "vx": -45.88640851885384,
+          "vy": 162.19330397473908,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5822240480580584,
+          "my": 0.8130283868739686
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 39558,
+      "iso": "2026-12-17T03:19:07.597Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 972,
+      "clientY": 694,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1828.061900615563,
+          "y": 1916.152761917831,
+          "vx": -45.88640851885384,
+          "vy": 162.19330397473908,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5822240480580584,
+          "my": 0.8130283868739686
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 39661,
+      "iso": "2026-12-17T03:19:07.700Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 893,
+      "clientY": 653,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1816.816846249415,
+          "y": 1935.0464452941878,
+          "vx": -133.92530419769216,
+          "vy": 196.11294612372998,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.6254980689034918,
+          "my": 0.780225714648013
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 39764,
+      "iso": "2026-12-17T03:19:07.804Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 887,
+      "clientY": 650,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1798.4002114108916,
+          "y": 1948.0603587726096,
+          "vx": -181.4339434202948,
+          "vy": 134.78991870847096,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5571680573098312,
+          "my": 0.8303997566916725
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 39765,
+      "iso": "2026-12-17T03:19:07.804Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 887,
+      "clientY": 650,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1798.4002114108916,
+          "y": 1948.0603587726096,
+          "vx": -181.4339434202948,
+          "vy": 134.78991870847096,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5571680573098312,
+          "my": 0.8303997566916725
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 39765,
+      "iso": "2026-12-17T03:19:07.804Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 887,
+      "clientY": 650,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1798.4002114108916,
+          "y": 1948.0603587726096,
+          "vx": -181.4339434202948,
+          "vy": 134.78991870847096,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5571680573098312,
+          "my": 0.8303997566916725
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 39881,
+      "iso": "2026-12-17T03:19:07.920Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 873,
+      "clientY": 643,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1784.6997495012324,
+          "y": 1976.4735265667148,
+          "vx": -75.6421976691125,
+          "vy": 238.4020762510567,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.20160501995708835,
+          "my": 0.9794669039472962
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 39988,
+      "iso": "2026-12-17T03:19:08.027Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 868,
+      "clientY": 642,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1795.0800203655176,
+          "y": 1983.8419249246479,
+          "vx": -119.80844364508664,
+          "vy": 229.53716545205137,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5295522146052465,
+          "my": 0.8482773438013531
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 39988,
+      "iso": "2026-12-17T03:19:08.027Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 868,
+      "clientY": 642,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1795.0800203655176,
+          "y": 1983.8419249246479,
+          "vx": -119.80844364508664,
+          "vy": 229.53716545205137,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5295522146052465,
+          "my": 0.8482773438013531
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 39989,
+      "iso": "2026-12-17T03:19:08.028Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 868,
+      "clientY": 642,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1795.0800203655176,
+          "y": 1983.8419249246479,
+          "vx": -119.80844364508664,
+          "vy": 229.53716545205137,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5295522146052465,
+          "my": 0.8482773438013531
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 40127,
+      "iso": "2026-12-17T03:19:08.166Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 2,
+      "clientX": 889,
+      "clientY": 645,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1800.5956308335171,
+          "y": 1986.000605023095,
+          "vx": -147.06377646821352,
+          "vy": 217.4049510362818,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.5826470197727665,
+          "my": 0.812725322818179
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 40221,
+      "iso": "2026-12-17T03:19:08.260Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 901,
+      "clientY": 651,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1804.0586317279774,
+          "y": 1986.8653342623297,
+          "vx": -115.78637678555803,
+          "vy": 235.5049077546022,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.4051411436819513,
+          "my": 0.9142541515881022
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 40221,
+      "iso": "2026-12-17T03:19:08.260Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 901,
+      "clientY": 651,
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1804.0586317279774,
+          "y": 1986.8653342623297,
+          "vx": -115.78637678555803,
+          "vy": 235.5049077546022,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.4051411436819513,
+          "my": 0.9142541515881022
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "contextmenu",
+      "t": 40221,
+      "iso": "2026-12-17T03:19:08.260Z",
+      "trusted": true,
+      "button": 2,
+      "buttons": 0,
+      "clientX": 901,
+      "clientY": 651,
+      "pointerType": "mouse",
+      "target": "CANVAS",
+      "targetId": "view",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1804.0586317279774,
+          "y": 1986.8653342623297,
+          "vx": -115.78637678555803,
+          "vy": 235.5049077546022,
+          "moving": true
+        },
+        "input": {
+          "mx": -0.4051411436819513,
+          "my": 0.9142541515881022
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerdown",
+      "t": 43559,
+      "iso": "2026-12-17T03:19:11.598Z",
+      "trusted": true,
+      "button": 0,
+      "buttons": 1,
+      "clientX": 1780,
+      "clientY": 915,
+      "pointerType": "mouse",
+      "target": "BUTTON",
+      "targetId": "nc-mp-copy",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1725.1246617222332,
+          "y": 2155.196681644512,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mousedown",
+      "t": 43559,
+      "iso": "2026-12-17T03:19:11.598Z",
+      "trusted": true,
+      "button": 0,
+      "buttons": 1,
+      "clientX": 1780,
+      "clientY": 915,
+      "target": "BUTTON",
+      "targetId": "nc-mp-copy",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1725.1246617222332,
+          "y": 2155.196681644512,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "pointerup",
+      "t": 43652,
+      "iso": "2026-12-17T03:19:11.691Z",
+      "trusted": true,
+      "button": 0,
+      "buttons": 0,
+      "clientX": 1780,
+      "clientY": 915,
+      "pointerType": "mouse",
+      "target": "BUTTON",
+      "targetId": "nc-mp-copy",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1725.1224234299193,
+          "y": 2155.2008840509875,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "mouseup",
+      "t": 43652,
+      "iso": "2026-12-17T03:19:11.691Z",
+      "trusted": true,
+      "button": 0,
+      "buttons": 0,
+      "clientX": 1780,
+      "clientY": 915,
+      "target": "BUTTON",
+      "targetId": "nc-mp-copy",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1725.1224234299193,
+          "y": 2155.2008840509875,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    },
+    {
+      "type": "click",
+      "t": 43653,
+      "iso": "2026-12-17T03:19:11.692Z",
+      "trusted": true,
+      "button": 0,
+      "buttons": 0,
+      "clientX": 1780,
+      "clientY": 915,
+      "pointerType": "mouse",
+      "target": "BUTTON",
+      "targetId": "nc-mp-copy",
+      "state": {
+        "gameFound": true,
+        "mapId": "camp",
+        "player": {
+          "x": 1725.1224234299193,
+          "y": 2155.2008840509875,
+          "vx": 0,
+          "vy": 0,
+          "moving": false
+        },
+        "input": {
+          "mx": 0,
+          "my": 0
+        },
+        "camera": null
+      }
+    }
+  ],
+  "samples": [
+    {
+      "t": 30396,
+      "iso": "2026-12-17T03:18:58.435Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30465,
+      "iso": "2026-12-17T03:18:58.504Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30497,
+      "iso": "2026-12-17T03:18:58.537Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30552,
+      "iso": "2026-12-17T03:18:58.592Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30607,
+      "iso": "2026-12-17T03:18:58.646Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30654,
+      "iso": "2026-12-17T03:18:58.693Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30698,
+      "iso": "2026-12-17T03:18:58.737Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30753,
+      "iso": "2026-12-17T03:18:58.792Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30807,
+      "iso": "2026-12-17T03:18:58.846Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30854,
+      "iso": "2026-12-17T03:18:58.893Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30908,
+      "iso": "2026-12-17T03:18:58.947Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 30948,
+      "iso": "2026-12-17T03:18:58.987Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31007,
+      "iso": "2026-12-17T03:18:59.046Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31054,
+      "iso": "2026-12-17T03:18:59.093Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31113,
+      "iso": "2026-12-17T03:18:59.152Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31151,
+      "iso": "2026-12-17T03:18:59.190Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31198,
+      "iso": "2026-12-17T03:18:59.237Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31253,
+      "iso": "2026-12-17T03:18:59.292Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31308,
+      "iso": "2026-12-17T03:18:59.347Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31352,
+      "iso": "2026-12-17T03:18:59.391Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31406,
+      "iso": "2026-12-17T03:18:59.445Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31448,
+      "iso": "2026-12-17T03:18:59.487Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31511,
+      "iso": "2026-12-17T03:18:59.550Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31551,
+      "iso": "2026-12-17T03:18:59.590Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31606,
+      "iso": "2026-12-17T03:18:59.645Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31650,
+      "iso": "2026-12-17T03:18:59.689Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31697,
+      "iso": "2026-12-17T03:18:59.736Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31751,
+      "iso": "2026-12-17T03:18:59.790Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31801,
+      "iso": "2026-12-17T03:18:59.840Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31851,
+      "iso": "2026-12-17T03:18:59.890Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31901,
+      "iso": "2026-12-17T03:18:59.940Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 31948,
+      "iso": "2026-12-17T03:18:59.987Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 32000,
+      "iso": "2026-12-17T03:19:00.039Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 32047,
+      "iso": "2026-12-17T03:19:00.087Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 32100,
+      "iso": "2026-12-17T03:19:00.139Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 32147,
+      "iso": "2026-12-17T03:19:00.186Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1992.9,
+        "y": 2072.8,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 32200,
+      "iso": "2026-12-17T03:19:00.239Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1989.9188463300088,
+        "y": 2071.500558663339,
+        "vx": -89.79378524070094,
+        "vy": -39.13979929702705,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617968,
+        "my": -0.3995761428515494
+      },
+      "camera": null
+    },
+    {
+      "t": 32247,
+      "iso": "2026-12-17T03:19:00.286Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1985.026605312684,
+        "y": 2069.368102268751,
+        "vx": -146.47428195579982,
+        "vy": -63.84599983794379,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.916700008761797,
+        "my": -0.3995761428515491
+      },
+      "camera": null
+    },
+    {
+      "t": 32300,
+      "iso": "2026-12-17T03:19:00.339Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1972.1718358554613,
+        "y": 2063.7648960422116,
+        "vx": -204.12771895186023,
+        "vy": -88.9762908348175,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617967,
+        "my": -0.39957614285154935
+      },
+      "camera": null
+    },
+    {
+      "t": 32347,
+      "iso": "2026-12-17T03:19:00.386Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1964.9100345699426,
+        "y": 2060.599582940774,
+        "vx": -218.07211067625775,
+        "vy": -95.05444749063763,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617966,
+        "my": -0.39957614285154974
+      },
+      "camera": null
+    },
+    {
+      "t": 32398,
+      "iso": "2026-12-17T03:19:00.437Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1949.644674337149,
+        "y": 2053.945635408584,
+        "vx": -232.29624434088328,
+        "vy": -101.25453957178975,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617965,
+        "my": -0.39957614285155
+      },
+      "camera": null
+    },
+    {
+      "t": 32447,
+      "iso": "2026-12-17T03:19:00.486Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1941.770535716783,
+        "y": 2050.513413407786,
+        "vx": -235.7526533043677,
+        "vy": -102.76113774845207,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617956,
+        "my": -0.39957614285155213
+      },
+      "camera": null
+    },
+    {
+      "t": 32497,
+      "iso": "2026-12-17T03:19:00.536Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1925.9044276981285,
+        "y": 2043.597608691341,
+        "vx": -239.26519559929054,
+        "vy": -104.29220362430442,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617947,
+        "my": -0.39957614285155385
+      },
+      "camera": null
+    },
+    {
+      "t": 32548,
+      "iso": "2026-12-17T03:19:00.588Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1917.8603831534579,
+        "y": 2040.0913271800896,
+        "vx": -240.12073267671283,
+        "vy": -104.66511973884087,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617949,
+        "my": -0.39957614285155346
+      },
+      "camera": null
+    },
+    {
+      "t": 32599,
+      "iso": "2026-12-17T03:19:00.639Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1901.8458653283597,
+        "y": 2033.110832796956,
+        "vx": -240.98691494235726,
+        "vy": -105.04267593542069,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617948,
+        "my": -0.399576142851554
+      },
+      "camera": null
+    },
+    {
+      "t": 32646,
+      "iso": "2026-12-17T03:19:00.686Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1893.814008584195,
+        "y": 2029.6098637699079,
+        "vx": -241.1968992241878,
+        "vy": -105.1342050164628,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617951,
+        "my": -0.39957614285155324
+      },
+      "camera": null
+    },
+    {
+      "t": 32700,
+      "iso": "2026-12-17T03:19:00.739Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1877.738768896697,
+        "y": 2022.6029016139669,
+        "vx": -241.41129101562126,
+        "vy": -105.22765526655661,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617955,
+        "my": -0.39957614285155246
+      },
+      "camera": null
+    },
+    {
+      "t": 32747,
+      "iso": "2026-12-17T03:19:00.786Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1869.722196542025,
+        "y": 2019.1085948290274,
+        "vx": -241.46302273107892,
+        "vy": -105.2502043656381,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617957,
+        "my": -0.39957614285155163
+      },
+      "camera": null
+    },
+    {
+      "t": 32799,
+      "iso": "2026-12-17T03:19:00.839Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1853.6137552064101,
+        "y": 2012.0871605596753,
+        "vx": -241.5160874792543,
+        "vy": -105.27333451420809,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617971,
+        "my": -0.3995761428515487
+      },
+      "camera": null
+    },
+    {
+      "t": 32847,
+      "iso": "2026-12-17T03:19:00.887Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1845.5708430881464,
+        "y": 2008.5813726565525,
+        "vx": -241.52889244032514,
+        "vy": -105.27891600968653,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617967,
+        "my": -0.3995761428515499
+      },
+      "camera": null
+    },
+    {
+      "t": 32898,
+      "iso": "2026-12-17T03:19:00.937Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1829.460161384282,
+        "y": 2001.5589618434074,
+        "vx": -241.5419780461174,
+        "vy": -105.2846198340996,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.9167000087617962,
+        "my": -0.3995761428515503
+      },
+      "camera": null
+    },
+    {
+      "t": 32947,
+      "iso": "2026-12-17T03:19:00.986Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1821.9218471879685,
+        "y": 1997.283250327565,
+        "vx": -227.05765651545332,
+        "vy": -128.7864914410339,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7687981752265416,
+        "my": -0.6394914899889909
+      },
+      "camera": null
+    },
+    {
+      "t": 32999,
+      "iso": "2026-12-17T03:19:01.038Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1807.7353858203169,
+        "y": 1987.2502625294242,
+        "vx": -209.29067907533332,
+        "vy": -156.28086166392325,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7467414865590997,
+        "my": -0.6651143903506418
+      },
+      "camera": null
+    },
+    {
+      "t": 33047,
+      "iso": "2026-12-17T03:19:01.086Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1800.9273190924196,
+        "y": 1981.7649001920836,
+        "vx": -203.83433317057506,
+        "vy": -164.23240530960166,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7388304712463899,
+        "my": -0.6738913375002215
+      },
+      "camera": null
+    },
+    {
+      "t": 33100,
+      "iso": "2026-12-17T03:19:01.139Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1787.7455903150576,
+        "y": 1970.327986523776,
+        "vx": -196.66505628974818,
+        "vy": -174.06540439639102,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7264364550005338,
+        "my": -0.6872336406537863
+      },
+      "camera": null
+    },
+    {
+      "t": 33148,
+      "iso": "2026-12-17T03:19:01.187Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1781.2793361699228,
+        "y": 1964.4260762238346,
+        "vx": -194.1818061601823,
+        "vy": -177.2345435417623,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7210653805319337,
+        "my": -0.6928670269238809
+      },
+      "camera": null
+    },
+    {
+      "t": 33199,
+      "iso": "2026-12-17T03:19:01.238Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1768.532775510599,
+        "y": 1952.3595699868588,
+        "vx": -190.12305885138113,
+        "vy": -182.032330895033,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.709036360808435,
+        "my": -0.7051719216272941
+      },
+      "camera": null
+    },
+    {
+      "t": 33247,
+      "iso": "2026-12-17T03:19:01.286Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1768.532775510599,
+        "y": 1952.3595699868588,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 33299,
+      "iso": "2026-12-17T03:19:01.338Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1768.532775510599,
+        "y": 1952.3595699868588,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 33348,
+      "iso": "2026-12-17T03:19:01.387Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1768.532775510599,
+        "y": 1952.3595699868588,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 33398,
+      "iso": "2026-12-17T03:19:01.437Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1768.532775510599,
+        "y": 1952.3595699868588,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 33447,
+      "iso": "2026-12-17T03:19:01.486Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1768.532775510599,
+        "y": 1952.3595699868588,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 33499,
+      "iso": "2026-12-17T03:19:01.538Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1765.653389380923,
+        "y": 1950.7739584964331,
+        "vx": -86.20916555916453,
+        "vy": -47.47339791693611,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164775,
+        "my": -0.4823739323552458
+      },
+      "camera": null
+    },
+    {
+      "t": 33547,
+      "iso": "2026-12-17T03:19:01.587Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1761.0065337478595,
+        "y": 1948.2150423405915,
+        "vx": -139.96553111636592,
+        "vy": -77.07578782655527,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164776,
+        "my": -0.4823739323552457
+      },
+      "camera": null
+    },
+    {
+      "t": 33599,
+      "iso": "2026-12-17T03:19:01.638Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1748.7229805504346,
+        "y": 1941.4507730776554,
+        "vx": -195.05707225308174,
+        "vy": -107.4134281143,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164775,
+        "my": -0.48237393235524567
+      },
+      "camera": null
+    },
+    {
+      "t": 33648,
+      "iso": "2026-12-17T03:19:01.687Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1741.7838656408553,
+        "y": 1937.6295626395643,
+        "vx": -208.38182911647138,
+        "vy": -114.75106420692623,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164777,
+        "my": -0.4823739323552453
+      },
+      "camera": null
+    },
+    {
+      "t": 33699,
+      "iso": "2026-12-17T03:19:01.738Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1727.1516183840345,
+        "y": 1929.5719217618628,
+        "vx": -221.99862300040576,
+        "vy": -122.24951834706364,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.875965404216478,
+        "my": -0.48237393235524506
+      },
+      "camera": null
+    },
+    {
+      "t": 33747,
+      "iso": "2026-12-17T03:19:01.786Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1719.6724313869072,
+        "y": 1925.4533060890765,
+        "vx": -225.2767167808868,
+        "vy": -124.05468893931352,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.875965404216478,
+        "my": -0.48237393235524473
+      },
+      "camera": null
+    },
+    {
+      "t": 33799,
+      "iso": "2026-12-17T03:19:01.838Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1704.4883868214756,
+        "y": 1917.0918031680383,
+        "vx": -228.63623032845302,
+        "vy": -125.90469551827147,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164785,
+        "my": -0.48237393235524356
+      },
+      "camera": null
+    },
+    {
+      "t": 33854,
+      "iso": "2026-12-17T03:19:01.894Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1689.1670863347945,
+        "y": 1908.654716578794,
+        "vx": -229.95976226842805,
+        "vy": -126.63353401281744,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164786,
+        "my": -0.48237393235524406
+      },
+      "camera": null
+    },
+    {
+      "t": 33898,
+      "iso": "2026-12-17T03:19:01.938Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1681.4757378836657,
+        "y": 1904.4192684896036,
+        "vx": -230.27989374637417,
+        "vy": -126.80982302964873,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164784,
+        "my": -0.48237393235524423
+      },
+      "camera": null
+    },
+    {
+      "t": 33947,
+      "iso": "2026-12-17T03:19:01.986Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1673.8238180152975,
+        "y": 1900.205532810997,
+        "vx": -230.4795141074254,
+        "vy": -126.9197493555913,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.875965404216479,
+        "my": -0.4823739323552432
+      },
+      "camera": null
+    },
+    {
+      "t": 33999,
+      "iso": "2026-12-17T03:19:02.038Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1658.4859583508714,
+        "y": 1891.7593274647254,
+        "vx": -230.6839065078167,
+        "vy": -127.03230353346802,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164795,
+        "my": -0.4823739323552422
+      },
+      "camera": null
+    },
+    {
+      "t": 34059,
+      "iso": "2026-12-17T03:19:02.098Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1643.0949952897927,
+        "y": 1883.2838793034505,
+        "vx": -230.7646162391337,
+        "vy": -127.07674851986502,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164791,
+        "my": -0.4823739323552429
+      },
+      "camera": null
+    },
+    {
+      "t": 34097,
+      "iso": "2026-12-17T03:19:02.136Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1635.432964955231,
+        "y": 1879.064576024443,
+        "vx": -230.7840462217354,
+        "vy": -127.08744816287359,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164803,
+        "my": -0.4823739323552409
+      },
+      "camera": null
+    },
+    {
+      "t": 34147,
+      "iso": "2026-12-17T03:19:02.186Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1627.724368167757,
+        "y": 1874.8196296744889,
+        "vx": -230.79631100222187,
+        "vy": -127.09420209443775,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164798,
+        "my": -0.48237393235524123
+      },
+      "camera": null
+    },
+    {
+      "t": 34198,
+      "iso": "2026-12-17T03:19:02.237Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1612.3526631534737,
+        "y": 1866.3547864751424,
+        "vx": -230.80878631189688,
+        "vy": -127.10107195956721,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8759654042164805,
+        "my": -0.48237393235524045
+      },
+      "camera": null
+    },
+    {
+      "t": 34255,
+      "iso": "2026-12-17T03:19:02.294Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1597.423667851524,
+        "y": 1857.2685808831732,
+        "vx": -217.54621726553046,
+        "vy": -145.70044815601568,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7411554579208357,
+        "my": -0.6713334396513826
+      },
+      "camera": null
+    },
+    {
+      "t": 34298,
+      "iso": "2026-12-17T03:19:02.337Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1590.464052112739,
+        "y": 1852.020247570327,
+        "vx": -208.9974696332044,
+        "vy": -157.60760699239057,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7385344951124475,
+        "my": -0.6742156921408773
+      },
+      "camera": null
+    },
+    {
+      "t": 34346,
+      "iso": "2026-12-17T03:19:02.386Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1583.7086208849469,
+        "y": 1846.5340803251268,
+        "vx": -203.47684421060606,
+        "vy": -165.246001361443,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7367995043194073,
+        "my": -0.6761113003305563
+      },
+      "camera": null
+    },
+    {
+      "t": 34398,
+      "iso": "2026-12-17T03:19:02.437Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1570.4541026638167,
+        "y": 1835.0767126229637,
+        "vx": -197.55451009978077,
+        "vy": -173.36324899521932,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.734880526677871,
+        "my": -0.6781965876570414
+      },
+      "camera": null
+    },
+    {
+      "t": 34447,
+      "iso": "2026-12-17T03:19:02.486Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1563.925764555955,
+        "y": 1829.2356316832422,
+        "vx": -196.0461894252556,
+        "vy": -175.40783602764827,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7343704424835532,
+        "my": -0.6787488881806807
+      },
+      "camera": null
+    },
+    {
+      "t": 34497,
+      "iso": "2026-12-17T03:19:02.536Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1550.936152241145,
+        "y": 1817.419454590732,
+        "vx": -194.4280730301384,
+        "vy": -177.58019858354055,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.733803266904852,
+        "my": -0.6793620282881336
+      },
+      "camera": null
+    },
+    {
+      "t": 34547,
+      "iso": "2026-12-17T03:19:02.586Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1544.494852128495,
+        "y": 1811.5055878401802,
+        "vx": -194.01506363403658,
+        "vy": -178.12851658288216,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.733651058728622,
+        "my": -0.6795263968576734
+      },
+      "camera": null
+    },
+    {
+      "t": 34599,
+      "iso": "2026-12-17T03:19:02.638Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1538.0237904036417,
+        "y": 1805.5441747242633,
+        "vx": -193.74436301956058,
+        "vy": -178.48542263223464,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7335494814095223,
+        "my": -0.6796360484287316
+      },
+      "camera": null
+    },
+    {
+      "t": 34655,
+      "iso": "2026-12-17T03:19:02.694Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1518.7168776914777,
+        "y": 1787.693735006183,
+        "vx": -193.38004303874115,
+        "vy": -178.96036885494695,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7334093858109031,
+        "my": -0.6797872261262886
+      },
+      "camera": null
+    },
+    {
+      "t": 34697,
+      "iso": "2026-12-17T03:19:02.737Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1512.25963372945,
+        "y": 1781.7143434861518,
+        "vx": -193.33065754573641,
+        "vy": -179.02369820452682,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333883038098024,
+        "my": -0.6798099703850932
+      },
+      "camera": null
+    },
+    {
+      "t": 34747,
+      "iso": "2026-12-17T03:19:02.786Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1505.8421249294174,
+        "y": 1775.7693953327325,
+        "vx": -193.2984578322941,
+        "vy": -179.06470341624515,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333739600099811,
+        "my": -0.6798254443452958
+      },
+      "camera": null
+    },
+    {
+      "t": 34798,
+      "iso": "2026-12-17T03:19:02.837Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1492.9703269113102,
+        "y": 1763.8413134311281,
+        "vx": -193.26324816474684,
+        "vy": -179.109111330148,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333575692820039,
+        "my": -0.6798431257112121
+      },
+      "camera": null
+    },
+    {
+      "t": 34856,
+      "iso": "2026-12-17T03:19:02.895Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1480.09981154475,
+        "y": 1751.9116293261268,
+        "vx": -193.2479365667824,
+        "vy": -179.12815778152412,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333498110995746,
+        "my": -0.6798514944899497
+      },
+      "camera": null
+    },
+    {
+      "t": 34897,
+      "iso": "2026-12-17T03:19:02.936Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1473.6647897143425,
+        "y": 1745.9464962574666,
+        "vx": -193.24389881101715,
+        "vy": -179.13312518496608,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333476295734972,
+        "my": -0.6798538476753168
+      },
+      "camera": null
+    },
+    {
+      "t": 34947,
+      "iso": "2026-12-17T03:19:02.986Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1467.22985722036,
+        "y": 1739.9812540384924,
+        "vx": -193.24121603552828,
+        "vy": -179.13640297221627,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333461063144916,
+        "my": -0.6798554907871045
+      },
+      "camera": null
+    },
+    {
+      "t": 34998,
+      "iso": "2026-12-17T03:19:03.037Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1454.3601511130441,
+        "y": 1728.0505771449284,
+        "vx": -193.23823270096662,
+        "vy": -179.14001302435085,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333442878916585,
+        "my": -0.6798574522770758
+      },
+      "camera": null
+    },
+    {
+      "t": 35054,
+      "iso": "2026-12-17T03:19:03.093Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1441.490556268427,
+        "y": 1716.1197669073708,
+        "vx": -193.2368893717148,
+        "vy": -179.1416163354621,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333433723985455,
+        "my": -0.6798584397939973
+      },
+      "camera": null
+    },
+    {
+      "t": 35097,
+      "iso": "2026-12-17T03:19:03.137Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1435.0364564314323,
+        "y": 1710.1364224391818,
+        "vx": -193.23652206570497,
+        "vy": -179.14204994577574,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333430965640477,
+        "my": -0.6798587373284644
+      },
+      "camera": null
+    },
+    {
+      "t": 35147,
+      "iso": "2026-12-17T03:19:03.186Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1428.6403357668019,
+        "y": 1704.2068109536303,
+        "vx": -193.2362738559208,
+        "vy": -179.14234095323144,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333428948098949,
+        "my": -0.6798589549545135
+      },
+      "camera": null
+    },
+    {
+      "t": 35200,
+      "iso": "2026-12-17T03:19:03.239Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1415.7514917076774,
+        "y": 1692.2579989023025,
+        "vx": -193.2359836000535,
+        "vy": -179.14267800432125,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7333426344333273,
+        "my": -0.6798592358145822
+      },
+      "camera": null
+    },
+    {
+      "t": 35253,
+      "iso": "2026-12-17T03:19:03.292Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1402.8173682864845,
+        "y": 1680.3988957163283,
+        "vx": -195.182058321718,
+        "vy": -176.9799566873555,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7532112966903673,
+        "my": -0.6577786425067442
+      },
+      "camera": null
+    },
+    {
+      "t": 35298,
+      "iso": "2026-12-17T03:19:03.337Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1396.2759156502411,
+        "y": 1674.5520537483576,
+        "vx": -196.44001910642845,
+        "vy": -175.58083987902066,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7535410358686792,
+        "my": -0.6574008725746855
+      },
+      "camera": null
+    },
+    {
+      "t": 35355,
+      "iso": "2026-12-17T03:19:03.394Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1383.1017869196176,
+        "y": 1662.9205047174673,
+        "vx": -197.77483280375824,
+        "vy": -174.0945411249221,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7539049919065169,
+        "my": -0.6569834573095694
+      },
+      "camera": null
+    },
+    {
+      "t": 35397,
+      "iso": "2026-12-17T03:19:03.436Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1376.5244985961704,
+        "y": 1657.1530136565325,
+        "vx": -198.1110940797301,
+        "vy": -173.7196102691235,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7540014990393455,
+        "my": -0.6568726965298676
+      },
+      "camera": null
+    },
+    {
+      "t": 35452,
+      "iso": "2026-12-17T03:19:03.492Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1363.3110839566498,
+        "y": 1645.6047359088175,
+        "vx": -198.47011096602307,
+        "vy": -173.31883112169203,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541081085769268,
+        "my": -0.6567503030669494
+      },
+      "camera": null
+    },
+    {
+      "t": 35497,
+      "iso": "2026-12-17T03:19:03.536Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1356.679127310777,
+        "y": 1639.81930197147,
+        "vx": -198.56157622373553,
+        "vy": -173.2165849505261,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541366244381925,
+        "my": -0.6567175585295164
+      },
+      "camera": null
+    },
+    {
+      "t": 35553,
+      "iso": "2026-12-17T03:19:03.593Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1343.4695874923177,
+        "y": 1628.3062126670197,
+        "vx": -198.65882919692174,
+        "vy": -173.10773755077795,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541685113894817,
+        "my": -0.6566809395959146
+      },
+      "camera": null
+    },
+    {
+      "t": 35597,
+      "iso": "2026-12-17T03:19:03.636Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1336.8534192150137,
+        "y": 1622.5426544272582,
+        "vx": -198.68373205114443,
+        "vy": -173.07982701984648,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541770826911649,
+        "my": -0.6566710957118821
+      },
+      "camera": null
+    },
+    {
+      "t": 35653,
+      "iso": "2026-12-17T03:19:03.692Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1323.5799092244201,
+        "y": 1610.98253393321,
+        "vx": -198.71051637611538,
+        "vy": -173.04977138961985,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541867920264338,
+        "my": -0.6566599445168533
+      },
+      "camera": null
+    },
+    {
+      "t": 35697,
+      "iso": "2026-12-17T03:19:03.736Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1317.002365241392,
+        "y": 1605.25484033546,
+        "vx": -198.71734087699906,
+        "vy": -173.04210265107255,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541894430634768,
+        "my": -0.6566568997365388
+      },
+      "camera": null
+    },
+    {
+      "t": 35757,
+      "iso": "2026-12-17T03:19:03.796Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1303.747520752548,
+        "y": 1593.713379640547,
+        "vx": -198.7247746299307,
+        "vy": -173.0337391884976,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541924622511825,
+        "my": -0.6566534320960323
+      },
+      "camera": null
+    },
+    {
+      "t": 35799,
+      "iso": "2026-12-17T03:19:03.838Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1297.149794549478,
+        "y": 1587.968731249969,
+        "vx": -198.72669286355497,
+        "vy": -173.03157802944827,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541933009063575,
+        "my": -0.6566524688661213
+      },
+      "camera": null
+    },
+    {
+      "t": 35852,
+      "iso": "2026-12-17T03:19:03.891Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1283.9144848588408,
+        "y": 1576.4449544125887,
+        "vx": -198.72878965567875,
+        "vy": -173.02921283168607,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.754194274428851,
+        "my": -0.6566513507324411
+      },
+      "camera": null
+    },
+    {
+      "t": 35897,
+      "iso": "2026-12-17T03:19:03.936Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1277.2769248953277,
+        "y": 1570.6657994759275,
+        "vx": -198.72934022489622,
+        "vy": -173.0285909179607,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541945493459804,
+        "my": -0.6566510349773416
+      },
+      "camera": null
+    },
+    {
+      "t": 35953,
+      "iso": "2026-12-17T03:19:03.992Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1264.041518639846,
+        "y": 1559.1421317291315,
+        "vx": -198.72994420071063,
+        "vy": -173.02790784344953,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541948759917501,
+        "my": -0.6566506598091476
+      },
+      "camera": null
+    },
+    {
+      "t": 35997,
+      "iso": "2026-12-17T03:19:04.037Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1257.4238061539527,
+        "y": 1553.3803084502542,
+        "vx": -198.73010468145645,
+        "vy": -173.02772609239202,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.7541949710999486,
+        "my": -0.6566505505727893
+      },
+      "camera": null
+    },
+    {
+      "t": 36053,
+      "iso": "2026-12-17T03:19:04.092Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1249.0273223583415,
+        "y": 1541.75450508258,
+        "vx": -53.41644854867559,
+        "vy": -176.09561978820315,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7258068275614487,
+        "my": -0.6878985746933814
+      },
+      "camera": null
+    },
+    {
+      "t": 36097,
+      "iso": "2026-12-17T03:19:04.136Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1250.385192805389,
+        "y": 1535.9377609638236,
+        "vx": 40.77689030171673,
+        "vy": -174.67700056323142,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7566275462590729,
+        "my": -0.6538461258139979
+      },
+      "camera": null
+    },
+    {
+      "t": 36154,
+      "iso": "2026-12-17T03:19:04.193Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1258.4827739899195,
+        "y": 1524.6384978140056,
+        "vx": 141.3893924570039,
+        "vy": -167.84202999541287,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7894819057406693,
+        "my": -0.6137738349816496
+      },
+      "camera": null
+    },
+    {
+      "t": 36197,
+      "iso": "2026-12-17T03:19:04.236Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1264.0478965677908,
+        "y": 1519.1643809143268,
+        "vx": 167.1207981342532,
+        "vy": -164.38789488522866,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7986530484041396,
+        "my": -0.6017917482607876
+      },
+      "camera": null
+    },
+    {
+      "t": 36255,
+      "iso": "2026-12-17T03:19:04.294Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1276.6624028532328,
+        "y": 1508.502611983665,
+        "vx": 194.9079960428625,
+        "vy": -158.81391340175676,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8099892954937845,
+        "my": -0.5864446616565646
+      },
+      "camera": null
+    },
+    {
+      "t": 36298,
+      "iso": "2026-12-17T03:19:04.337Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1283.3945240326811,
+        "y": 1503.2837382023752,
+        "vx": 202.16580118465484,
+        "vy": -156.72293637508054,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8136085609573641,
+        "my": -0.5814130283515216
+      },
+      "camera": null
+    },
+    {
+      "t": 36354,
+      "iso": "2026-12-17T03:19:04.393Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1297.3099154023712,
+        "y": 1492.9898882578093,
+        "vx": 210.2533109299815,
+        "vy": -153.63993736752258,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8186677647305428,
+        "my": -0.5742674385607256
+      },
+      "camera": null
+    },
+    {
+      "t": 36397,
+      "iso": "2026-12-17T03:19:04.436Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1304.3639046165495,
+        "y": 1487.926441402711,
+        "vx": 212.4695546439253,
+        "vy": -152.5134594909107,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8205507936395866,
+        "my": -0.5715736129821289
+      },
+      "camera": null
+    },
+    {
+      "t": 36451,
+      "iso": "2026-12-17T03:19:04.490Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1318.655775565774,
+        "y": 1477.8589324600769,
+        "vx": 215.15815792483278,
+        "vy": -150.75671644270545,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8237663750371577,
+        "my": -0.5669294130296478
+      },
+      "camera": null
+    },
+    {
+      "t": 36497,
+      "iso": "2026-12-17T03:19:04.536Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1325.849604536329,
+        "y": 1472.863663261013,
+        "vx": 216.03090001668983,
+        "vy": -150.00808405597817,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8254282598554578,
+        "my": -0.5645070308082895
+      },
+      "camera": null
+    },
+    {
+      "t": 36553,
+      "iso": "2026-12-17T03:19:04.592Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1333.0687062290795,
+        "y": 1467.8943700303737,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 36618,
+      "iso": "2026-12-17T03:19:04.658Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1335.6143968278038,
+        "y": 1469.9460675728958,
+        "vx": 76.44716512686367,
+        "vy": 61.61253881448108,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.778604118125555,
+        "my": 0.6275154398402696
+      },
+      "camera": null
+    },
+    {
+      "t": 36651,
+      "iso": "2026-12-17T03:19:04.691Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1339.7572073642277,
+        "y": 1473.2849628027302,
+        "vx": 124.40872481751722,
+        "vy": 100.26712401904138,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.778604118125555,
+        "my": 0.6275154398402693
+      },
+      "camera": null
+    },
+    {
+      "t": 36702,
+      "iso": "2026-12-17T03:19:04.741Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1344.9020218742173,
+        "y": 1477.4314224283294,
+        "vx": 154.49893423393925,
+        "vy": 124.51830707505897,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7786041181255544,
+        "my": 0.6275154398402703
+      },
+      "camera": null
+    },
+    {
+      "t": 36752,
+      "iso": "2026-12-17T03:19:04.791Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1356.8433256942792,
+        "y": 1487.055507819699,
+        "vx": 185.2207284804186,
+        "vy": 149.27851547939323,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7786041181255552,
+        "my": 0.6275154398402693
+      },
+      "camera": null
+    },
+    {
+      "t": 36796,
+      "iso": "2026-12-17T03:19:04.836Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1363.2586132602707,
+        "y": 1492.225904308696,
+        "vx": 192.65127825802247,
+        "vy": 155.2671618317572,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7786041181255547,
+        "my": 0.6275154398402697
+      },
+      "camera": null
+    },
+    {
+      "t": 36851,
+      "iso": "2026-12-17T03:19:04.890Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1376.4970569999016,
+        "y": 1502.8954187033469,
+        "vx": 200.23779313555616,
+        "vy": 161.3815081464043,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7786041181255564,
+        "my": 0.6275154398402678
+      },
+      "camera": null
+    },
+    {
+      "t": 36897,
+      "iso": "2026-12-17T03:19:04.937Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1383.2260782841615,
+        "y": 1508.3186686613003,
+        "vx": 202.0727112390938,
+        "vy": 162.86035909775106,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7786041181255542,
+        "my": 0.6275154398402705
+      },
+      "camera": null
+    },
+    {
+      "t": 36953,
+      "iso": "2026-12-17T03:19:04.992Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1393.114986873976,
+        "y": 1521.8973056376917,
+        "vx": 134.5112800074916,
+        "vy": 214.10978825602757,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.33180132406422463,
+        "my": 0.9433492891549912
+      },
+      "camera": null
+    },
+    {
+      "t": 36997,
+      "iso": "2026-12-17T03:19:05.036Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1396.9399360277728,
+        "y": 1529.5056036884475,
+        "vx": 114.51943574241989,
+        "vy": 227.79335481304497,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.3073434859118471,
+        "my": 0.9515986452636186
+      },
+      "camera": null
+    },
+    {
+      "t": 37050,
+      "iso": "2026-12-17T03:19:05.089Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1403.252785772199,
+        "y": 1545.4926295024015,
+        "vx": 89.47229191164726,
+        "vy": 243.14833733466105,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.2716772364176086,
+        "my": 0.9623884242926506
+      },
+      "camera": null
+    },
+    {
+      "t": 37107,
+      "iso": "2026-12-17T03:19:05.146Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1405.9572052639307,
+        "y": 1553.706456497116,
+        "vx": 81.45841842565554,
+        "vy": 247.40442755163147,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.25774007902694035,
+        "my": 0.9662142886871351
+      },
+      "camera": null
+    },
+    {
+      "t": 37149,
+      "iso": "2026-12-17T03:19:05.189Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1410.7960088832476,
+        "y": 1570.4822486697462,
+        "vx": 69.93789029998338,
+        "vy": 252.609568642436,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.23216611973873585,
+        "my": 0.9726761500342542
+      },
+      "camera": null
+    },
+    {
+      "t": 37202,
+      "iso": "2026-12-17T03:19:05.241Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1413.4682923114676,
+        "y": 1578.7684015760851,
+        "vx": 80.49046470540208,
+        "vy": 249.58291886556395,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.373149613020043,
+        "my": 0.9277711820826255
+      },
+      "camera": null
+    },
+    {
+      "t": 37253,
+      "iso": "2026-12-17T03:19:05.293Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1419.5097683357715,
+        "y": 1595.2400926942832,
+        "vx": 93.02680251620521,
+        "vy": 245.77876519155035,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.385936818902989,
+        "my": 0.9225252147313056
+      },
+      "camera": null
+    },
+    {
+      "t": 37311,
+      "iso": "2026-12-17T03:19:05.350Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1422.719958004671,
+        "y": 1603.3605031621269,
+        "vx": 96.69245990659086,
+        "vy": 244.59067674221527,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.39046539640242145,
+        "my": 0.9206176047699174
+      },
+      "camera": null
+    },
+    {
+      "t": 37351,
+      "iso": "2026-12-17T03:19:05.391Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1429.4045843173933,
+        "y": 1619.5664173006458,
+        "vx": 101.37071346757116,
+        "vy": 242.97853887584716,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.39750031679210973,
+        "my": 0.9176020369147903
+      },
+      "camera": null
+    },
+    {
+      "t": 37397,
+      "iso": "2026-12-17T03:19:05.436Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1432.8321258049875,
+        "y": 1627.6384480350216,
+        "vx": 102.92917380163296,
+        "vy": 242.40332535665604,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.4005812993773605,
+        "my": 0.9162612196252472
+      },
+      "camera": null
+    },
+    {
+      "t": 37455,
+      "iso": "2026-12-17T03:19:05.494Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1439.8132986607136,
+        "y": 1643.7330640596547,
+        "vx": 105.42335283601432,
+        "vy": 241.41753202951384,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.4077683667939671,
+        "my": 0.9130854062146545
+      },
+      "camera": null
+    },
+    {
+      "t": 37499,
+      "iso": "2026-12-17T03:19:05.538Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1439.8132986607136,
+        "y": 1643.7330640596547,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "input": {
+        "mx": 0,
+        "my": 0
+      },
+      "camera": null
+    },
+    {
+      "t": 37550,
+      "iso": "2026-12-17T03:19:05.590Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1442.4842881866057,
+        "y": 1645.6187518341812,
+        "vx": 80.2098956724438,
+        "vy": 56.62726049629785,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8169270237993459,
+        "my": 0.5767410491601432
+      },
+      "camera": null
+    },
+    {
+      "t": 37608,
+      "iso": "2026-12-17T03:19:05.647Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1446.8480202445678,
+        "y": 1648.6994962973256,
+        "vx": 130.6506604180278,
+        "vy": 92.23785817797457,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.816927023799346,
+        "my": 0.576741049160143
+      },
+      "camera": null
+    },
+    {
+      "t": 37650,
+      "iso": "2026-12-17T03:19:05.689Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1458.2869909943201,
+        "y": 1656.775277608662,
+        "vx": 181.91060142296155,
+        "vy": 128.4267848431474,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8169270237993466,
+        "my": 0.5767410491601423
+      },
+      "camera": null
+    },
+    {
+      "t": 37699,
+      "iso": "2026-12-17T03:19:05.739Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1464.7380160189136,
+        "y": 1661.3296268129995,
+        "vx": 194.30798266847518,
+        "vy": 137.1791929017306,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8169270237993465,
+        "my": 0.5767410491601425
+      },
+      "camera": null
+    },
+    {
+      "t": 37750,
+      "iso": "2026-12-17T03:19:05.789Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1478.3619941014267,
+        "y": 1670.9479980801168,
+        "vx": 207.01328429732223,
+        "vy": 146.14898919667738,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8169270237993466,
+        "my": 0.5767410491601423
+      },
+      "camera": null
+    },
+    {
+      "t": 37808,
+      "iso": "2026-12-17T03:19:05.847Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1485.4003685080252,
+        "y": 1675.9170091684812,
+        "vx": 210.10072855519772,
+        "vy": 148.32868920492197,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.8169270237993458,
+        "my": 0.5767410491601435
+      },
+      "camera": null
+    },
+    {
+      "t": 37850,
+      "iso": "2026-12-17T03:19:05.889Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1499.2344473491248,
+        "y": 1686.3057235720855,
+        "vx": 207.49415357621896,
+        "vy": 158.1609034793832,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7805797414759565,
+        "my": 0.6250562112301012
+      },
+      "camera": null
+    },
+    {
+      "t": 37920,
+      "iso": "2026-12-17T03:19:05.959Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1512.985868113809,
+        "y": 1697.0632629838885,
+        "vx": 206.21435694651257,
+        "vy": 162.35363119621755,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7792306207948377,
+        "my": 0.626737297131495
+      },
+      "camera": null
+    },
+    {
+      "t": 37950,
+      "iso": "2026-12-17T03:19:05.989Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1519.819967855542,
+        "y": 1702.4894337020094,
+        "vx": 205.84637776304612,
+        "vy": 163.4388770518235,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7788405000229107,
+        "my": 0.6272220304836738
+      },
+      "camera": null
+    },
+    {
+      "t": 38016,
+      "iso": "2026-12-17T03:19:06.055Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1533.1401334175907,
+        "y": 1713.8576530375688,
+        "vx": 193.8006180246166,
+        "vy": 176.73742176502978,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.6601737565445186,
+        "my": 0.7511129150599787
+      },
+      "camera": null
+    },
+    {
+      "t": 38053,
+      "iso": "2026-12-17T03:19:06.092Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1539.3382840883241,
+        "y": 1720.0138557290577,
+        "vx": 186.13065077282903,
+        "vy": 184.87095169642126,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.657368629210371,
+        "my": 0.7535691642643544
+      },
+      "camera": null
+    },
+    {
+      "t": 38099,
+      "iso": "2026-12-17T03:19:06.138Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1545.370023000702,
+        "y": 1726.3453533132758,
+        "vx": 181.1333006719892,
+        "vy": 190.13506258911545,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.6554808411345352,
+        "my": 0.7552118026789318
+      },
+      "camera": null
+    },
+    {
+      "t": 38153,
+      "iso": "2026-12-17T03:19:06.192Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1557.1454498325397,
+        "y": 1739.3092001744951,
+        "vx": 175.74331483096304,
+        "vy": 195.75877747825953,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.6533486097354282,
+        "my": 0.75705719345158
+      },
+      "camera": null
+    },
+    {
+      "t": 38197,
+      "iso": "2026-12-17T03:19:06.236Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1562.9513036506983,
+        "y": 1745.875839136955,
+        "vx": 174.3499645092479,
+        "vy": 197.19636523900652,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.6527664654921621,
+        "my": 0.757559200015992
+      },
+      "camera": null
+    },
+    {
+      "t": 38251,
+      "iso": "2026-12-17T03:19:06.291Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1573.6242766614741,
+        "y": 1759.7411052041055,
+        "vx": 156.8163626237407,
+        "vy": 210.85982465247415,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.5511860216569132,
+        "my": 0.8343823880751705
+      },
+      "camera": null
+    },
+    {
+      "t": 38309,
+      "iso": "2026-12-17T03:19:06.348Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1578.6983676786126,
+        "y": 1766.8771941525908,
+        "vx": 152.3751056197493,
+        "vy": 214.2969654199586,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.5498949043069877,
+        "my": 0.8352338560051363
+      },
+      "camera": null
+    },
+    {
+      "t": 38351,
+      "iso": "2026-12-17T03:19:06.390Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1588.5935409307485,
+        "y": 1781.3441036285196,
+        "vx": 147.64775533068,
+        "vy": 217.9330226596773,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.5484682069785555,
+        "my": 0.8361714094213748
+      },
+      "camera": null
+    },
+    {
+      "t": 38400,
+      "iso": "2026-12-17T03:19:06.439Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1593.4701784751965,
+        "y": 1788.6318428247298,
+        "vx": 146.445571905359,
+        "vy": 218.85102691323294,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.5480889604460588,
+        "my": 0.8364200448561468
+      },
+      "camera": null
+    },
+    {
+      "t": 38451,
+      "iso": "2026-12-17T03:19:06.490Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1603.0798897238778,
+        "y": 1803.2760583265715,
+        "vx": 143.34386705406206,
+        "vy": 220.9866224833151,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.5291023252813409,
+        "my": 0.8485580294722794
+      },
+      "camera": null
+    },
+    {
+      "t": 38497,
+      "iso": "2026-12-17T03:19:06.537Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1607.8173377573526,
+        "y": 1810.6903415517875,
+        "vx": 141.83976148127894,
+        "vy": 221.9845277010774,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.528716382146163,
+        "my": 0.8487985551650478
+      },
+      "camera": null
+    },
+    {
+      "t": 38551,
+      "iso": "2026-12-17T03:19:06.590Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1617.178862179036,
+        "y": 1825.5307948065413,
+        "vx": 140.2523514754894,
+        "vy": 223.03535249648013,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.5282915329184282,
+        "my": 0.8490630460965177
+      },
+      "camera": null
+    },
+    {
+      "t": 38597,
+      "iso": "2026-12-17T03:19:06.636Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1621.835902073024,
+        "y": 1832.9666952814775,
+        "vx": 139.85104786748764,
+        "vy": 223.30031456262537,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.528179765126509,
+        "my": 0.8491325784062852
+      },
+      "camera": null
+    },
+    {
+      "t": 38651,
+      "iso": "2026-12-17T03:19:06.690Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1631.914251654492,
+        "y": 1847.2068783875513,
+        "vx": 162.6425566555413,
+        "vy": 203.49056590496033,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7645316312976059,
+        "my": 0.6445862120348382
+      },
+      "camera": null
+    },
+    {
+      "t": 38698,
+      "iso": "2026-12-17T03:19:06.737Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1637.820418155864,
+        "y": 1853.555447586362,
+        "vx": 177.36235739857665,
+        "vy": 190.6477236880235,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7671584994658996,
+        "my": 0.6414575876059375
+      },
+      "camera": null
+    },
+    {
+      "t": 38756,
+      "iso": "2026-12-17T03:19:06.796Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1650.4391982492452,
+        "y": 1865.508431518778,
+        "vx": 192.76005376599886,
+        "vy": 177.08783047123828,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7699844522209361,
+        "my": 0.6380626484429447
+      },
+      "camera": null
+    },
+    {
+      "t": 38797,
+      "iso": "2026-12-17T03:19:06.836Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1656.9862064597228,
+        "y": 1871.2914086563512,
+        "vx": 196.606853167464,
+        "vy": 173.6629771042763,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.7707163416325722,
+        "my": 0.637178405739322
+      },
+      "camera": null
+    },
+    {
+      "t": 38854,
+      "iso": "2026-12-17T03:19:06.893Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1670.9770287777606,
+        "y": 1881.229058703151,
+        "vx": 221.13790959935045,
+        "vy": 126.84189404592601,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9807536924509734,
+        "my": 0.1952490582404463
+      },
+      "camera": null
+    },
+    {
+      "t": 38897,
+      "iso": "2026-12-17T03:19:06.936Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1678.8336109768943,
+        "y": 1884.4973981522946,
+        "vx": 235.22701195011223,
+        "vy": 97.85447452525894,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9823914538437506,
+        "my": 0.18683423512504943
+      },
+      "camera": null
+    },
+    {
+      "t": 38950,
+      "iso": "2026-12-17T03:19:06.989Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1695.2812678120195,
+        "y": 1889.3694182492561,
+        "vx": 249.7916061720879,
+        "vy": 67.11211676575871,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9841123981170605,
+        "my": 0.1775465794440654
+      },
+      "camera": null
+    },
+    {
+      "t": 38997,
+      "iso": "2026-12-17T03:19:07.037Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1703.693304151081,
+        "y": 1891.3386287756105,
+        "vx": 253.3745885259972,
+        "vy": 59.31357007092884,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9845542125224439,
+        "my": 0.17507998916012746
+      },
+      "camera": null
+    },
+    {
+      "t": 39050,
+      "iso": "2026-12-17T03:19:07.089Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1720.7802408683692,
+        "y": 1894.7704572342816,
+        "vx": 257.46185937666866,
+        "vy": 48.81171484989642,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9886112360288043,
+        "my": 0.15049193997553303
+      },
+      "camera": null
+    },
+    {
+      "t": 39097,
+      "iso": "2026-12-17T03:19:07.136Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1729.4178696831868,
+        "y": 1896.283145287209,
+        "vx": 258.61164116220493,
+        "vy": 45.29006146489145,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9887677089927607,
+        "my": 0.14946042169486504
+      },
+      "camera": null
+    },
+    {
+      "t": 39150,
+      "iso": "2026-12-17T03:19:07.189Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1746.7053980189385,
+        "y": 1899.0994680568144,
+        "vx": 259.80450407079115,
+        "vy": 41.55297737739475,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9889402979757439,
+        "my": 0.14831414982949823
+      },
+      "camera": null
+    },
+    {
+      "t": 39197,
+      "iso": "2026-12-17T03:19:07.236Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1755.3667315621415,
+        "y": 1900.451508916157,
+        "vx": 260.10010640246287,
+        "vy": 40.60182760787659,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.98898601759748,
+        "my": 0.14800897606793081
+      },
+      "camera": null
+    },
+    {
+      "t": 39261,
+      "iso": "2026-12-17T03:19:07.300Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1772.6799003136261,
+        "y": 1903.0972628800225,
+        "vx": 260.4085104858603,
+        "vy": 39.585632885086454,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9890369076228416,
+        "my": 0.14766853205692307
+      },
+      "camera": null
+    },
+    {
+      "t": 39297,
+      "iso": "2026-12-17T03:19:07.336Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1781.4151379726977,
+        "y": 1903.8456613293522,
+        "vx": 261.5340616488486,
+        "vy": 22.407139201480426,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.999704239960222,
+        "my": -0.024319387442023086
+      },
+      "camera": null
+    },
+    {
+      "t": 39349,
+      "iso": "2026-12-17T03:19:07.389Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1798.8922065208408,
+        "y": 1904.3098739847662,
+        "vx": 262.6218761221466,
+        "vy": 3.0649140921693405,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9992672083590645,
+        "my": -0.03827592321920165
+      },
+      "camera": null
+    },
+    {
+      "t": 39398,
+      "iso": "2026-12-17T03:19:07.437Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1807.6191398872666,
+        "y": 1904.2353049531314,
+        "vx": 262.85943874781833,
+        "vy": -2.24605516972065,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.9990927258566472,
+        "my": -0.04258785202771044
+      },
+      "camera": null
+    },
+    {
+      "t": 39450,
+      "iso": "2026-12-17T03:19:07.489Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1825.1633881359353,
+        "y": 1903.7564627006097,
+        "vx": 263.06910609071394,
+        "vy": -8.447456969022896,
+        "moving": true
+      },
+      "input": {
+        "mx": 0.998835570659838,
+        "my": -0.04824419949212315
+      },
+      "camera": null
+    },
+    {
+      "t": 39498,
+      "iso": "2026-12-17T03:19:07.537Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1828.9930415532795,
+        "y": 1906.3930429668383,
+        "vx": 115.00460712746187,
+        "vy": 79.17658457143493,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.5096523236912348,
+        "my": 0.8603804443129358
+      },
+      "camera": null
+    },
+    {
+      "t": 39561,
+      "iso": "2026-12-17T03:19:07.600Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1828.061900615563,
+        "y": 1916.152761917831,
+        "vx": -45.88640851885384,
+        "vy": 162.19330397473908,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.5822240480580584,
+        "my": 0.8130283868739686
+      },
+      "camera": null
+    },
+    {
+      "t": 39598,
+      "iso": "2026-12-17T03:19:07.637Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1825.1248140063087,
+        "y": 1922.172887035936,
+        "vx": -87.93672482795458,
+        "vy": 180.2432670090892,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.6014123407977467,
+        "my": 0.798938793861066
+      },
+      "camera": null
+    },
+    {
+      "t": 39648,
+      "iso": "2026-12-17T03:19:07.687Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1816.816846249415,
+        "y": 1935.0464452941878,
+        "vx": -133.92530419769216,
+        "vy": 196.11294612372998,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.6254980689034918,
+        "my": 0.780225714648013
+      },
+      "camera": null
+    },
+    {
+      "t": 39697,
+      "iso": "2026-12-17T03:19:07.736Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1811.1684201416401,
+        "y": 1940.7450831072806,
+        "vx": -169.62240563886928,
+        "vy": 171.13026465741308,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.8718256117693596,
+        "my": 0.48981639689069406
+      },
+      "camera": null
+    },
+    {
+      "t": 39749,
+      "iso": "2026-12-17T03:19:07.788Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1798.4002114108916,
+        "y": 1948.0603587726096,
+        "vx": -181.4339434202948,
+        "vy": 134.78991870847096,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.5571680573098312,
+        "my": 0.8303997566916725
+      },
+      "camera": null
+    },
+    {
+      "t": 39797,
+      "iso": "2026-12-17T03:19:07.836Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1793.7941482454162,
+        "y": 1954.0667311706948,
+        "vx": -137.90608279866333,
+        "vy": 179.83150892470832,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.24627026581244357,
+        "my": 0.9692011948902398
+      },
+      "camera": null
+    },
+    {
+      "t": 39849,
+      "iso": "2026-12-17T03:19:07.888Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1787.2186346836143,
+        "y": 1968.5347374275536,
+        "vx": -89.01697496880126,
+        "vy": 226.70919094700375,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.21168413813751083,
+        "my": 0.9773381327160929
+      },
+      "camera": null
+    },
+    {
+      "t": 39897,
+      "iso": "2026-12-17T03:19:07.936Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1784.6997495012324,
+        "y": 1976.4735265667148,
+        "vx": -75.6421976691125,
+        "vy": 238.4020762510567,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.20160501995708835,
+        "my": 0.9794669039472962
+      },
+      "camera": null
+    },
+    {
+      "t": 39947,
+      "iso": "2026-12-17T03:19:07.987Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1789.899300649753,
+        "y": 1983.0848211362425,
+        "vx": -108.09114088667754,
+        "vy": 233.11027347756442,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.4924877642223623,
+        "my": 0.8703193678709322
+      },
+      "camera": null
+    },
+    {
+      "t": 39998,
+      "iso": "2026-12-17T03:19:08.037Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1795.0800203655176,
+        "y": 1983.8419249246479,
+        "vx": -119.80844364508664,
+        "vy": 229.53716545205137,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.5295522146052465,
+        "my": 0.8482773438013531
+      },
+      "camera": null
+    },
+    {
+      "t": 40048,
+      "iso": "2026-12-17T03:19:08.088Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1800.4489772013617,
+        "y": 1984.1277231331862,
+        "vx": -137.67539381528908,
+        "vy": 222.0082845472547,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.5736370383464543,
+        "my": 0.8191096069740048
+      },
+      "camera": null
+    },
+    {
+      "t": 40096,
+      "iso": "2026-12-17T03:19:08.136Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1801.2359481615513,
+        "y": 1984.2574144006828,
+        "vx": -143.22481071627448,
+        "vy": 219.33629570991909,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.5790073294985167,
+        "my": 0.8153223364945891
+      },
+      "camera": null
+    },
+    {
+      "t": 40153,
+      "iso": "2026-12-17T03:19:08.193Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1802.9233956785029,
+        "y": 1984.0883863892009,
+        "vx": -130.65180540361342,
+        "vy": 226.77153150488732,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.3913558891050251,
+        "my": 0.9202394080144661
+      },
+      "camera": null
+    },
+    {
+      "t": 40198,
+      "iso": "2026-12-17T03:19:08.237Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1803.996922464536,
+        "y": 1984.576594575282,
+        "vx": -121.15052734926884,
+        "vy": 232.29707842304555,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.39883423296832166,
+        "my": 0.917023039303032
+      },
+      "camera": null
+    },
+    {
+      "t": 40249,
+      "iso": "2026-12-17T03:19:08.288Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1804.834609329513,
+        "y": 1987.0875030288262,
+        "vx": -112.94242776013931,
+        "vy": 237.28456316831208,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.41045175051331123,
+        "my": 0.9118823172430522
+      },
+      "camera": null
+    },
+    {
+      "t": 40297,
+      "iso": "2026-12-17T03:19:08.336Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1804.5948985275882,
+        "y": 1989.1364479095673,
+        "vx": -111.58030523029723,
+        "vy": 238.20988517778426,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.41475097909115277,
+        "my": 0.9099349566551062
+      },
+      "camera": null
+    },
+    {
+      "t": 40349,
+      "iso": "2026-12-17T03:19:08.388Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1806.4407796634953,
+        "y": 1989.7931315644505,
+        "vx": -111.0090453309085,
+        "vy": 238.7781313934926,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.4209431652186047,
+        "my": 0.9070870143794049
+      },
+      "camera": null
+    },
+    {
+      "t": 40397,
+      "iso": "2026-12-17T03:19:08.436Z",
+      "gameFound": true,
+      "mapId": "camp",
+      "player": {
+        "x": 1807.7593258262211,
+        "y": 1989.5120051309855,
+        "vx": -111.74082329491598,
+        "vy": 238.50804146872989,
+        "moving": true
+      },
+      "input": {
+        "mx": -0.4287397599118119,
+        "my": 0.9034280371290023
+      },
+      "camera": null
+    }
+  ]
+}
