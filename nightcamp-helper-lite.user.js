@@ -198,6 +198,15 @@
   }
   function cancelMove(){state.cancelled=true;state.queue.length=0;}
 
+  function usePotion(key) {
+    if (key !== '1' && key !== '2') throw new Error('ปุ่มยาไม่ถูกต้อง');
+    const code = key === '1' ? 49 : 50;
+    const event = {key:key,code:key === '1' ? 'Digit1' : 'Digit2',keyCode:code,which:code,bubbles:true,cancelable:true};
+    document.dispatchEvent(new KeyboardEvent('keydown',event));
+    document.dispatchEvent(new KeyboardEvent('keyup',event));
+    return true;
+  }
+
   function recordEvent(e) {
     if(!recorder.active) return;
     recorder.events.push({t:Date.now(),type:e.type,button:e.button??null,buttons:e.buttons??null,
@@ -242,6 +251,7 @@
     panel.innerHTML='<header id="nchl-head" style="font-weight:700;color:#90cdf4;cursor:move;margin-bottom:7px">⛺ NightCamp Helper Lite 0.1.0</header>'+
       '<div id="nchl-info">รอเกมพร้อม...</div><div id="nchl-status" style="color:#fbd38d;margin:6px 0">พร้อม</div>'+
       '<div style="display:flex;gap:5px;flex-wrap:wrap">'+button('Start','nchl-start')+button('Stop','nchl-stop')+button('Scan NPC','nchl-scan')+button('Copy log','nchl-copy')+'</div>'+
+      '<div style="display:flex;gap:5px;margin-top:6px">'+button('ยาแดง (1)','nchl-red')+button('ยาฟ้า (2)','nchl-blue')+'</div>'+
       '<div style="display:flex;gap:5px;margin-top:6px"><select id="nchl-npcs" style="min-width:0;flex:1;background:#263244;color:#fff;padding:5px;border-radius:5px"></select>'+button('เดินไป','nchl-goto')+'</div>'+
       '<div style="display:flex;gap:5px;margin-top:6px">'+button('Record','nchl-record')+button('Stop Rec + Copy','nchl-recstop')+'</div>';
     document.body.appendChild(panel);
@@ -249,6 +259,8 @@
     $('#nchl-start',panel).onclick=async()=>{try{if(!readGame().ready)throw new Error('เกม/ตัวละครยังไม่พร้อม');await setAuto(true);state.enabled=true;startRecorder();status('เริ่มทำงานและเปิด AUTO แล้ว');}catch(e){state.enabled=false;status(e.message);}};
     $('#nchl-stop',panel).onclick=async()=>{state.enabled=false;cancelMove();const report=recorder.active?stopRecorder():null;try{await setAuto(false);if(report)await copy(report);status('หยุด Helper ปิด AUTO และคัดลอกบันทึกแล้ว');}catch(e){if(report)await copy(report);status('หยุด Helper แล้ว แต่ปิด AUTO ไม่สำเร็จ: '+e.message);}};
     $('#nchl-scan',panel).onclick=renderNpcs;
+    $('#nchl-red',panel).onclick=()=>{try{usePotion('1');status('ส่งคำสั่งยาแดง (ปุ่ม 1)');}catch(e){status(e.message);}};
+    $('#nchl-blue',panel).onclick=()=>{try{usePotion('2');status('ส่งคำสั่งยาฟ้า (ปุ่ม 2)');}catch(e){status(e.message);}};
     $('#nchl-goto',panel).onclick=async()=>{const item=scanNpcs().find(n=>n.key===npcSelect.value);if(!item)return status('ไม่พบ NPC ที่เลือก');try{const r=await moveTo(item.x,item.y);status('ผลเดิน: '+r.outcome);}catch(e){status(e.message);}};
     $('#nchl-copy',panel).onclick=()=>copy({state:readGame(),navigation:state,recorder:{samples:recorder.samples.length,events:recorder.events.length}});
     $('#nchl-record',panel).onclick=()=>{startRecorder();status('เริ่มบันทึกข้อมูล');};
@@ -282,7 +294,7 @@
   ['pointerdown','pointerup','mousedown','mouseup','contextmenu','keydown','keyup'].forEach(type=>window.addEventListener(type,recordEvent,true));
   mount();
   const api={
-    version:'0.1.0',readGame,scanNpcs,moveTo,cancelMove,setAuto,startRecorder,stopRecorder,
+    version:'0.1.0',readGame,scanNpcs,moveTo,cancelMove,setAuto,usePotion,startRecorder,stopRecorder,
     getState:()=>({enabled:state.enabled,busy:state.busy,target:state.target,queue:state.queue.slice(),lastMove:state.lastMove}),
     copy:()=>copy({game:readGame(),npcs:scanNpcs(),state:state,recorder:{active:recorder.active,samples:recorder.samples.length,events:recorder.events.length}})
   };
