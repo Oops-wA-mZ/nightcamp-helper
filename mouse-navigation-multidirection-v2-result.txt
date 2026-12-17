@@ -1,0 +1,530 @@
+{
+  "version": "2.0.0",
+  "startedAt": "2026-12-17T09:34:31.063Z",
+  "gameFound": true,
+  "tests": [
+    {
+      "direction": "LEFT",
+      "offset": {
+        "x": -220,
+        "y": 0
+      },
+      "target": {
+        "x": 3953.5,
+        "y": 1524.4
+      },
+      "start": {
+        "x": 4173.5,
+        "y": 1524.4,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "canvasPoint": {
+        "sx": 807.8803678791365,
+        "sy": 517.9871723965987,
+        "clientX": 807.8803678791365,
+        "clientY": 517.9871723965987
+      },
+      "scale": 0.6914528732766531,
+      "events": [
+        {
+          "type": "pointerdown",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "mousedown",
+          "trusted": false,
+          "defaultPrevented": true,
+          "dispatchAccepted": false
+        },
+        {
+          "type": "pointerup",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "mouseup",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "contextmenu",
+          "trusted": false,
+          "defaultPrevented": true,
+          "dispatchAccepted": false
+        }
+      ],
+      "samples": [
+        {
+          "elapsedMs": 152,
+          "player": {
+            "x": 4135.942521891126,
+            "y": 1524.1576751263076,
+            "vx": -290.1737827560529,
+            "vy": -1.872232343486339,
+            "moving": true
+          },
+          "distanceFromStart": 37.55825985376575
+        },
+        {
+          "elapsedMs": 309,
+          "player": {
+            "x": 4084.0347929774257,
+            "y": 1523.8227608965447,
+            "vx": -318.4177530640048,
+            "vy": -2.0544654667434488,
+            "moving": true
+          },
+          "distanceFromStart": 89.4670692074723
+        },
+        {
+          "elapsedMs": 460,
+          "player": {
+            "x": 4041.3280319151395,
+            "y": 1523.5472122974018,
+            "vx": -320.9921295657508,
+            "vy": -2.0710756198213507,
+            "moving": true
+          },
+          "distanceFromStart": 132.17471919505292
+        },
+        {
+          "elapsedMs": 611,
+          "player": {
+            "x": 3987.8282411085843,
+            "y": 1523.202025913689,
+            "vx": -321.41751094045276,
+            "vy": -2.0738202260368217,
+            "moving": true
+          },
+          "distanceFromStart": 185.67562357978898
+        },
+        {
+          "elapsedMs": 761,
+          "player": {
+            "x": 3955.7159902396047,
+            "y": 1522.994834229699,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 217.7885428532869
+        },
+        {
+          "elapsedMs": 912,
+          "player": {
+            "x": 3955.7159902396047,
+            "y": 1522.994834229699,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 217.7885428532869
+        },
+        {
+          "elapsedMs": 1073,
+          "player": {
+            "x": 3955.7159902396047,
+            "y": 1522.994834229699,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 217.7885428532869
+        },
+        {
+          "elapsedMs": 1234,
+          "player": {
+            "x": 3955.7159902396047,
+            "y": 1522.994834229699,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 217.7885428532869
+        },
+        {
+          "elapsedMs": 1385,
+          "player": {
+            "x": 3954.8204902678535,
+            "y": 1523.0078852374204,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 218.68394079173743
+        }
+      ],
+      "outcome": "MOVEMENT_DETECTED",
+      "end": {
+        "x": 3954.8204902678535,
+        "y": 1523.0078852374204,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "distanceMoved": 218.68394079173743,
+      "distanceToTarget": 1.9187699340171571
+    },
+    {
+      "direction": "UP",
+      "offset": {
+        "x": 0,
+        "y": -220
+      },
+      "target": {
+        "x": 3948.5,
+        "y": 1303.1
+      },
+      "start": {
+        "x": 3948.5,
+        "y": 1523.1,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "canvasPoint": {
+        "sx": 959.4913284142215,
+        "sy": 365.8749536239342,
+        "clientX": 959.4913284142215,
+        "clientY": 365.8749536239342
+      },
+      "scale": 0.6914528732766531,
+      "events": [
+        {
+          "type": "pointerdown",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "mousedown",
+          "trusted": false,
+          "defaultPrevented": true,
+          "dispatchAccepted": false
+        },
+        {
+          "type": "pointerup",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "mouseup",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "contextmenu",
+          "trusted": false,
+          "defaultPrevented": true,
+          "dispatchAccepted": false
+        }
+      ],
+      "samples": [
+        {
+          "elapsedMs": 177,
+          "player": {
+            "x": 3956.5012190572315,
+            "y": 1486.7516048542905,
+            "vx": 62.382555036319246,
+            "vy": -283.3950357364183,
+            "moving": true
+          },
+          "distanceFromStart": 37.21861545074507
+        },
+        {
+          "elapsedMs": 333,
+          "player": {
+            "x": 3966.332338460068,
+            "y": 1435.7402932993616,
+            "vx": 27.658180771050965,
+            "vy": -312.961044707685,
+            "moving": true
+          },
+          "distanceFromStart": 89.16114989038651
+        },
+        {
+          "elapsedMs": 489,
+          "player": {
+            "x": 3962.6306096074336,
+            "y": 1388.5340794256902,
+            "vx": -40.673278459365704,
+            "vy": -316.93104178718403,
+            "moving": true
+          },
+          "distanceFromStart": 135.30580589128147
+        },
+        {
+          "elapsedMs": 647,
+          "player": {
+            "x": 3954.0971022339313,
+            "y": 1335.806350684781,
+            "vx": -55.38516789484013,
+            "vy": -316.43351136176807,
+            "moving": true
+          },
+          "distanceFromStart": 187.37726283417987
+        },
+        {
+          "elapsedMs": 803,
+          "player": {
+            "x": 3948.3251505530493,
+            "y": 1304.2248991182148,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 218.87517072144274
+        },
+        {
+          "elapsedMs": 958,
+          "player": {
+            "x": 3948.3251505530493,
+            "y": 1304.2248991182148,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 218.87517072144274
+        },
+        {
+          "elapsedMs": 1113,
+          "player": {
+            "x": 3948.3251505530493,
+            "y": 1304.2248991182148,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 218.87517072144274
+        },
+        {
+          "elapsedMs": 1268,
+          "player": {
+            "x": 3948.3251505530493,
+            "y": 1304.2248991182148,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 218.87517072144274
+        },
+        {
+          "elapsedMs": 1424,
+          "player": {
+            "x": 3948.3251505530493,
+            "y": 1304.2248991182148,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 218.87517072144274
+        }
+      ],
+      "outcome": "MOVEMENT_DETECTED",
+      "end": {
+        "x": 3948.3251505530493,
+        "y": 1304.2248991182148,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "distanceMoved": 218.87517072144274,
+      "distanceToTarget": 1.1384069374611272
+    },
+    {
+      "direction": "DOWN",
+      "offset": {
+        "x": 0,
+        "y": 220
+      },
+      "target": {
+        "x": 3948.3251505530493,
+        "y": 1524.2248991182148
+      },
+      "start": {
+        "x": 3948.3251505530493,
+        "y": 1304.2248991182148,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "canvasPoint": {
+        "sx": 959.9999998248435,
+        "sy": 670.1068034521255,
+        "clientX": 959.9999998248435,
+        "clientY": 670.1068034521255
+      },
+      "scale": 0.6914528732766531,
+      "events": [
+        {
+          "type": "pointerdown",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "mousedown",
+          "trusted": false,
+          "defaultPrevented": true,
+          "dispatchAccepted": false
+        },
+        {
+          "type": "pointerup",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "mouseup",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true
+        },
+        {
+          "type": "contextmenu",
+          "trusted": false,
+          "defaultPrevented": true,
+          "dispatchAccepted": false
+        }
+      ],
+      "samples": [
+        {
+          "elapsedMs": 152,
+          "player": {
+            "x": 3958.155917991986,
+            "y": 1340.1574485023732,
+            "vx": 76.58750824523213,
+            "vy": 279.93586862114597,
+            "moving": true
+          },
+          "distanceFromStart": 37.253081666936474
+        },
+        {
+          "elapsedMs": 304,
+          "player": {
+            "x": 3967.522525915442,
+            "y": 1380.172359122372,
+            "vx": 36.98345948485251,
+            "vy": 308.7196806650138,
+            "moving": true
+          },
+          "distanceFromStart": 78.33617237194872
+        },
+        {
+          "elapsedMs": 458,
+          "player": {
+            "x": 3963.5089637336223,
+            "y": 1432.5811868794483,
+            "vx": -45.035501503072034,
+            "vy": 316.1143031132938,
+            "moving": true
+          },
+          "distanceFromStart": 129.25124676592918
+        },
+        {
+          "elapsedMs": 612,
+          "player": {
+            "x": 3957.2846443971152,
+            "y": 1469.4405501012584,
+            "vx": -56.13400167347051,
+            "vy": 316.0548379104839,
+            "moving": true
+          },
+          "distanceFromStart": 165.45840522527928
+        },
+        {
+          "elapsedMs": 769,
+          "player": {
+            "x": 3947.349751025247,
+            "y": 1522.0094305383886,
+            "vx": -61.58792376126711,
+            "vy": 315.4621415303893,
+            "moving": true
+          },
+          "distanceFromStart": 217.78671568794894
+        },
+        {
+          "elapsedMs": 920,
+          "player": {
+            "x": 3947.349751025247,
+            "y": 1522.0094305383886,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 217.78671568794894
+        },
+        {
+          "elapsedMs": 1078,
+          "player": {
+            "x": 3947.349751025247,
+            "y": 1522.0094305383886,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 217.78671568794894
+        },
+        {
+          "elapsedMs": 1232,
+          "player": {
+            "x": 3947.349751025247,
+            "y": 1522.0094305383886,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 217.78671568794894
+        },
+        {
+          "elapsedMs": 1383,
+          "player": {
+            "x": 3947.349751025247,
+            "y": 1522.0094305383886,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 217.78671568794894
+        },
+        {
+          "elapsedMs": 1538,
+          "player": {
+            "x": 3945.7778289376606,
+            "y": 1522.9056852106414,
+            "vx": 0,
+            "vy": 0,
+            "moving": false
+          },
+          "distanceFromStart": 218.69562193471975
+        }
+      ],
+      "outcome": "MOVEMENT_DETECTED",
+      "end": {
+        "x": 3945.7778289376606,
+        "y": 1522.9056852106414,
+        "vx": 0,
+        "vy": 0,
+        "moving": false
+      },
+      "distanceMoved": 218.69562193471975,
+      "distanceToTarget": 2.8686534726525346
+    }
+  ],
+  "finishedAt": "2026-12-17T09:34:49.278Z",
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "exportedAt": "2026-12-17T09:34:49.278Z"
+}
