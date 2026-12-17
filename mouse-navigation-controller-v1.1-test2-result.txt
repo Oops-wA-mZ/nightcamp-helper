@@ -1,0 +1,307 @@
+{
+  "tool": "NightCamp Mouse Navigation Controller",
+  "version": "1.1.0",
+  "config": {
+    "arrivalRadius": 12,
+    "sampleIntervalMs": 150,
+    "stableSamples": 3,
+    "stallSamples": 6,
+    "movementStartTimeoutMs": 2500,
+    "minTimeoutMs": 8000,
+    "maxTimeoutMs": 60000,
+    "assumedSpeed": 280,
+    "timeoutMarginMs": 5000,
+    "progressWindowSamples": 5,
+    "minProgressPerWindow": 2.5
+  },
+  "startedAt": "2026-12-17T12:21:27.749Z",
+  "finishedAt": "2026-12-17T12:21:32.236Z",
+  "results": [
+    {
+      "ok": false,
+      "outcome": "BLOCKED",
+      "start": {
+        "x": 4798.147641232833,
+        "y": 2114.5117894708346
+      },
+      "target": {
+        "x": 4018.7,
+        "y": 1938.4
+      },
+      "end": {
+        "x": 3998.826819975081,
+        "y": 1935.1366873743173
+      },
+      "distanceToTarget": 20.14,
+      "minDistance": 3.45,
+      "elapsedMs": 4472,
+      "events": [
+        {
+          "type": "pointerdown",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true,
+          "error": null
+        },
+        {
+          "type": "mousedown",
+          "trusted": false,
+          "defaultPrevented": true,
+          "dispatchAccepted": false,
+          "error": null
+        },
+        {
+          "type": "pointerup",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true,
+          "error": null
+        },
+        {
+          "type": "mouseup",
+          "trusted": false,
+          "defaultPrevented": false,
+          "dispatchAccepted": true,
+          "error": null
+        },
+        {
+          "type": "contextmenu",
+          "trusted": false,
+          "defaultPrevented": true,
+          "dispatchAccepted": false,
+          "error": null
+        }
+      ],
+      "samples": [
+        {
+          "t": 163,
+          "x": 4761.85,
+          "y": 2106.3,
+          "distanceToTarget": 761.88,
+          "speed": 228.2,
+          "step": 37.22
+        },
+        {
+          "t": 380,
+          "x": 4705.91,
+          "y": 2093.63,
+          "distanceToTarget": 704.52,
+          "speed": 263.82,
+          "step": 57.35
+        },
+        {
+          "t": 533,
+          "x": 4653.82,
+          "y": 2081.84,
+          "distanceToTarget": 651.12,
+          "speed": 348.59,
+          "step": 53.4
+        },
+        {
+          "t": 685,
+          "x": 4612.07,
+          "y": 2072.39,
+          "distanceToTarget": 608.31,
+          "speed": 282.01,
+          "step": 42.81
+        },
+        {
+          "t": 837,
+          "x": 4559.87,
+          "y": 2060.58,
+          "distanceToTarget": 554.79,
+          "speed": 351.66,
+          "step": 53.52
+        },
+        {
+          "t": 988,
+          "x": 4518.1,
+          "y": 2051.13,
+          "distanceToTarget": 511.97,
+          "speed": 283.2,
+          "step": 42.82
+        },
+        {
+          "t": 1145,
+          "x": 4465.87,
+          "y": 2039.3,
+          "distanceToTarget": 458.41,
+          "speed": 340.48,
+          "step": 53.56
+        },
+        {
+          "t": 1301,
+          "x": 4413.69,
+          "y": 2027.49,
+          "distanceToTarget": 404.92,
+          "speed": 344,
+          "step": 53.49
+        },
+        {
+          "t": 1452,
+          "x": 4371.93,
+          "y": 2018.04,
+          "distanceToTarget": 362.1,
+          "speed": 283.95,
+          "step": 42.82
+        },
+        {
+          "t": 1612,
+          "x": 4319.7,
+          "y": 2006.22,
+          "distanceToTarget": 308.54,
+          "speed": 335.15,
+          "step": 53.56
+        },
+        {
+          "t": 1767,
+          "x": 4283.17,
+          "y": 1997.95,
+          "distanceToTarget": 271.09,
+          "speed": 241.78,
+          "step": 37.45
+        },
+        {
+          "t": 1925,
+          "x": 4230.96,
+          "y": 1986.13,
+          "distanceToTarget": 217.56,
+          "speed": 338.76,
+          "step": 53.52
+        },
+        {
+          "t": 2076,
+          "x": 4189.2,
+          "y": 1976.68,
+          "distanceToTarget": 174.74,
+          "speed": 283.01,
+          "step": 42.82
+        },
+        {
+          "t": 2237,
+          "x": 4137,
+          "y": 1964.86,
+          "distanceToTarget": 121.22,
+          "speed": 333.07,
+          "step": 53.52
+        },
+        {
+          "t": 2388,
+          "x": 4084.79,
+          "y": 1953.05,
+          "distanceToTarget": 67.7,
+          "speed": 353.77,
+          "step": 53.52
+        },
+        {
+          "t": 2540,
+          "x": 4043.03,
+          "y": 1943.6,
+          "distanceToTarget": 24.88,
+          "speed": 281.89,
+          "step": 42.82
+        },
+        {
+          "t": 2693,
+          "x": 4022.12,
+          "y": 1938.86,
+          "distanceToTarget": 3.45,
+          "speed": 140.33,
+          "step": 21.44
+        },
+        {
+          "t": 2847,
+          "x": 4022.12,
+          "y": 1938.86,
+          "distanceToTarget": 3.45,
+          "speed": 0,
+          "step": 0
+        },
+        {
+          "t": 2998,
+          "x": 4022.12,
+          "y": 1938.86,
+          "distanceToTarget": 3.45,
+          "speed": 0,
+          "step": 0
+        },
+        {
+          "t": 3152,
+          "x": 4008.11,
+          "y": 1936.61,
+          "distanceToTarget": 10.74,
+          "speed": 92.18,
+          "step": 14.19
+        },
+        {
+          "t": 3310,
+          "x": 4001.31,
+          "y": 1935.53,
+          "distanceToTarget": 17.63,
+          "speed": 43.7,
+          "step": 6.89
+        },
+        {
+          "t": 3466,
+          "x": 3999.48,
+          "y": 1935.24,
+          "distanceToTarget": 19.48,
+          "speed": 11.84,
+          "step": 1.85
+        },
+        {
+          "t": 3622,
+          "x": 3999.05,
+          "y": 1935.17,
+          "distanceToTarget": 19.91,
+          "speed": 2.78,
+          "step": 0.43
+        },
+        {
+          "t": 3776,
+          "x": 3998.89,
+          "y": 1935.15,
+          "distanceToTarget": 20.08,
+          "speed": 1.09,
+          "step": 0.17
+        },
+        {
+          "t": 3931,
+          "x": 3998.84,
+          "y": 1935.14,
+          "distanceToTarget": 20.12,
+          "speed": 0.29,
+          "step": 0.04
+        },
+        {
+          "t": 4096,
+          "x": 3998.83,
+          "y": 1935.14,
+          "distanceToTarget": 20.14,
+          "speed": 0.07,
+          "step": 0.01
+        },
+        {
+          "t": 4252,
+          "x": 3998.83,
+          "y": 1935.14,
+          "distanceToTarget": 20.14,
+          "speed": 0.02,
+          "step": 0
+        },
+        {
+          "t": 4472,
+          "x": 3998.83,
+          "y": 1935.14,
+          "distanceToTarget": 20.14,
+          "speed": 0,
+          "step": 0
+        }
+      ]
+    }
+  ],
+  "finalState": {
+    "status": "ERROR",
+    "queueRemaining": 0
+  }
+}
