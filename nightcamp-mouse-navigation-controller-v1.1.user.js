@@ -314,7 +314,7 @@
       background:'#17212b',color:'#fff',border:'1px solid #607080',
       boxShadow:'0 4px 18px #0008',font:'13px Arial,sans-serif'
     });
-    panel.innerHTML = \`
+    panel.innerHTML = `
       <div style="font-weight:bold;margin-bottom:8px">NightCamp Mouse Controller v1.1</div>
       <div style="display:flex;gap:6px;margin-bottom:7px">
         <label style="flex:1">World X<input id="nc-mnc-x" type="number" step="0.1" style="box-sizing:border-box;width:100%;padding:6px"></label>
@@ -326,7 +326,7 @@
         <button id="nc-mnc-cancel" style="padding:7px">ยกเลิก</button>
         <button id="nc-mnc-copy" style="padding:7px">คัดลอกผล</button>
       </div>
-      <div style="opacity:.7;font-size:11px;margin-top:7px">API: NCMouseNavigator.moveTo(x,y)</div>\`;
+      <div style="opacity:.7;font-size:11px;margin-top:7px">API: NCMouseNavigator.moveTo(x,y)</div>`;
     document.body.appendChild(panel);
     statusNode=panel.querySelector('#nc-mnc-status');
     xInput=panel.querySelector('#nc-mnc-x'); yInput=panel.querySelector('#nc-mnc-y');
