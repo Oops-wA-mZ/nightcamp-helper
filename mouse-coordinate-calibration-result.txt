@@ -1,0 +1,6 @@
+วางผลลัพธ์ JSON จาก NightCamp Mouse Coordinate Calibration ที่คัดลอกจากปุ่ม Copy JSON ไว้ด้านล่างนี้ แล้ว Commit changes
+
+--- เริ่มข้อมูล JSON ---
+
+
+--- จบข้อมูล JSON ---
