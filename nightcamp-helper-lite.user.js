@@ -28,7 +28,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   const num = v => Number.isFinite(Number(v)) ? Number(v) : null;
-  const game = () => window.__nc?.game || window.game || null;
+  const game = () => window.__nc?.game || window.NC?.game || window.game || null;
   const player = () => game()?.player || null;
   const canvas = () => $('canvas#view') || [...document.querySelectorAll('canvas')].find(c => c.width && c.height) || null;
 
@@ -201,7 +201,7 @@
   function recordEvent(e) {
     if(!recorder.active) return;
     recorder.events.push({t:Date.now(),type:e.type,button:e.button??null,buttons:e.buttons??null,
-      key:e.type.startsWith('key')?e.key:null,trusted:!!e.isTrusted});
+      key:e.type.startsWith('key')?e.code:null,trusted:!!e.isTrusted});
     if(recorder.events.length>CFG.recorderMax) recorder.events.shift();
   }
   function recordSample() {
