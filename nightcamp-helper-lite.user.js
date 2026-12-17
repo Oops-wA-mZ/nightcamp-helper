@@ -246,8 +246,8 @@
       '<div style="display:flex;gap:5px;margin-top:6px">'+button('Record','nchl-record')+button('Stop Rec + Copy','nchl-recstop')+'</div>';
     document.body.appendChild(panel);
     statusNode=$('#nchl-status',panel); npcSelect=$('#nchl-npcs',panel);
-    $('#nchl-start',panel).onclick=async()=>{try{state.enabled=true;await setAuto(true);startRecorder();status('เริ่มทำงานและเปิด AUTO แล้ว');}catch(e){state.enabled=false;status(e.message);}};
-    $('#nchl-stop',panel).onclick=async()=>{state.enabled=false;cancelMove();try{await setAuto(false);status('หยุด Helper และปิด AUTO แล้ว');}catch(e){status('หยุด Helper แล้ว แต่ปิด AUTO ไม่สำเร็จ: '+e.message);}};
+    $('#nchl-start',panel).onclick=async()=>{try{if(!readGame().ready)throw new Error('เกม/ตัวละครยังไม่พร้อม');await setAuto(true);state.enabled=true;startRecorder();status('เริ่มทำงานและเปิด AUTO แล้ว');}catch(e){state.enabled=false;status(e.message);}};
+    $('#nchl-stop',panel).onclick=async()=>{state.enabled=false;cancelMove();const report=recorder.active?stopRecorder():null;try{await setAuto(false);if(report)await copy(report);status('หยุด Helper ปิด AUTO และคัดลอกบันทึกแล้ว');}catch(e){if(report)await copy(report);status('หยุด Helper แล้ว แต่ปิด AUTO ไม่สำเร็จ: '+e.message);}};
     $('#nchl-scan',panel).onclick=renderNpcs;
     $('#nchl-goto',panel).onclick=async()=>{const item=scanNpcs().find(n=>n.key===npcSelect.value);if(!item)return status('ไม่พบ NPC ที่เลือก');try{const r=await moveTo(item.x,item.y);status('ผลเดิน: '+r.outcome);}catch(e){status(e.message);}};
     $('#nchl-copy',panel).onclick=()=>copy({state:readGame(),navigation:state,recorder:{samples:recorder.samples.length,events:recorder.events.length}});
