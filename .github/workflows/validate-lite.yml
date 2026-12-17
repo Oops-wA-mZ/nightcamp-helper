@@ -1,0 +1,26 @@
+name: Validate NightCamp Helper Lite
+
+on:
+  push:
+    branches: ["feature/nightcamp-helper-lite-v1"]
+  pull_request:
+    branches: ["feature/phase3d-movement-trace"]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Lite userscript syntax
+        run: node --check nightcamp-helper-lite.user.js
+      - name: Check lightweight scope and privacy
+        run: |
+          ! grep -Eq 'api.telegram.org|GM_xmlhttpRequest|GM_getValue|GM_setValue' nightcamp-helper-lite.user.js
+          grep -q 'window.NC?.game' nightcamp-helper-lite.user.js
+          grep -q 'function scanNpcs' nightcamp-helper-lite.user.js
+          grep -q 'function executeMove' nightcamp-helper-lite.user.js
+          grep -q 'function startRecorder' nightcamp-helper-lite.user.js
+          ! grep -q 'key:e.type.startsWith.*e.key' nightcamp-helper-lite.user.js
