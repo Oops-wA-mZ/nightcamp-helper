@@ -1,0 +1,3 @@
+วาง Response ของ getUpdates ที่คัดลอกจาก Edge DevTools ไว้ในไฟล์นี้
+
+ก่อนบันทึก โปรดลบหรือปิดบัง token, license key, session cookie, authorization header และข้อมูลส่วนตัวทั้งหมด
