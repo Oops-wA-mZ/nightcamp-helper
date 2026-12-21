@@ -1,0 +1,17 @@
+# session-info.txt
+
+วางเฉพาะข้อความจาก Edge DevTools > Network > session-info > Response
+
+ก่อน Commit:
+- ลบหรือแทนค่าข้อมูลลับทั้งหมด เช่น token, access_token, refresh_token, api_key, secret, cookie, Set-Cookie, Authorization, session id, license key
+- ปิดบังอีเมล เบอร์โทร ชื่อบัญชี และ user/chat ID ด้วย เช่น [REDACTED]
+- ห้ามวาง Request Headers, Cookies, Payload ที่มีข้อมูลล็อกอิน หรือข้อมูลส่วนตัว
+- ถ้า Response มีข้อมูลลับปะปน ให้ลบทั้งฟิลด์นั้น ไม่ใช่แค่บางส่วน
+
+จากนั้นวาง Response ที่ผ่านการปิดบังไว้ด้านล่าง:
+
+--- BEGIN REDACTED RESPONSE ---
+
+[วางข้อมูลที่ปิดบังแล้วตรงนี้]
+
+--- END REDACTED RESPONSE ---
