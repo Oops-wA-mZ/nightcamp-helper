@@ -1,0 +1,5 @@
+วางโค้ด Loader ที่ต้องการให้ตรวจสอบลงในไฟล์นี้ แล้ว Commit changes
+
+ก่อนอัปโหลด ให้ลบข้อมูลลับออกก่อน เช่น Bot Token, API key, รหัสผ่าน, Cookie, Authorization header และ session token
+
+ถ้า Loader เป็นไฟล์ .js ให้คัดลอกเนื้อหา JavaScript มาวางแทนข้อความนี้ หรืออัปโหลดไฟล์ .js แยกในโฟลเดอร์นี้
