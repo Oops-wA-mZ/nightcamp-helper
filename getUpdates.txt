@@ -1,3 +1,251 @@
-วาง Response ของ getUpdates ที่คัดลอกจาก Edge DevTools ไว้ในไฟล์นี้
-
-ก่อนบันทึก โปรดลบหรือปิดบัง token, license key, session cookie, authorization header และข้อมูลส่วนตัวทั้งหมด
+{
+    "ok": true,
+    "result": [
+        {
+            "update_id": 409003147,
+            "message": {
+                "message_id": 257,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797797046,
+                "text": "\u0e27\u0e32\u0e22\u0e38 \u0e40\u0e23\u0e34\u0e48\u0e21\u0e1a\u0e2d\u0e17"
+            }
+        },
+        {
+            "update_id": 409003148,
+            "message": {
+                "message_id": 259,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797797083,
+                "text": "\u0e21\u0e34\u0e16\u0e38\u0e19\u0e32\u0e22\u0e19 \u0e40\u0e23\u0e34\u0e48\u0e21\u0e17\u0e33\u0e07\u0e32\u0e19"
+            }
+        },
+        {
+            "update_id": 409003149,
+            "message": {
+                "message_id": 296,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797800836,
+                "text": "/menu",
+                "entities": [
+                    {
+                        "offset": 0,
+                        "length": 5,
+                        "type": "bot_command"
+                    }
+                ]
+            }
+        },
+        {
+            "update_id": 409003152,
+            "message": {
+                "message_id": 316,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797801731,
+                "text": "/menu",
+                "entities": [
+                    {
+                        "offset": 0,
+                        "length": 5,
+                        "type": "bot_command"
+                    }
+                ]
+            }
+        },
+        {
+            "update_id": 409003163,
+            "message": {
+                "message_id": 429,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797807422,
+                "text": "/menu",
+                "entities": [
+                    {
+                        "offset": 0,
+                        "length": 5,
+                        "type": "bot_command"
+                    }
+                ]
+            }
+        },
+        {
+            "update_id": 409003165,
+            "message": {
+                "message_id": 463,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797811413,
+                "text": "/menu",
+                "entities": [
+                    {
+                        "offset": 0,
+                        "length": 5,
+                        "type": "bot_command"
+                    }
+                ]
+            }
+        },
+        {
+            "update_id": 409003169,
+            "message": {
+                "message_id": 639,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797826571,
+                "text": "/menu",
+                "entities": [
+                    {
+                        "offset": 0,
+                        "length": 5,
+                        "type": "bot_command"
+                    }
+                ]
+            }
+        },
+        {
+            "update_id": 409003172,
+            "message": {
+                "message_id": 741,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797834329,
+                "text": "/menu",
+                "entities": [
+                    {
+                        "offset": 0,
+                        "length": 5,
+                        "type": "bot_command"
+                    }
+                ]
+            }
+        },
+        {
+            "update_id": 409003174,
+            "message": {
+                "message_id": 760,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797835788,
+                "text": "/menu",
+                "entities": [
+                    {
+                        "offset": 0,
+                        "length": 5,
+                        "type": "bot_command"
+                    }
+                ]
+            }
+        },
+        {
+            "update_id": 409003177,
+            "message": {
+                "message_id": 825,
+                "from": {
+                    "id": 8756626095,
+                    "is_bot": false,
+                    "first_name": "wA",
+                    "language_code": "th"
+                },
+                "chat": {
+                    "id": 8756626095,
+                    "first_name": "wA",
+                    "type": "private"
+                },
+                "date": 1797848469,
+                "text": "/menu",
+                "entities": [
+                    {
+                        "offset": 0,
+                        "length": 5,
+                        "type": "bot_command"
+                    }
+                ]
+            }
+        }
+    ]
+}
