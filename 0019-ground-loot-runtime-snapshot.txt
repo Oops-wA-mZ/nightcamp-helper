@@ -1,0 +1,78 @@
+# 0019 — Ground Loot Runtime Snapshot (read-only)
+
+โครงการ: NightCamp Helper
+สาขา: work/v1.2.1-feature-parity
+วัตถุประสงค์: เก็บ schema ของไอเทมตกพื้นขณะมีไอเทมอยู่บนแผนที่ เพื่อให้เชื่อมระบบ Dash ตามข้อกำหนดใน 0018 ได้ตรงจุด
+ข้อควรระวัง: สคริปต์นี้อ่านข้อมูลเท่านั้น ไม่สั่งเดิน ไม่กด Shift และไม่แก้ state เกม
+
+## วิธีใช้
+1. เข้าแผนที่ที่มีไอเทมตกพื้นให้เห็นอย่างน้อย 1 ชิ้น
+2. เปิด F12 > Console
+3. วางโค้ดด้านล่างแล้วกด Enter
+4. คัดลอก object ที่ขึ้นต้นด้วย GROUND_LOOT_SNAPSHOT ทั้งก้อนมาใส่ในหัวข้อผลลัพธ์ของไฟล์นี้
+
+## Console snippet
+(() => {
+  const NC = window.NC;
+  const G = NC && NC.game;
+  const P = G && G.player;
+  if (!NC || !G || !P) {
+    console.warn("GROUND_LOOT_SNAPSHOT: NC/game/player unavailable");
+    return;
+  }
+
+  const summarizeObject = (o) => {
+    if (!o || typeof o !== "object") return o;
+    const out = { type: o.constructor && o.constructor.name || "Object", keys: Object.keys(o) };
+    for (const k of ["id","uid","key","kind","type","name","item","itemId","x","y","sx","sy","owner","ownerId","map","mapId","t","life","ttl","dead","taken","collected","r","d"]) {
+      if (Object.prototype.hasOwnProperty.call(o, k)) {
+        const v = o[k];
+        out[k] = v == null || ["string","number","boolean"].includes(typeof v) ? v : "[" + typeof v + "]";
+      }
+    }
+    return out;
+  };
+
+  const summarize = (v) => {
+    if (v == null) return v;
+    if (Array.isArray(v)) {
+      return { type: "array", length: v.length, samples: v.slice(0, 8).map(summarizeObject) };
+    }
+    if (typeof v === "object") return summarizeObject(v);
+    return { type: typeof v, value: String(v).slice(0, 160) };
+  };
+
+  const collections = {};
+  for (const k of Object.keys(G)) {
+    if (/loot|drop|item|ground|pickup/i.test(k)) {
+      try { collections[k] = summarize(G[k]); }
+      catch (e) { collections[k] = { error: String(e) }; }
+    }
+  }
+
+  const worldCollections = {};
+  const W = G.world;
+  if (W && typeof W === "object") {
+    for (const k of Object.keys(W)) {
+      if (/loot|drop|item|ground|pickup/i.test(k)) {
+        try { worldCollections[k] = summarize(W[k]); }
+        catch (e) { worldCollections[k] = { error: String(e) }; }
+      }
+    }
+  }
+
+  console.log("GROUND_LOOT_SNAPSHOT", {
+    mapId: G.mapId,
+    player: { x: P.x, y: P.y, dead: P.dead, combat: P.combat, moving: P.moving },
+    gameLoot: summarize(G.loot),
+    matchingGameCollections: collections,
+    matchingWorldCollections: worldCollections,
+    distAvailable: typeof NC.dist === "function"
+  });
+})();
+
+## ผลลัพธ์
+(รอข้อมูลจาก runtime ขณะมีไอเทมตกพื้น)
+
+## หมายเหตุ
+อย่าส่ง token, cookie, Telegram token หรือข้อมูลบัญชีใด ๆ ในรายงานนี้
