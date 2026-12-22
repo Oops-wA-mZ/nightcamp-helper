@@ -1,0 +1,65 @@
+VM2263:29 {
+  "dashFunctions": [
+    {
+      "name": "DASH",
+      "type": "object",
+      "source": {
+        "dist": 300,
+        "dur": 0.2,
+        "cd": 3,
+        "minCd": 1.8,
+        "perAgi": 0.01,
+        "evade": 0.24,
+        "want": false
+      }
+    },
+    {
+      "name": "CrowDash",
+      "type": "object",
+      "source": {
+        "on": true
+      }
+    },
+    {
+      "name": "finishRush",
+      "type": "function",
+      "source": "function (world, p, rush) {\n    if (!world.fits(p.x, p.y, p.r) && Number.isFinite(rush.safeX) && Number.isFinite(rush.safeY)) {\n      p.x = rush.safeX; p.y = rush.safeY;\n    }\n  }"
+    },
+    {
+      "name": "dashFits",
+      "type": "function",
+      "source": "function (world, x, y, r = 0) {\n    if (!world.dashSolid) return world.fits(x, y, r);\n    if (world.dashSolid(x, y)) return false;\n    for (let i = 0; i < 8; i++) {\n      const a = i * Math.PI / 4;\n      if (world.dashSolid(x + Math.cos(a) * r, y + Math.sin(a) * r * .6)) return false;\n    }\n    return true;\n  }"
+    }
+  ],
+  "playerDash": {
+    "dash": null,
+    "apDash": {
+      "t": 0.2,
+      "dur": 0.2,
+      "vx": -1052.7158995814546,
+      "vy": 854.8363061146745,
+      "ghost": 0.028,
+      "hit": {},
+      "move": true,
+      "safeX": 3909.4862045360032,
+      "safeY": 2440.631586164848
+    },
+    "skills": {
+      "ar_bowmastery": 10,
+      "ar_concentrate": 5,
+      "ar_doubleshot": 10,
+      "double": 1,
+      "ar_owl": 3,
+      "ar_charge": 0,
+      "starshot": 0,
+      "shower": 1,
+      "ar_multishot": 0,
+      "gale": 1,
+      "ar_snare": 0,
+      "mastery": 0,
+      "body": 0,
+      "mind": 0
+    },
+    "face": 1
+  }
+}

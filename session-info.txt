@@ -1,0 +1,11 @@
+{
+    "ok": true,
+    "keyMasked": "NC-38••••D50",
+    "expiresAt": 1800681942396,
+    "tier": "vip",
+    "features": {
+        "life": true,
+        "telegram": true
+    },
+    "discordInviteUrl": "https://discord.gg/TZbW4QK2H"
+}

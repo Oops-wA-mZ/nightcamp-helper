@@ -1,0 +1,73 @@
+function shopClick(e) {
+    const g = G(), p = P(), b = B(), t = e.target;
+    if (!g || !p || !b) return;
+    const at = (sel) => t.closest(sel);
+    let x = at('[data-tab]');
+    if (x) { tab = x.dataset.tab; ask = null; if (tab === 'buy') OLD.draw(); SQ.refresh('shop'); return; }
+    if (at('[data-walk]')) { walkToHim(); return; }
+    if ((x = at('[data-wk]'))) { wkPick = wkPick === x.dataset.wk ? '' : x.dataset.wk; SQ.refresh('shop'); return; }
+    if ((x = at('[data-wkgo]'))) { const [sp, map] = x.dataset.wkgo.split('|'); if (NC.MapDrops && NC.MapDrops.walk) { closeBench(); g.paused = false; NC.MapDrops.walk(sp, map); } return; }
+    if ((x = at('[data-filt]'))) { filt = x.dataset.filt; SQ.refresh('shop'); return; } // (looking through what he would buy works away from him)
+    if ((x = at('[data-mcat]'))) { mcat = x.dataset.mcat; allArmed = 0; ask = null; SQ.refresh('shop'); return; } // (a group of materials)
+    if (!near()) { if (at('button, input, [data-cstep], [data-cmax], [data-row]')) awayNudge(); return; }
+    if (tab === 'buy' || tab === 'reset') {
+      if ((x = at('[data-reset]'))) {
+        if (x.disabled) return;
+        if (!atStall()) { warn('รีเซ็ตสกิลได้ที่ร้านลุงโกโก้กลางค่าย'); return; } // (Uncle Coco called sells potions and keeps the storages only)
+        const promo = NC.skillResetPromo ? NC.skillResetPromo(p) : null, way = x.dataset.reset;
+        if (way === 'gold') { resetArmed = 0; resetWay = ''; promoAsk(g, p, promo); SQ.refresh('shop'); return; } // (Reskill gold: the promotion's coins, asked in the box)
+        if (!armed(resetArmed) || resetWay !== way) { resetArmed = performance.now(); resetWay = way; SQ.refresh('shop'); return; } // (the first press of รีฟรี or ใช้ตั๋ว)
+        resetArmed = 0; resetWay = '';
+        sendReset(g, way, way === 'free' ? { free: true } : promo ? { ticket: true } : undefined); // (รีฟรี asks for a free reset by name; ใช้ตั๋ว is the ticket's while the promotion runs)
+        SQ.refresh('shop');
+        return;
+      }
+      if (buying || tab === 'reset') return;
+      if ((x = at('[data-keep]'))) { OLD.press('[data-keep="' + cssq(x.dataset.keep) + '"]'); after(); return; }
+      if ((x = at('[data-cart]'))) { OLD.press('[data-cart="' + cssq(x.dataset.cart) + '"]'); after(); return; }
+      if (at('[data-cgo]')) { OLD.press('[data-cgo]'); after(); return; }
+      const line = at('[data-cid]');
+      if (line) {
+        const row = '.qu-cart-row[data-cid="' + cssq(line.dataset.cid) + '"] ', n = (OLD.read().lines.find((l) => l.id === line.dataset.cid) || {}).n || 0;
+        if ((x = at('[data-cstep]'))) { if (x.dataset.cstep === '-1' && n <= 1) OLD.press(row + '[data-crm]'); else OLD.press(row + '[data-cstep="' + x.dataset.cstep + '"]', e.shiftKey); after(); }
+        else if (at('[data-cmax]')) { OLD.press(row + '[data-cmax]'); after(); }
+        return;
+      }
+      if ((x = at('[data-row]'))) { OLD.press('.qu-brow[data-row="' + cssq(x.dataset.row) + '"]'); after(); }
+      return;
+    }
+    if (tab === 'back') { if ((x = at('[data-back]')) && !x.disabled) { b.buyBack(+x.dataset.back); SQ.refresh('shop'); SQ.refresh('shopbag'); } return; }
+    // ---- ขาย
+    if ((x = at('[data-q]')) && ask) {
+      const n = cnt(p, ask.k), k = e.shiftKey ? 10 : 1, q = x.dataset.q;
+      ask.n = Math.max(1, Math.min(n, q === '-' ? (ask.n || 1) - k : q === '+' ? (ask.n || 0) + k : q === 'half' ? Math.floor(n / 2) : q === 'keep' ? n - 20 : n));
+      SQ.refresh('shop'); return;
+    }
+    if ((x = at('[data-sellm]'))) {
+      const k = x.dataset.sellm, n = cnt(p, k);
+      if (n <= 1) sellMat(k, 1);
+      else if (ask && ask.k === k) sellMat(k, Math.max(1, Math.min(n, ask.n || 1)));
+      else ask = { k, n };
+      SQ.refresh('shop'); return;
+    }
+    if ((x = at('[data-sellg]'))) { const en = NC.invEntryAt('c:' + x.dataset.sellg); if (en) b.sellGoods([en]); SQ.refresh('shop'); return; }
+    if ((x = at('[data-sellk]'))) { // a gift: the first press arms it, the second sells it for good (NC.KitSale, js/wcard.js)
+      const id = x.dataset.sellk;
+      if (kitArmed.id !== id || !armed(kitArmed.t)) kitArmed = { id, t: performance.now() };
+      else { kitArmed = { id: '', t: 0 }; if (NC.KitSale.sell(g, id)) { Sh().npc.say = 'ขอบใจจ้า~'; Sh().npc.sayT = 2.4; } }
+      SQ.refresh('shop'); return;
+    }
+    if ((x = at('[data-sellkd]'))) { // a kind: the first press arms it, the second sells it for good (NC.KindSale, js/wcard.js)
+      const id = x.dataset.sellkd;
+      if (kindArmed.id !== id || !armed(kindArmed.t)) kindArmed = { id, t: performance.now() };
+      else { kindArmed = { id: '', t: 0 }; if (NC.KindSale.sell(g, id)) { Sh().npc.say = 'ขอบใจจ้า~'; Sh().npc.sayT = 2.4; } }
+      SQ.refresh('shop'); return;
+    }
+    if ((x = at('[data-sellall]'))) {
+      if (x.disabled) return;
+      if (!armed(allArmed)) allArmed = performance.now();
+      else { allArmed = 0; ask = null; b.sellGoods(goods(p).mats.filter((c) => (!mcat || catOf(c.id) === mcat) && !byHand(c.id)).map((c) => NC.invEntryAt(c.k)).filter(Boolean)); } // (a group picked: that group's only) // (each stack's cell: one sale a stack)
+      SQ.refresh('shop'); return;
+    }
+    if (at('[data-mrow]') && ask && !at('[data-inp]')) { ask = null; SQ.refresh('shop'); }
+  }

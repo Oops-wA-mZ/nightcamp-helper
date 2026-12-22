@@ -1,0 +1,3782 @@
+[
+  {
+    "path": "window.NC.DeviceProof.slotSpeeds",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.DeviceProof.SPEED_MAX",
+    "type": "number",
+    "value": 1000000000
+  },
+  {
+    "path": "window.NC.Online.snap.self.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.Online.snap.self.skillResetUsed",
+    "type": "object",
+    "value": "{\"s2class:archer\":true}"
+  },
+  {
+    "path": "window.NC.Online.snap.self.skills",
+    "type": "object",
+    "value": "{\"ar_bowmastery\":10,\"ar_charge\":0,\"ar_concentrate\":5,\"ar_doubleshot\":10,\"ar_multishot\":0,\"ar_owl\":4,\"ar_snare\":0,\"body\":0,\"double\":1,\"gale\":1,\"mastery\":0,\"mind\":0,\"shower\":1,\"starshot\":0}"
+  },
+  {
+    "path": "window.NC.Online.snap.self.speed",
+    "type": "number",
+    "value": 0
+  },
+  {
+    "path": "window.NC.Online.serverStatus.boards.wbdmg",
+    "type": "boolean",
+    "value": true
+  },
+  {
+    "path": "window.NC.Online.serverStatus.pk.damage",
+    "type": "number",
+    "value": 0.4
+  },
+  {
+    "path": "window.NC.Online.serverStatus.pvp.damage",
+    "type": "number",
+    "value": 0.4
+  },
+  {
+    "path": "window.NC.Online.serverStatus.pvp.overtimeDamage",
+    "type": "number",
+    "value": 1.5
+  },
+  {
+    "path": "window.NC.Online.serverStatus.pvp.potionCooldown",
+    "type": "number",
+    "value": 6
+  },
+  {
+    "path": "window.NC.Online.serverStatus.snapshotRate",
+    "type": "number",
+    "value": 10
+  },
+  {
+    "path": "window.NC.Online.serverStatus.supportedSkills",
+    "type": "object",
+    "value": "[\"q\",\"e\",\"r\",\"starfall\",\"bash\",\"magnum\",\"guard\",\"judgment\",\"fireball\",\"thunder\",\"frostdiver\",\"meteor\",\"double\",\"shower\",\"gale\",\"starshot\",\"envenom\",\"shadowstep\",\"venomdust\",\"sonic\",\"kn_bowling\",\"kn_pierce\",\"kn_provoke\",\"kn_quicken\",\"kn_aurablade\",\"kn_berserk\",\"mg_firewall\",\"mg_quake\",\"mg_frostnova\",\"mg_amplify\",\"mg_memorize\",\"ar_charge\",\"ar_multishot\",\"ar_snare\",\"ar_concentrate\",\"ro_steal\",\"ro_hide\",\"ro_backstab\",\"ro_raid\",\"kn_swordmastery\",\"kn_cleave\",\"kn_ironskin\",\"mg_sprecovery\",\"ar_owl\",\"mg_"
+  },
+  {
+    "path": "window.NC.Online.serverStatus.tickRate",
+    "type": "number",
+    "value": 20
+  },
+  {
+    "path": "window.NC.Online.attack",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.Online.skill",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST.crates",
+    "type": "object",
+    "value": "{\"src\":\"assets/crates.png\",\"w\":161.3,\"h\":150,\"ax\":0.622,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST.el_fire",
+    "type": "object",
+    "value": "{\"src\":\"assets/el_fire.png\",\"w\":64,\"h\":64,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST.ic_skills",
+    "type": "object",
+    "value": "{\"src\":\"assets/ic_skills.png\",\"w\":100,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST.sk_fireball",
+    "type": "object",
+    "value": "{\"src\":\"assets/sk_fireball.png\",\"w\":166,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST.sk_b_hellfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/sk_b_hellfire.png\",\"w\":102.7,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MAPS.mushking_atk",
+    "type": "object",
+    "value": "{\"src\":\"assets/boss/mushking_atk.png\",\"w\":386.7,\"h\":295,\"ax\":0.525,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MAPS.ic_skills",
+    "type": "object",
+    "value": "{\"src\":\"assets/ic_skills.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MAPS.sk_fireball",
+    "type": "object",
+    "value": "{\"src\":\"assets/sk_fireball.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MAPS.sk_b_hellfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/sk_b_hellfire.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MAPS.b_firelily",
+    "type": "object",
+    "value": "{\"src\":\"assets/maps/b_firelily.png\",\"w\":106.7,\"h\":90,\"ax\":0.471,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MAPS.v_firebloom",
+    "type": "object",
+    "value": "{\"src\":\"assets/maps/v_firebloom.png\",\"w\":92.7,\"h\":80,\"ax\":0.597,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MONSTERS.fire_bat",
+    "type": "object",
+    "value": "{\"src\":\"assets/monsters/fire_bat.png\",\"w\":94.7,\"h\":72,\"ax\":0.574,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MONSTERS.fire_bat_b",
+    "type": "object",
+    "value": "{\"src\":\"assets/monsters/fire_bat_b.png\",\"w\":107.3,\"h\":70,\"ax\":0.439,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MONSTERS.fire_imp",
+    "type": "object",
+    "value": "{\"src\":\"assets/monsters/fire_imp.png\",\"w\":91.3,\"h\":92,\"ax\":0.52,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MONSTERS.fire_imp_b",
+    "type": "object",
+    "value": "{\"src\":\"assets/monsters/fire_imp_b.png\",\"w\":116,\"h\":91.2,\"ax\":0.845,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MONSTERS.firefly_healer",
+    "type": "object",
+    "value": "{\"src\":\"assets/monsters/firefly_healer.png\",\"w\":76,\"h\":70,\"ax\":0.649,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_MONSTERS.firefly_healer_b",
+    "type": "object",
+    "value": "{\"src\":\"assets/monsters/firefly_healer_b.png\",\"w\":79.3,\"h\":76.5,\"ax\":0.707,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_SHOP.mat_fire_wing",
+    "type": "object",
+    "value": "{\"src\":\"assets/shop/mat_fire_wing.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_SHOP.mat_firefly_tail",
+    "type": "object",
+    "value": "{\"src\":\"assets/shop/mat_firefly_tail.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_BUILDLOOT.bl_ess_fire",
+    "type": "object",
+    "value": "{\"src\":\"assets/shop/bl_ess_fire.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_BUILDLOOT.bl_oil_fire",
+    "type": "object",
+    "value": "{\"src\":\"assets/shop/bl_oil_fire.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_BUILDLOOT.bl_ammo_bullet",
+    "type": "object",
+    "value": "{\"src\":\"assets/shop/bl_ammo_bullet.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_SDICONS.sd_skill",
+    "type": "object",
+    "value": "{\"src\":\"assets/kui/sd_skill.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_SDICONS.sd_hdr_atk",
+    "type": "object",
+    "value": "{\"src\":\"assets/kui/sd_hdr_atk.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_SDICONS.sd_hdr_skill",
+    "type": "object",
+    "value": "{\"src\":\"assets/kui/sd_hdr_skill.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_CAMP.camp_firebase",
+    "type": "object",
+    "value": "{\"src\":\"assets/camp/camp_firebase.png\",\"w\":178,\"h\":110,\"ax\":0.5,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_CAMP.camp_crates",
+    "type": "object",
+    "value": "{\"src\":\"assets/camp/camp_crates.png\",\"w\":147.3,\"h\":165,\"ax\":0.5,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_PUPPETROOM.pup_crate_heads",
+    "type": "object",
+    "value": "{\"src\":\"assets/puppetroom/pup_crate_heads.png\",\"w\":145.3,\"h\":120,\"ax\":0.5,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_PUPPETROOM.pup_crate_limbs",
+    "type": "object",
+    "value": "{\"src\":\"assets/puppetroom/pup_crate_limbs.png\",\"w\":146.7,\"h\":120,\"ax\":0.498,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_CLASS2.sk_wl_soulfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/class2/sk_wl_soulfire.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_CLASS2.sk_mg_firewall",
+    "type": "object",
+    "value": "{\"src\":\"assets/class2/sk_mg_firewall.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_CLASS2.sk_ar_concentrate",
+    "type": "object",
+    "value": "{\"src\":\"assets/class2/sk_ar_concentrate.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_CLASS2.sk_am_firepillar",
+    "type": "object",
+    "value": "{\"src\":\"assets/class2/sk_am_firepillar.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_CLASS2.sk_mg_fireheart",
+    "type": "object",
+    "value": "{\"src\":\"assets/class2/sk_mg_fireheart.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.rig_firemage_head",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/rig_firemage_head.png\",\"w\":78,\"h\":63.33,\"ax\":0,\"ay\":0,\"joints\":{\"neck\":[37.33,58.87]},\"head\":[0.5364,0,0.9316]}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.rig_firemage_torso",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/rig_firemage_torso.png\",\"w\":59.33,\"h\":58,\"ax\":0,\"ay\":0,\"joints\":{\"pelvis\":[36.17,51.53],\"neck\":[32.33,2.9],\"shoulderL\":[24.6,17.33],\"shoulderR\":[47.73,17.33],\"hipL\":[25.67,51.53],\"hipR\":[46.67,51.53]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.rig_firemage_armF",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/rig_firemage_armF.png\",\"w\":26.67,\"h\":46,\"ax\":0,\"ay\":0,\"joints\":{\"shoulder\":[19,6.44],\"hand\":[13.67,37.97]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.rig_firemage_armB",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/rig_firemage_armB.png\",\"w\":26,\"h\":46.67,\"ax\":0,\"ay\":0,\"joints\":{\"shoulder\":[7.67,6.44],\"hand\":[13.33,38.53]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.rig_firemage_legF",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/rig_firemage_legF.png\",\"w\":27.33,\"h\":51.33,\"ax\":0,\"ay\":0,\"joints\":{\"hip\":[15.67,7],\"foot\":[14,51.33]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.rig_firemage_legB",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/rig_firemage_legB.png\",\"w\":28,\"h\":51.33,\"ax\":0,\"ay\":0,\"joints\":{\"hip\":[12,6.72],\"foot\":[14,51.33]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.pants_firemage_legF",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/pants_firemage_legF.png\",\"w\":27.33,\"h\":51.33,\"ax\":0,\"ay\":0,\"joints\":{\"hip\":[15.67,7],\"foot\":[14,51.33]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.shoes_firemage_legF",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/shoes_firemage_legF.png\",\"w\":27.33,\"h\":13.33,\"ax\":0,\"ay\":0,\"joints\":{\"foot\":[14,13.33]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.pants_firemage_legB",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/pants_firemage_legB.png\",\"w\":28,\"h\":51.33,\"ax\":0,\"ay\":0,\"joints\":{\"hip\":[12,6.72],\"foot\":[14,51.33]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.shoes_firemage_legB",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/shoes_firemage_legB.png\",\"w\":28,\"h\":13.33,\"ax\":0,\"ay\":0,\"joints\":{\"foot\":[14,13.33]}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.hat_firemage",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/hat_firemage.png\",\"w\":92,\"h\":74,\"ax\":0.58,\"ay\":1,\"brim\":0.9}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.sk_fm_orbfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/sk_fm_orbfire.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.sk_am_orbfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/sk_am_orbfire.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_JOBS3.sk_bd_firefly",
+    "type": "object",
+    "value": "{\"src\":\"assets/jobs3/sk_bd_firefly.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_GS.gs_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/greatswords/gs_batking.png\",\"w\":55,\"h\":154,\"ax\":0.5,\"ay\":1,\"grip\":0.179}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.bk_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/bk_batking.png\",\"w\":38.5,\"h\":47,\"ax\":0.513,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.bk_firefly",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/bk_firefly.png\",\"w\":35,\"h\":47,\"ax\":0.471,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.kn_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/kn_batking.png\",\"w\":55,\"h\":32,\"ax\":0.5,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.kn_firefly",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/kn_firefly.png\",\"w\":38,\"h\":32,\"ax\":0.507,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.tc_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/tc_batking.png\",\"w\":48.5,\"h\":92,\"ax\":0.495,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.tc_foxfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/tc_foxfire.png\",\"w\":31.5,\"h\":92,\"ax\":0.508,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.tc_firebat",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/tc_firebat.png\",\"w\":53,\"h\":103,\"ax\":0.491,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.sc_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/sc_batking.png\",\"w\":98.5,\"h\":171,\"ax\":0.294,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.sc_foxfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/sc_foxfire.png\",\"w\":106.5,\"h\":171,\"ax\":0.202,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.dg_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/dg_batking.png\",\"w\":18.5,\"h\":66,\"ax\":0.5,\"ay\":1,\"grip\":0.22}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.bw_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/bw_batking.png\",\"w\":40.5,\"h\":139,\"ax\":0.623,\"ay\":1,\"bow\":{\"x\":0.176,\"top\":0.011,\"bottom\":0.986}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.bw_firefly",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/bw_firefly.png\",\"w\":35.5,\"h\":139,\"ax\":0.718,\"ay\":1,\"bow\":{\"x\":0.06,\"top\":0.011,\"bottom\":0.986}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCAT.st_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat/st_batking.png\",\"w\":53.5,\"h\":150,\"ax\":0.509,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCATAREA.aw_straw_shooter",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat_area/aw_straw_shooter.png\",\"w\":37,\"h\":104,\"ax\":0.399,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCATAREA.aw_fire_stag",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat_area/aw_fire_stag.png\",\"w\":40.5,\"h\":92,\"ax\":0.531,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCATAREA.aw_crate_spider",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat_area/aw_crate_spider.png\",\"w\":75.5,\"h\":108,\"ax\":0.49,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_WCATAREA.aw_firefly_knight",
+    "type": "object",
+    "value": "{\"src\":\"assets/wcat_area/aw_firefly_knight.png\",\"w\":38.5,\"h\":92,\"ax\":0.5,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LOWER.legs_firemage_legB",
+    "type": "object",
+    "value": "{\"ax\":0,\"ay\":0,\"h\":51.33,\"joints\":{\"foot\":[14.33,51.33],\"hip\":[11.33,6.72]},\"src\":\"assets/lower/legs_firemage_legB.png\",\"w\":28.67}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LOWER.legs_firemage_legB_idle",
+    "type": "object",
+    "value": "{\"ax\":0,\"ay\":0,\"h\":51.33,\"joints\":{\"foot\":[15.67,51.33],\"hip\":[13.67,7]},\"src\":\"assets/lower/legs_firemage_legB_idle.png\",\"w\":30}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LOWER.legs_firemage_legF",
+    "type": "object",
+    "value": "{\"ax\":0,\"ay\":0,\"h\":51.33,\"joints\":{\"foot\":[14.67,51.33],\"hip\":[16,6.72]},\"src\":\"assets/lower/legs_firemage_legF.png\",\"w\":28.67}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LOWER.legs_firemage_legF_idle",
+    "type": "object",
+    "value": "{\"ax\":0,\"ay\":0,\"h\":51.33,\"joints\":{\"foot\":[12.67,51.33],\"hip\":[13,7]},\"src\":\"assets/lower/legs_firemage_legF_idle.png\",\"w\":25.33}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_HATS2.hat_hc_boss_batking",
+    "type": "object",
+    "value": "{\"src\":\"assets/hats2/hat_hc_boss_batking.png\",\"w\":119.5,\"h\":55.5,\"ax\":0.5041,\"ay\":1,\"brim\":0.7112,\"wear\":{\"fit\":1.533,\"seat\":0.179,\"clip\":true}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_HATS2.hat_hc_misc_fireflyjar",
+    "type": "object",
+    "value": "{\"src\":\"assets/hats2/hat_hc_misc_fireflyjar.png\",\"w\":75.5,\"h\":87.5,\"ax\":0.7503,\"ay\":1,\"brim\":0.58,\"wear\":{\"fit\":0.971,\"seat\":0,\"clip\":false}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_HATS2.hat_hc_misc_campfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/hats2/hat_hc_misc_campfire.png\",\"w\":58.5,\"h\":62.5,\"ax\":0.5493,\"ay\":1,\"brim\":0.8524,\"wear\":{\"fit\":0.747,\"seat\":0.179,\"clip\":true}}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_PETRIG.pr_wyvern_fire",
+    "type": "object",
+    "value": "{\"src\":\"assets/petrig/pr_wyvern_fire.png\",\"w\":20.8,\"h\":18.2,\"ax\":0.501,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LOOK.look_hair_catknots_back",
+    "type": "object",
+    "value": "{\"src\":\"assets/look/hair_catknots_back.png\",\"w\":69.83,\"h\":73.33,\"ax\":0,\"ay\":0,\"at\":[-21,50]}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LOOK.look_hair_catknots_front",
+    "type": "object",
+    "value": "{\"src\":\"assets/look/hair_catknots_front.png\",\"w\":35.33,\"h\":20.83,\"ax\":0,\"ay\":0,\"at\":[168,203]}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LOOK.look_hair_catknots_head",
+    "type": "object",
+    "value": "{\"src\":\"assets/look/hair_catknots_head.png\",\"w\":50,\"h\":46.83,\"ax\":0,\"ay\":0,\"at\":[80,101]}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LIFE.ore_fire",
+    "type": "object",
+    "value": "{\"src\":\"assets/life/ore_fire.png\",\"w\":102.9,\"h\":100,\"ax\":0.502,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LIFE.lf_fireore",
+    "type": "object",
+    "value": "{\"src\":\"assets/life/lf_fireore.png\",\"w\":48,\"h\":48,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_LIFE.hf_crates",
+    "type": "object",
+    "value": "{\"src\":\"assets/life/hf_crates.png\",\"w\":101.4,\"h\":110,\"ax\":0.644,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_KUI.st_atk",
+    "type": "object",
+    "value": "{\"src\":\"assets/kui/st_atk.png\",\"w\":53.5,\"h\":56,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_KUI.st_matk",
+    "type": "object",
+    "value": "{\"src\":\"assets/kui/st_matk.png\",\"w\":42,\"h\":56,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_SOCIAL.ic_pfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/kui/ic_pfire.png\",\"w\":56,\"h\":56,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_ROOT.rt_fire_off",
+    "type": "object",
+    "value": "{\"src\":\"assets/root/rt_fire_off.png\",\"w\":115,\"h\":90,\"ax\":0.506,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_ROOT.rt_fire_on",
+    "type": "object",
+    "value": "{\"src\":\"assets/root/rt_fire_on.png\",\"w\":128.6,\"h\":150,\"ax\":0.486,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_PUPHALL.ph_crate",
+    "type": "object",
+    "value": "{\"src\":\"assets/puphall/ph_crate.png\",\"w\":141.3,\"h\":120,\"ax\":0.623,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_PUPHALL.ph_crates",
+    "type": "object",
+    "value": "{\"src\":\"assets/puphall/ph_crates.png\",\"w\":230,\"h\":190,\"ax\":0.636,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_FLESH.fl_crater1",
+    "type": "object",
+    "value": "{\"src\":\"assets/flesh/fl_crater1.png\",\"w\":277.3,\"h\":150,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_FLESH.fl_crater2",
+    "type": "object",
+    "value": "{\"src\":\"assets/flesh/fl_crater2.png\",\"w\":148.7,\"h\":86,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_GWAR.gwi_fire_b",
+    "type": "object",
+    "value": "{\"src\":\"assets/gwar/gwi_fire_b.png\",\"w\":55,\"h\":64,\"ax\":0.491,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_GWAR.gwi_fire_r",
+    "type": "object",
+    "value": "{\"src\":\"assets/gwar/gwi_fire_r.png\",\"w\":55.5,\"h\":64,\"ax\":0.491,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_GWAR.gr_crates",
+    "type": "object",
+    "value": "{\"src\":\"assets/gwar/gr_crates.png\",\"w\":200,\"h\":150,\"ax\":0.46,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_OBTJOBS.sk_mc_crate",
+    "type": "object",
+    "value": "{\"src\":\"assets/obtjobs/sk_mc_crate.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_OBTJOBS.fx_crate",
+    "type": "object",
+    "value": "{\"src\":\"assets/obtjobs/fx_crate.png\",\"w\":44,\"h\":40,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_OBTBOOM.ob_crate_slam",
+    "type": "object",
+    "value": "{\"k\":1,\"loop\":false,\"frames\":[{\"src\":\"assets/obtboom/ob_crate_slam_0.webp\",\"w\":263,\"h\":187,\"ox\":127,\"oy\":179,\"d\":30},{\"src\":\"assets/obtboom/ob_crate_slam_1.webp\",\"w\":291,\"h\":235,\"ox\":147,\"oy\":226,\"d\":30},{\"src\":\"assets/obtboom/ob_crate_slam_2.webp\",\"w\":312,\"h\":164,\"ox\":163,\"oy\":159,\"d\":35},{\"src\":\"assets/obtboom/ob_crate_slam_3.webp\",\"w\":361,\"h\":210,\"ox\":189,\"oy\":207,\"d\":41},{\"src\":\"assets/obtboom/ob_crate_slam_4.webp\",\"w\":377,\"h\":302,\"ox\":185,\"oy\":289,\"d\":47},{\"src\":\"assets/obtboom/ob_crate_sla"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_OBTVFX.cs_crate",
+    "type": "object",
+    "value": "{\"src\":\"assets/obtvfx/cs_crate.png\",\"w\":386,\"h\":369,\"light\":false}"
+  },
+  {
+    "path": "window.NC.ASSET_MANIFEST_OBTVFX.cs_crater",
+    "type": "object",
+    "value": "{\"src\":\"assets/obtvfx/cs_crater.png\",\"w\":494,\"h\":263,\"light\":false}"
+  },
+  {
+    "path": "window.NC.WEBP_BUILD.dirs.assets/ddweapons/",
+    "type": "string",
+    "value": "dw_axe,dw_bell,dw_book,dw_bow,dw_dagger,dw_dsword,dw_gaxe,dw_gsword,dw_hammer,dw_huuma,dw_instrument,dw_katar,dw_knuckle,dw_lance,dw_lantern,dw_mace,dw_orb,dw_pistol,dw_puppet,dw_qstaff,dw_scythe,dw_shotgun,dw_sickle,dw_spear,dw_staff,dw_sword,dw_torch,dw_whip,dw_wire,dw_xbow"
+  },
+  {
+    "path": "window.NC.CAS.dirs.assets/ddweapons/",
+    "type": "string",
+    "value": "dw_axe.webp:068768c4174d,dw_bell.webp:bb113e915863,dw_book.webp:0cb2e2fc3ecf,dw_bow.webp:361f7a16a870,dw_dagger.webp:167ed6673abc,dw_dsword.webp:5fc65d4a217f,dw_gaxe.webp:24b9e89a3491,dw_gsword.webp:14b51f61404d,dw_hammer.webp:56cc672427e2,dw_huuma.webp:3513d720a89d,dw_instrument.webp:7b2eed4e47ab,dw_katar.webp:79c75a88ef5e,dw_knuckle.webp:8baebb997771,dw_lance.webp:6ea56785aa30,dw_lantern.webp:06cc9247e628,dw_mace.webp:6a688c1f18b4,dw_orb.webp:f7319ebc668c,dw_pistol.webp:352a4e0a66f1,dw_puppet.webp:cc4c73fb17b6,dw_qstaff.webp:2d650a27a608,dw_scythe.webp:3761fceb4e9a,dw_shotgun.webp:f7a3f841b2f5,dw_sickle.webp:6832c06eb8a9,dw_spear.webp:3e7029ae8e16,dw_staff.webp:4a9bc49b2756,dw_sword.webp:03f5012ed654,dw_torch.webp:8200905fe7e3,dw_whip.webp:cf16229a2e33,dw_wire.webp:b965c422c08e,dw_xbow.webp:794db7f44492"
+  },
+  {
+    "path": "window.NC.CAS.dirs.assets/dmgskin/",
+    "type": "string",
+    "value": "ds_bloodmoon.webp:a6a43f4fb073,ds_bloodmoon_card.webp:013177b58a83,ds_candy.webp:3e7ebb357f9c,ds_candy_card.webp:39e9e15f771c,ds_chalk.webp:4318ca3900fe,ds_chalk_card.webp:60a8d681574e,ds_ember.webp:4c61f82df727,ds_ember_card.webp:e16e9427d8e5,ds_frost.webp:639a350feca9,ds_frost_card.webp:227ad08852f4,ds_galaxy.webp:5506e002ffad,ds_galaxy_card.webp:fc287eea6327,ds_gold.webp:f2a3c7458e5f,ds_gold_card.webp:7d6df59d6dc7,ds_neon.webp:fd604c4a8b81,ds_neon_card.webp:375a2015521f,ds_pixel.webp:070764420922,ds_pixel_card.webp:b0235239adfa,ds_pspemperor.webp:fceced2672ea,ds_pspemperor_card.webp:6d01bbdd4f07,ds_psphunter.webp:e7b3207d0c8a,ds_psphunter_card.webp:5df76ac9a6d2,ds_thunder.webp:4acee3c7400f,ds_thunder_card.webp:ab652ebc5340,ds_void.webp:6db3960734e3,ds_void_card.webp:f599d089746a,ds_wood.webp:6e140a093bf1,ds_wood_card.webp:8e58e870401d"
+  },
+  {
+    "path": "window.NC.CAS.dirs.assets/vfx2d/batking/",
+    "type": "string",
+    "value": "glint.webp:53d1c76b25f9,glint_glow.webp:3a8786c3ffd6,meta.json:1d0c34db27e5,pop.webp:c2ba5cc725bf,pop_glow.webp:694e0bcb69cd,ring.webp:c4588e0192bd,ring_glow.webp:36561411a405,sea.webp:9b48e77a24dd,sea_glow.webp:6b976089e186,slash.webp:ffce5018fd7e,slash_glow.webp:09e43bfe2e71,wall.webp:c7a93e0dd2bf,wall_glow.webp:bc5674392390"
+  },
+  {
+    "path": "window.NC.CAS.dirs.assets/vfx3d/fire/",
+    "type": "string",
+    "value": "boom.webp:e16013a8de6c,flame.webp:de77b511cf42,meta.json:37f9e4a5a1c1,pillar.webp:8442a6416d78,rock.webp:1f3680ccf9e6"
+  },
+  {
+    "path": "window.NC.CAS.dirs.assets/vfx3d/fire3d/",
+    "type": "string",
+    "value": "ball.webp:0cc2f3665a9d,ball_glow.webp:f66f57072297,blast.webp:add6cd765e78,blast_back.webp:0ce6cc40f35f,blast_glow.webp:89cebe0a9884,flame.webp:2782d0e635d4,flame_glow.webp:aedf0e450d52,meta.json:875a0143a962,pillar.webp:56467d376a9b,pillar_glow.webp:5a27f9bd1a1a,pop.webp:051d6cb59abb,pop_glow.webp:1f4a95478cf4,ring.webp:73dc08b73bf6,ring_glow.webp:8f6bc967c3fb,sea.webp:84bf08ed51be,sea_glow.webp:1c1b5c15cc3f,tongue.webp:26def7da485d,tongue_glow.webp:95e8fb4b0947,wall.webp:9971464ccdd2,wall_glow.webp:2958430102d5"
+  },
+  {
+    "path": "window.NC.SPR.crates",
+    "type": "object",
+    "value": "{\"img\":{\"__ncCas\":\"assets/crates.webp\",\"__glv\":1},\"name\":\"crates\",\"src\":\"assets/crates.png\",\"w\":161.3,\"h\":150,\"ax\":0.622,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.SPR.el_fire",
+    "type": "object",
+    "value": "{\"img\":{\"__ncCas\":\"assets/el_fire.webp\",\"__glv\":1},\"name\":\"el_fire\",\"src\":\"assets/el_fire.png\",\"w\":64,\"h\":64,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.SPR.ic_skills",
+    "type": "object",
+    "value": "{\"img\":{\"__ncCas\":\"assets/ic_skills.webp\",\"__glv\":1},\"name\":\"ic_skills\",\"src\":\"assets/ic_skills.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.SPR.sk_fireball",
+    "type": "object",
+    "value": "{\"img\":{\"__ncCas\":\"assets/sk_fireball.webp\",\"__glv\":1},\"name\":\"sk_fireball\",\"src\":\"assets/sk_fireball.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.SPR.sk_b_hellfire",
+    "type": "object",
+    "value": "{\"img\":{\"__ncCas\":\"assets/sk_b_hellfire.webp\",\"__glv\":1},\"name\":\"sk_b_hellfire\",\"src\":\"assets/sk_b_hellfire.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.Sprites.manifest.crates",
+    "type": "object",
+    "value": "{\"src\":\"assets/crates.png\",\"w\":161.3,\"h\":150,\"ax\":0.622,\"ay\":1}"
+  },
+  {
+    "path": "window.NC.Sprites.manifest.el_fire",
+    "type": "object",
+    "value": "{\"src\":\"assets/el_fire.png\",\"w\":64,\"h\":64,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.Sprites.manifest.ic_skills",
+    "type": "object",
+    "value": "{\"src\":\"assets/ic_skills.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.Sprites.manifest.sk_fireball",
+    "type": "object",
+    "value": "{\"src\":\"assets/sk_fireball.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.Sprites.manifest.sk_b_hellfire",
+    "type": "object",
+    "value": "{\"src\":\"assets/sk_b_hellfire.png\",\"w\":96,\"h\":96,\"ax\":0.5,\"ay\":0.5}"
+  },
+  {
+    "path": "window.NC.FX.list.35.skill",
+    "type": "boolean",
+    "value": false
+  },
+  {
+    "path": "window.NC.FX.list.44.skill",
+    "type": "boolean",
+    "value": true
+  },
+  {
+    "path": "window.NC.FX.list.45.skill",
+    "type": "boolean",
+    "value": true
+  },
+  {
+    "path": "window.NC.FX.list.51.skill",
+    "type": "boolean",
+    "value": true
+  },
+  {
+    "path": "window.NC.FX.list.52.skill",
+    "type": "boolean",
+    "value": true
+  },
+  {
+    "path": "window.NC.FX.list.82.skill",
+    "type": "boolean",
+    "value": false
+  },
+  {
+    "path": "window.NC.FX.list.113.skill",
+    "type": "boolean",
+    "value": false
+  },
+  {
+    "path": "window.NC.FX.dmg",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.fxDmg",
+    "type": "object",
+    "value": "{}"
+  },
+  {
+    "path": "window.NC.migrateExperienceHooks",
+    "type": "object",
+    "value": "{}"
+  },
+  {
+    "path": "window.NC.migrateExperience",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.ELEMENT_INFO.fire",
+    "type": "object",
+    "value": "{\"th\":\"ไฟ\",\"color\":\"#ff7a3d\"}"
+  },
+  {
+    "path": "window.NC.JOBS.traveler.skills",
+    "type": "object",
+    "value": "[\"q\",\"e\",\"mastery\",\"body\",\"mind\"]"
+  },
+  {
+    "path": "window.NC.JOBS.knight.skills",
+    "type": "object",
+    "value": "[\"bash\",\"kn_bowling\",\"kn_swordmastery\",\"kn_quicken\",\"kn_cleave\",\"kn_aurablade\",\"kn_berserk\",\"guard\",\"kn_ironskin\",\"kn_provoke\",\"judgment\",\"magnum\",\"kn_pierce\",\"mastery\",\"body\",\"mind\"]"
+  },
+  {
+    "path": "window.NC.JOBS.mage.skills",
+    "type": "object",
+    "value": "[\"fireball\",\"mg_firewall\",\"mg_fireheart\",\"frostdiver\",\"mg_frostnova\",\"mg_iceheart\",\"thunder\",\"mg_stormheart\",\"meteor\",\"mg_staffmastery\",\"mg_autospell\",\"mg_memorize\",\"mg_sprecovery\",\"mastery\",\"body\",\"mind\"]"
+  },
+  {
+    "path": "window.NC.JOBS.archer.skills",
+    "type": "object",
+    "value": "[\"ar_bowmastery\",\"ar_concentrate\",\"ar_doubleshot\",\"double\",\"ar_owl\",\"ar_charge\",\"starshot\",\"shower\",\"ar_multishot\",\"gale\",\"ar_snare\",\"mastery\",\"body\",\"mind\"]"
+  },
+  {
+    "path": "window.NC.JOBS.rogue.skills",
+    "type": "object",
+    "value": "[\"ro_double\",\"ro_dagger\",\"ro_vital\",\"sonic\",\"envenom\",\"venomdust\",\"ro_venomheart\",\"shadowstep\",\"ro_hide\",\"ro_backstab\",\"ro_steal\",\"mastery\",\"body\",\"mind\"]"
+  },
+  {
+    "path": "window.NC.JOBS.priest.skills",
+    "type": "object",
+    "value": "[\"pr_heal\",\"pr_resurrect\",\"pr_protect\",\"blessing\",\"pr_agi\",\"pr_angelus\",\"pr_gloria\",\"pr_suffragium\",\"holylight\",\"pr_demonbane\",\"magnus\",\"pr_aspersio\",\"pr_macemastery\",\"pr_duple\",\"mastery\",\"body\",\"mind\"]"
+  },
+  {
+    "path": "window.NC.JOBS.paladin.skills",
+    "type": "object",
+    "value": "[\"pal_strike\",\"pal_cross\",\"pal_faith\",\"pal_heaven\",\"pal_holyblade\",\"pal_zeal\",\"pal_faithblade\",\"pal_shieldchain\",\"pal_aegis\",\"pal_reflect\",\"pal_devotion\",\"pal_layhands\"]"
+  },
+  {
+    "path": "window.NC.JOBS.dragonknight.skills",
+    "type": "object",
+    "value": "[\"dk_thrust\",\"dk_spiral\",\"dk_charge\",\"dk_spearmastery\",\"dk_quicken\",\"dk_tail\",\"dk_fury\",\"dk_breath\",\"dk_leap\",\"dk_blood\",\"dk_roar\",\"dk_wyvern\"]"
+  },
+  {
+    "path": "window.NC.JOBS.archmage.skills",
+    "type": "object",
+    "value": "[\"am_chain\",\"am_lordthunder\",\"am_overcharge\",\"am_orbwater\",\"am_orbwind\",\"am_orbfire\",\"am_chainreact\",\"am_doublecast\",\"am_arcaneflux\",\"am_convergence\",\"am_trinity\"]"
+  },
+  {
+    "path": "window.NC.JOBS.warlock.skills",
+    "type": "object",
+    "value": "[\"wl_soulfire\",\"wl_soulburn\",\"wl_harvest\",\"wl_parade\",\"wl_swing\",\"wl_drain\",\"wl_blaze\",\"wl_chains\",\"wl_hex\",\"wl_pact\",\"wl_wisps\",\"wl_lantern\",\"wl_lanternmastery\"]"
+  },
+  {
+    "path": "window.NC.JOBS.ranger.skills",
+    "type": "object",
+    "value": "[\"rg_fearbreeze\",\"rg_truesight\",\"rg_unlimit\",\"rg_trap\",\"rg_freezetrap\",\"rg_trapmastery\",\"rg_detonate\",\"rg_snipe\",\"rg_eagle\",\"rg_focus\",\"rg_triple\",\"rg_piercer\",\"rg_storm\"]"
+  },
+  {
+    "path": "window.NC.JOBS.wolfhunter.skills",
+    "type": "object",
+    "value": "[\"wh_wolf\",\"wh_command\",\"wh_alpha\",\"wh_pack\",\"wh_blitz\",\"wh_autoblitz\",\"wh_steelcrow\",\"wh_bond\",\"wh_howl\",\"wh_frenzy\",\"wh_wolfrush\",\"wh_fang\",\"wh_mark\",\"wh_huntmastery\"]"
+  },
+  {
+    "path": "window.NC.JOBS.assassin.skills",
+    "type": "object",
+    "value": "[\"as_haste\",\"as_lethal\",\"as_katar\",\"as_twin\",\"as_meteor\",\"as_knives\",\"as_edp\",\"as_splasher\",\"as_venom\",\"as_cloak\",\"as_grimtooth\",\"as_deathmark\"]"
+  },
+  {
+    "path": "window.NC.JOBS.shinobi.skills",
+    "type": "object",
+    "value": "[\"sh_throwing\",\"sh_huuma\",\"sh_fan\",\"sh_ricochet\",\"sh_shuriken\",\"sh_kunai\",\"sh_katon\",\"sh_windblade\",\"sh_raiton\",\"sh_ninjamastery\",\"sh_clone\",\"sh_substitute\",\"sh_smoke\"]"
+  },
+  {
+    "path": "window.NC.JOBS.bishop.skills",
+    "type": "object",
+    "value": "[\"bi_heal\",\"bi_sanctuary\",\"bi_meditatio\",\"bi_miracle\",\"bi_clementia\",\"bi_canto\",\"bi_sacrament\",\"bi_expiatio\",\"bi_barrier\",\"bi_assumptio\",\"bi_magnificat\",\"bi_turnundead\",\"bi_lexdivina\",\"bi_impositio\",\"bi_battlehymn\",\"bi_mercy\"]"
+  },
+  {
+    "path": "window.NC.JOBS.monk.skills",
+    "type": "object",
+    "value": "[\"mo_triple\",\"mo_palms\",\"mo_combo\",\"mo_snap\",\"mo_fury\",\"mo_chi\",\"mo_spheres\",\"mo_impact\",\"mo_asura\",\"mo_ironbody\",\"mo_ironfist\",\"mo_dodge\"]"
+  },
+  {
+    "path": "window.NC.JOBS.swordmaster.skills",
+    "type": "object",
+    "value": "[\"sm_twin\",\"sm_moondance\",\"sm_bladerain\",\"sm_thousand\",\"sm_duel\",\"sm_eye\",\"sm_enchant\",\"sm_wave\",\"sm_float\",\"sm_heart\",\"sm_iai\",\"sm_focus\"]"
+  },
+  {
+    "path": "window.NC.JOBS.berserker.skills",
+    "type": "object",
+    "value": "[\"bk_crosscut\",\"bk_whirlwind\",\"bk_guillotine\",\"bk_smash\",\"bk_leap\",\"bk_hurl\",\"bk_frenzy\",\"bk_pact\",\"bk_titan\",\"bk_warcry\",\"bk_roar\"]"
+  },
+  {
+    "path": "window.NC.JOBS.firemage",
+    "type": "object",
+    "value": "{\"name\":\"จอมเวทไฟ\",\"tier\":2,\"from\":\"mage\",\"maxJob\":50,\"hp\":4,\"sp\":7.5,\"cls\":\"firemage\",\"skills\":[\"fm_pillar\",\"fm_sea\",\"fm_ring\",\"fm_master\",\"fm_gauge\",\"fm_vent\",\"fm_forge\",\"fm_orbfire\",\"fm_spread\",\"fm_seek\",\"fm_meteor\"],\"desc\":\"จอมเวทสายไฟล้วน ร่ายไฟแล้วแถบความร้อนขึ้น 0–100 ยิ่งร้อนยิ่งแรง เกิน 80 ฟื้น HP ทุกวิ ระบายความร้อนเป็นระเบิดรอบตัวได้ · เก่งฝูงที่สุด\",\"lines\":[{\"id\":\"inferno\",\"name\":\"นรกเพลิง\",\"el\":\"fire\",\"parent\":\"fire\",\"auto\":false},{\"id\":\"heat\",\"name\":\"ความร้อน\",\"el\":\"fire\",\"parent\""
+  },
+  {
+    "path": "window.NC.JOBS.firemage.skills",
+    "type": "object",
+    "value": "[\"fm_pillar\",\"fm_sea\",\"fm_ring\",\"fm_master\",\"fm_gauge\",\"fm_vent\",\"fm_forge\",\"fm_orbfire\",\"fm_spread\",\"fm_seek\",\"fm_meteor\"]"
+  },
+  {
+    "path": "window.NC.JOBS.icemage.skills",
+    "type": "object",
+    "value": "[\"im_blizzard\",\"im_lance\",\"im_aura\",\"im_zero\",\"im_shatter\",\"im_breath\",\"im_burst\",\"im_armor\",\"im_wall\",\"im_winter\",\"im_iceage\"]"
+  },
+  {
+    "path": "window.NC.JOBS.bard.skills",
+    "type": "object",
+    "value": "[\"bd_tempo\",\"bd_warm\",\"bd_stars\",\"bd_band\",\"bd_twirl\",\"bd_firefly\",\"bd_lure\",\"bd_lash\",\"bd_note\",\"bd_noterain\",\"bd_groove\",\"bd_festival\"]"
+  },
+  {
+    "path": "window.NC.JOBS.gunslinger.skills",
+    "type": "object",
+    "value": "[\"gs_spin\",\"gs_sixth\",\"gs_special\",\"gs_eye\",\"gs_mastery\",\"gs_rapid\",\"gs_triple\",\"gs_ricochet\",\"gs_buckshot\",\"gs_kick\",\"gs_smoke\",\"gs_stars\"]"
+  },
+  {
+    "path": "window.NC.JOBS.reaper.skills",
+    "type": "object",
+    "value": "[\"rp_souls\",\"rp_ghost\",\"rp_shroud\",\"rp_death\",\"rp_scythemastery\",\"rp_sweep\",\"rp_execute\",\"rp_twin\",\"rp_return\",\"rp_hook\",\"rp_storm\"]"
+  },
+  {
+    "path": "window.NC.JOBS.puppeteer.skills",
+    "type": "object",
+    "value": "[\"pp_puppet\",\"pp_strings\",\"pp_swap\",\"pp_dance\",\"pp_control\",\"pp_guide\",\"pp_soulstring\",\"pp_edge\",\"pp_stretch\",\"pp_bind\",\"pp_theatre\"]"
+  },
+  {
+    "path": "window.NC.JOBS.lightkeeper.skills",
+    "type": "object",
+    "value": "[\"lk_radiance\",\"lk_flash\",\"lk_lighthouse\",\"lk_torchmastery\",\"lk_swing\",\"lk_plant\",\"lk_faith\",\"lk_lamp\",\"lk_flare\",\"lk_wick\",\"lk_dawn\"]"
+  },
+  {
+    "path": "window.NC.JOBS.wisp.skills",
+    "type": "object",
+    "value": "[\"ws_flock\",\"ws_swarm\",\"ws_swift\",\"ws_heart\",\"ws_latch\",\"ws_embrace\",\"ws_burst\",\"ws_call\",\"ws_rush\",\"ws_mark\",\"ws_night\"]"
+  },
+  {
+    "path": "window.NC.JOBS.dawnwarden.skills",
+    "type": "object",
+    "value": "[\"dw_dawn\",\"dw_strike\",\"dw_cross\",\"dw_chain\",\"dw_hands\",\"dw_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.dragonbound.skills",
+    "type": "object",
+    "value": "[\"db_ember\",\"db_thrust\",\"db_spiral\",\"db_breath\",\"db_leap\",\"db_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.starblade.skills",
+    "type": "object",
+    "value": "[\"sb_stars\",\"sb_rain\",\"sb_thousand\",\"sb_wave\",\"sb_iai\",\"sb_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.starcore.skills",
+    "type": "object",
+    "value": "[\"sc_core\",\"sc_pillar\",\"sc_sea\",\"sc_ring\",\"sc_vent\",\"sc_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.winterlord.skills",
+    "type": "object",
+    "value": "[\"wn_statue\",\"wn_blizzard\",\"wn_lance\",\"wn_burst\",\"wn_armor\",\"wn_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.astral.skills",
+    "type": "object",
+    "value": "[\"ax_planets\",\"ax_chain\",\"ax_lord\",\"ax_orbs\",\"ax_recall\",\"ax_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.hexlord.skills",
+    "type": "object",
+    "value": "[\"hx_contagion\",\"hx_soulfire\",\"hx_soulburn\",\"hx_hex\",\"hx_chains\",\"hx_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.bloodmoon.skills",
+    "type": "object",
+    "value": "[\"bm_moon\",\"bm_cross\",\"bm_guillotine\",\"bm_smash\",\"bm_leap\",\"bm_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.moonsniper.skills",
+    "type": "object",
+    "value": "[\"ms_still\",\"ms_snipe\",\"ms_piercer\",\"ms_trap\",\"ms_triple\",\"ms_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.packalpha.skills",
+    "type": "object",
+    "value": "[\"pa_howl\",\"pa_command\",\"pa_pack\",\"pa_blitz\",\"pa_fang\",\"pa_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.maestro.skills",
+    "type": "object",
+    "value": "[\"mt_band\",\"mt_twirl\",\"mt_lash\",\"mt_note\",\"mt_rain\",\"mt_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.outlaw.skills",
+    "type": "object",
+    "value": "[\"ol_deadeye\",\"ol_triple\",\"ol_ricochet\",\"ol_buckshot\",\"ol_stars\",\"ol_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.eclipse.skills",
+    "type": "object",
+    "value": "[\"ec_dark\",\"ec_twin\",\"ec_meteor\",\"ec_grim\",\"ec_splash\",\"ec_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.shadowlord.skills",
+    "type": "object",
+    "value": "[\"sl_legion\",\"sl_huuma\",\"sl_katon\",\"sl_raiton\",\"sl_wind\",\"sl_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.harvester.skills",
+    "type": "object",
+    "value": "[\"hv_phase\",\"hv_sweep\",\"hv_execute\",\"hv_return\",\"hv_hook\",\"hv_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.showmaster.skills",
+    "type": "object",
+    "value": "[\"so_acts\",\"so_dance\",\"so_swap\",\"so_stretch\",\"so_bind\",\"so_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.starsaint.skills",
+    "type": "object",
+    "value": "[\"ss_faith\",\"ss_heal\",\"ss_sanct\",\"ss_turn\",\"ss_lex\",\"ss_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.meteorfist.skills",
+    "type": "object",
+    "value": "[\"mf_combo\",\"mf_storm\",\"mf_palms\",\"mf_impact\",\"mf_crush\",\"mf_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.beacon.skills",
+    "type": "object",
+    "value": "[\"bc_beam\",\"bc_swing\",\"bc_flash\",\"bc_flare\",\"bc_dawn\",\"bc_awaken\"]"
+  },
+  {
+    "path": "window.NC.JOBS.starshepherd.skills",
+    "type": "object",
+    "value": "[\"st_merge\",\"st_latch\",\"st_burst\",\"st_rush\",\"st_mark\",\"st_awaken\"]"
+  },
+  {
+    "path": "window.NC.SKILLS",
+    "type": "object",
+    "value": "{\"q\":{\"max\":10,\"active\":true,\"key\":\"Q\",\"name\":\"ฟาดเต็มแรง\",\"icon\":\"ic_q\",\"type\":\"phys\",\"element\":null,\"cd\":1,\"id\":\"q\",\"roClass\":\"a\"},\"e\":{\"max\":10,\"active\":true,\"key\":\"E\",\"name\":\"พุ่งใบไม้\",\"icon\":\"ic_e\",\"type\":\"phys\",\"element\":\"wind\",\"cd\":3,\"id\":\"e\",\"roClass\":\"d\"},\"r\":{\"max\":10,\"active\":true,\"key\":\"R\",\"name\":\"ระเบิดน้ำแข็ง\",\"icon\":\"ic_r\",\"type\":\"magic\",\"element\":\"water\",\"cd\":2,\"id\":\"r\",\"roClass\":\"a\"},\"starfall\":{\"max\":10,\"active\":true,\"key\":\"F\",\"name\":\"ฝนดาวนำทาง\",\"icon\":\"sk_starfall\",\"ult\":tru"
+  },
+  {
+    "path": "window.NC.SKILLS.fireball",
+    "type": "object",
+    "value": "{\"max\":10,\"active\":true,\"key\":\"Q\",\"name\":\"ลูกไฟ\",\"icon\":\"sk_fireball\",\"type\":\"magic\",\"element\":\"fire\",\"cd\":0,\"id\":\"fireball\",\"line\":\"fire\",\"free\":1,\"grow\":\"-\",\"req\":[],\"reqAny\":false,\"roClass\":\"s\"}"
+  },
+  {
+    "path": "window.NC.SKILLS.b_hellfire",
+    "type": "object",
+    "value": "{\"max\":10,\"active\":true,\"key\":\"F\",\"boss\":\"infernal_warlock\",\"name\":\"วังวนเพลิงนรก\",\"icon\":\"sk_b_hellfire\",\"ult\":true,\"type\":\"best\",\"element\":\"fire\",\"cd\":7,\"id\":\"b_hellfire\",\"roClass\":\"B\"}"
+  },
+  {
+    "path": "window.NC.SKILLS.mg_firewall",
+    "type": "object",
+    "value": "{\"max\":5,\"free\":0,\"kind\":\"active\",\"active\":true,\"type\":\"magic\",\"element\":\"fire\",\"cd\":6.8,\"name\":\"กำแพงไฟ\",\"icon\":\"sk_mg_firewall\",\"req\":[[\"fireball\",4]],\"id\":\"mg_firewall\",\"line\":\"fire\",\"grow\":\"-\",\"reqAny\":false,\"roClass\":\"z\"}"
+  },
+  {
+    "path": "window.NC.SKILLS.ar_concentrate",
+    "type": "object",
+    "value": "{\"max\":5,\"free\":0,\"kind\":\"buff\",\"active\":true,\"type\":\"buff\",\"element\":null,\"cd\":1,\"name\":\"สมาธิเล็ง\",\"icon\":\"sk_ar_concentrate\",\"req\":[[\"ar_owl\",3]],\"rgb\":\"120,230,210\",\"id\":\"ar_concentrate\",\"line\":\"rapid\",\"grow\":\"-\",\"reqAny\":false,\"roClass\":\"buff\"}"
+  },
+  {
+    "path": "window.NC.SKILLS.am_firepillar",
+    "type": "object",
+    "value": "{\"max\":10,\"free\":0,\"kind\":\"active\",\"active\":true,\"type\":\"magic\",\"element\":\"fire\",\"cd\":0,\"name\":\"เสาเพลิง\",\"icon\":\"sk_am_firepillar\",\"req\":[[\"mg_firewall\",3]],\"id\":\"am_firepillar\",\"line\":\"fire\",\"grow\":\"Lv5 5 ครั้ง · Lv10 เสาไฟเดินตามศัตรู\",\"reqAny\":false,\"roClass\":\"s\"}"
+  },
+  {
+    "path": "window.NC.SKILLS.wl_soulfire",
+    "type": "object",
+    "value": "{\"max\":10,\"free\":1,\"kind\":\"active\",\"active\":true,\"type\":\"magic\",\"element\":null,\"cd\":0,\"name\":\"ไฟวิญญาณ\",\"icon\":\"sk_wl_soulfire\",\"id\":\"wl_soulfire\",\"line\":\"soul\",\"grow\":\"-\",\"req\":[],\"reqAny\":false,\"roClass\":\"s\"}"
+  },
+  {
+    "path": "window.NC.SKILLS.mg_fireheart",
+    "type": "object",
+    "value": "{\"max\":10,\"free\":0,\"kind\":\"passive\",\"active\":false,\"name\":\"ใจเพลิง\",\"icon\":\"sk_mg_fireheart\",\"id\":\"mg_fireheart\",\"line\":\"fire\",\"grow\":\"Lv5 เผาซ้อน 2 ชั้น\",\"req\":[],\"reqAny\":false}"
+  },
+  {
+    "path": "window.NC.SKILLS.fm_orbfire",
+    "type": "object",
+    "value": "{\"max\":10,\"free\":0,\"kind\":\"passive\",\"active\":false,\"name\":\"ลูกไฟตีปกติ\",\"icon\":\"sk_fm_orbfire\",\"id\":\"fm_orbfire\",\"line\":\"orb\",\"grow\":\"ถือออร์บเท่านั้น\",\"req\":[[\"mg_staffmastery\",1]],\"reqAny\":false}"
+  },
+  {
+    "path": "window.NC.skillLvHooks",
+    "type": "object",
+    "value": "{}"
+  },
+  {
+    "path": "window.NC.skillLv",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.freeSkillLv",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.jobSkills",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.newSkills",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.skillLeft",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.raiseSkill",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.skillForKey",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.atkSpeed",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.MONSTERS.slime.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.slime.atkK",
+    "type": "number",
+    "value": 0.75
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.mushking.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.mushking.atkK",
+    "type": "number",
+    "value": 1.6
+  },
+  {
+    "path": "window.NC.MONSTERS.mushling.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.mushling.atkK",
+    "type": "number",
+    "value": 0.55
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_green.atkK",
+    "type": "number",
+    "value": 0.75
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_green.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_blue.atkK",
+    "type": "number",
+    "value": 0.75
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_blue.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_stone.atkK",
+    "type": "number",
+    "value": 0.75
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_stone.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_honey.atkK",
+    "type": "number",
+    "value": 0.75
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_honey.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_glow.atkK",
+    "type": "number",
+    "value": 0.75
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_glow.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_lava.atkK",
+    "type": "number",
+    "value": 0.85
+  },
+  {
+    "path": "window.NC.MONSTERS.slime_lava.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.bat.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.bat.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.bee.atkK",
+    "type": "number",
+    "value": 0.9
+  },
+  {
+    "path": "window.NC.MONSTERS.bee.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.moth.atkK",
+    "type": "number",
+    "value": 0.85
+  },
+  {
+    "path": "window.NC.MONSTERS.moth.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.boar.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.boar.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.wolf.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.wolf.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.scorpion.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.scorpion.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.skeleton.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.skeleton.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.scarecrow.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.scarecrow.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.stump.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.stump.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.golem.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.golem.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.pumpkin.atkK",
+    "type": "number",
+    "value": 0.75
+  },
+  {
+    "path": "window.NC.MONSTERS.pumpkin.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.carrot.atkK",
+    "type": "number",
+    "value": 0.95
+  },
+  {
+    "path": "window.NC.MONSTERS.carrot.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.crow.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.crow.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.frog.atkK",
+    "type": "number",
+    "value": 0.85
+  },
+  {
+    "path": "window.NC.MONSTERS.frog.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.crab.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.crab.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.dragonfly.atkK",
+    "type": "number",
+    "value": 0.95
+  },
+  {
+    "path": "window.NC.MONSTERS.dragonfly.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.turtle.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.turtle.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.zombie.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.zombie.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.ghost.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.ghost.atkElement",
+    "type": "string",
+    "value": "ghost"
+  },
+  {
+    "path": "window.NC.MONSTERS.tombstone.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.tombstone.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.ember_fox.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.ember_fox.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.char_stump.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.char_stump.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.ash_wisp.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.ash_wisp.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.storm_eagle.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.storm_eagle.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.cloud_ram.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.cloud_ram.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.gust_sprite.atkK",
+    "type": "number",
+    "value": 0.9
+  },
+  {
+    "path": "window.NC.MONSTERS.gust_sprite.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_toad.atkK",
+    "type": "number",
+    "value": 0.95
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_toad.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.swamp_snake.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.swamp_snake.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.maneater.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.maneater.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.salamander.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.salamander.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.magma_golem.atkK",
+    "type": "number",
+    "value": 1.35
+  },
+  {
+    "path": "window.NC.MONSTERS.magma_golem.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_bat",
+    "type": "object",
+    "value": "{\"r\":22,\"hpK\":0.8,\"atkK\":1.05,\"defK\":0.6,\"mdefK\":0.8,\"agiK\":1.3,\"dexK\":1,\"expK\":1.25,\"spd\":185,\"aggro\":560,\"name\":\"ค้างคาวเปลวไฟ\",\"kind\":\"fly\",\"element\":\"fire\",\"atkElement\":\"fire\",\"color\":\"255,120,60\",\"hover\":50,\"swoop\":620,\"flap\":16,\"light\":[140,\"255,140,60\"]}"
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_bat.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_bat.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.kappa.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.kappa.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.mist_wraith.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.mist_wraith.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.shadow_heron.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.shadow_heron.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.raptor.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.raptor.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.elder_treant.atkK",
+    "type": "number",
+    "value": 1.4
+  },
+  {
+    "path": "window.NC.MONSTERS.elder_treant.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.rhino_beetle.atkK",
+    "type": "number",
+    "value": 1.25
+  },
+  {
+    "path": "window.NC.MONSTERS.rhino_beetle.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.cave_spider.atkK",
+    "type": "number",
+    "value": 0.95
+  },
+  {
+    "path": "window.NC.MONSTERS.cave_spider.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.worker_ant.atkK",
+    "type": "number",
+    "value": 0.95
+  },
+  {
+    "path": "window.NC.MONSTERS.worker_ant.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.soldier_ant.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.soldier_ant.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.flying_ant.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.flying_ant.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_knight.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_knight.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.candle_wisp.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.candle_wisp.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_worm.atkK",
+    "type": "number",
+    "value": 1.25
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_worm.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_imp",
+    "type": "object",
+    "value": "{\"r\":24,\"hpK\":1.1,\"atkK\":1.3,\"defK\":1,\"mdefK\":0.8,\"agiK\":1.3,\"dexK\":1.1,\"expK\":1.5,\"spd\":170,\"aggro\":600,\"name\":\"อิมป์เปลวไฟ\",\"kind\":\"melee\",\"element\":\"fire\",\"atkElement\":\"fire\",\"color\":\"255,110,60\",\"reach\":104,\"windup\":0.4,\"lunge\":420,\"recover\":0.55,\"slash\":\"255,180,110\",\"light\":[110,\"255,140,60\"]}"
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_imp.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_imp.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.chest_wood.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.chest_wood.atkK",
+    "type": "number",
+    "value": 0.1
+  },
+  {
+    "path": "window.NC.MONSTERS.chest_iron.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.chest_iron.atkK",
+    "type": "number",
+    "value": 0.1
+  },
+  {
+    "path": "window.NC.MONSTERS.chest_gold.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.chest_gold.atkK",
+    "type": "number",
+    "value": 0.1
+  },
+  {
+    "path": "window.NC.MONSTERS.bat_king.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.bat_king.atkK",
+    "type": "number",
+    "value": 1.4
+  },
+  {
+    "path": "window.NC.MONSTERS.ant_queen.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.ant_queen.atkK",
+    "type": "number",
+    "value": 1.6
+  },
+  {
+    "path": "window.NC.MONSTERS.crypt_lord.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.crypt_lord.atkK",
+    "type": "number",
+    "value": 1.7
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_dragon.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_dragon.atkK",
+    "type": "number",
+    "value": 1.8
+  },
+  {
+    "path": "window.NC.MONSTERS.caravan_bandit.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.caravan_bandit.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_horse.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_horse.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.giant_crow.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.giant_crow.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.toll_guard.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.toll_guard.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.hound.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.hound.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.salt_mole.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.salt_mole.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.snow_wolf.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.snow_wolf.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.ice_goat.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.ice_goat.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.storm_spirit.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.storm_spirit.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.stone_owl.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.stone_owl.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_stargazer.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_stargazer.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_villager.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_villager.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.shadow_crow.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.shadow_crow.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_guard.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_guard.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.city_hound.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.city_hound.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_carthorse.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_carthorse.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.candle_minion.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.candle_minion.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.canal_rat.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.canal_rat.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.light_filler.atkK",
+    "type": "number",
+    "value": 1.25
+  },
+  {
+    "path": "window.NC.MONSTERS.light_filler.atkElement",
+    "type": "string",
+    "value": "holy"
+  },
+  {
+    "path": "window.NC.MONSTERS.flying_book.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.flying_book.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_lamplighter.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_lamplighter.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.paper_blade.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.paper_blade.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.mist_citizen.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.mist_citizen.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.lightless_deer.atkK",
+    "type": "number",
+    "value": 1.35
+  },
+  {
+    "path": "window.NC.MONSTERS.lightless_deer.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.faceless_puppet.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.faceless_puppet.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.wooden_hand.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.wooden_hand.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.thread_binder.atkK",
+    "type": "number",
+    "value": 1.3
+  },
+  {
+    "path": "window.NC.MONSTERS.thread_binder.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.cardinal_puppet.atkK",
+    "type": "number",
+    "value": 1.4
+  },
+  {
+    "path": "window.NC.MONSTERS.cardinal_puppet.atkElement",
+    "type": "string",
+    "value": "holy"
+  },
+  {
+    "path": "window.NC.MONSTERS.temple_soldier.atkK",
+    "type": "number",
+    "value": 1.35
+  },
+  {
+    "path": "window.NC.MONSTERS.temple_soldier.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.bell_puppet.atkK",
+    "type": "number",
+    "value": 1.45
+  },
+  {
+    "path": "window.NC.MONSTERS.bell_puppet.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_bellringer.atkK",
+    "type": "number",
+    "value": 1.4
+  },
+  {
+    "path": "window.NC.MONSTERS.hollow_bellringer.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.first_lamplighter.atkK",
+    "type": "number",
+    "value": 1.5
+  },
+  {
+    "path": "window.NC.MONSTERS.first_lamplighter.atkElement",
+    "type": "string",
+    "value": "holy"
+  },
+  {
+    "path": "window.NC.MONSTERS.star_crystal.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.star_crystal.atkElement",
+    "type": "string",
+    "value": "holy"
+  },
+  {
+    "path": "window.NC.MONSTERS.hundred_string.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.hundred_string.atkK",
+    "type": "number",
+    "value": 2
+  },
+  {
+    "path": "window.NC.MONSTERS.aurelion.atkElement",
+    "type": "string",
+    "value": "holy"
+  },
+  {
+    "path": "window.NC.MONSTERS.aurelion.atkK",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.field_mouse.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.field_mouse.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.sunflower_bee.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.sunflower_bee.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.bucket_scarecrow.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.bucket_scarecrow.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.angry_rooster.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.angry_rooster.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.potato_walker.atkK",
+    "type": "number",
+    "value": 0.85
+  },
+  {
+    "path": "window.NC.MONSTERS.potato_walker.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.seed_flower.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.seed_flower.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.seed_flower.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.seed_flower.shot.speed",
+    "type": "number",
+    "value": 460
+  },
+  {
+    "path": "window.NC.MONSTERS.horn_rabbit.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.horn_rabbit.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.firefly_healer",
+    "type": "object",
+    "value": "{\"r\":20,\"hpK\":0.9,\"atkK\":0.7,\"defK\":0.7,\"mdefK\":1.3,\"agiK\":0.6,\"dexK\":0.9,\"expK\":1.4,\"spd\":110,\"aggro\":560,\"name\":\"หิ่งห้อยหมอยา\",\"kind\":\"healer\",\"range\":300,\"every\":5,\"heal\":0.18,\"element\":\"wind\",\"atkElement\":\"wind\",\"light\":[120,\"170,255,120\"],\"shot\":{\"rgb\":\"170,255,120\",\"mul\":0.5,\"size\":10},\"color\":\"200,190,170\"}"
+  },
+  {
+    "path": "window.NC.MONSTERS.firefly_healer.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.firefly_healer.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.sleep_moth.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.sleep_moth.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.hedgehog.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.hedgehog.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.spit_frog.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.spit_frog.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.spit_frog.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.spit_frog.shot.speed",
+    "type": "number",
+    "value": 520
+  },
+  {
+    "path": "window.NC.MONSTERS.split_shroom.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.split_shroom.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.otter.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.otter.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.kingfisher.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.kingfisher.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.leap_trout.atkK",
+    "type": "number",
+    "value": 0.85
+  },
+  {
+    "path": "window.NC.MONSTERS.leap_trout.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.shield_crab.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.shield_crab.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.mud_eel.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.mud_eel.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.dragonfly_lead.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.dragonfly_lead.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.mist_sprite.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.mist_sprite.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.water_newt.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.water_newt.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.grave_digger.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.grave_digger.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_archer.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_archer.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_archer.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_archer.shot.speed",
+    "type": "number",
+    "value": 620
+  },
+  {
+    "path": "window.NC.MONSTERS.candle_witch.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.candle_witch.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.coffin_bomb.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.coffin_bomb.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.grave_crow.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.grave_crow.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.puff_shroom.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.puff_shroom.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.shroom_beetle.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.shroom_beetle.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.shroom_wolf.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.shroom_wolf.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.doctor_shroom.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.doctor_shroom.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.glow_spider.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.glow_spider.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.glow_spider.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.glow_spider.shot.speed",
+    "type": "number",
+    "value": 440
+  },
+  {
+    "path": "window.NC.MONSTERS.blade_sprite.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.blade_sprite.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.blade_sprite.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.blade_sprite.shot.speed",
+    "type": "number",
+    "value": 640
+  },
+  {
+    "path": "window.NC.MONSTERS.storm_sparrow.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.storm_sparrow.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.cloud_ram_lead.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.cloud_ram_lead.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.float_rock.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.float_rock.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.cliff_goat.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.cliff_goat.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.bloat_toad.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.bloat_toad.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.split_slug.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.split_slug.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.mother_bloom.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.mother_bloom.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.mosquito.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.mosquito.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.swamp_croc.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.swamp_croc.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.crystal_mole.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.crystal_mole.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.crystal_golem.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.crystal_golem.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.ghost_miner.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.ghost_miner.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.crystal_bat.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.crystal_bat.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.haunted_cart.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.haunted_cart.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.spit_scorpion.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.spit_scorpion.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.spit_scorpion.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.spit_scorpion.shot.speed",
+    "type": "number",
+    "value": 500
+  },
+  {
+    "path": "window.NC.MONSTERS.sand_lizard.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.sand_lizard.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.stone_vulture.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.stone_vulture.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.sand_giant.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.sand_giant.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.dust_devil.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.dust_devil.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.pterosaur.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.pterosaur.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.ankylo.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.ankylo.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.tiny_dino.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.tiny_dino.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.hatchling.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.hatchling.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.hatchling.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.hatchling.shot.speed",
+    "type": "number",
+    "value": 540
+  },
+  {
+    "path": "window.NC.MONSTERS.plesio.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.plesio.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.mother_bat.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.mother_bat.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.echo_bat.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.echo_bat.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.echo_bat.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.echo_bat.shot.speed",
+    "type": "number",
+    "value": 560
+  },
+  {
+    "path": "window.NC.MONSTERS.bomb_ant.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.bomb_ant.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.nurse_ant.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.nurse_ant.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.dig_ant.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.dig_ant.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.tomb_knight.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.tomb_knight.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_pile.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_pile.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_shaman.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.bone_shaman.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.walking_scope.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.walking_scope.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.walking_scope.atkElement",
+    "type": "string",
+    "value": "holy"
+  },
+  {
+    "path": "window.NC.MONSTERS.walking_scope.shot.speed",
+    "type": "number",
+    "value": 700
+  },
+  {
+    "path": "window.NC.MONSTERS.owlet_lead.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.owlet_lead.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.root_worm.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.root_worm.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_spore.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_spore.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_spore.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_spore.shot.speed",
+    "type": "number",
+    "value": 420
+  },
+  {
+    "path": "window.NC.MONSTERS.bloom_sprout.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.bloom_sprout.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_ladybug.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_ladybug.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_imp.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_imp.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_imp.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_imp.shot.speed",
+    "type": "number",
+    "value": 480
+  },
+  {
+    "path": "window.NC.MONSTERS.magma_blob.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.magma_blob.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.ink_drop.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.ink_drop.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.cabinet_guard.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.cabinet_guard.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.repair_puppet.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.repair_puppet.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.spring_bomb.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.spring_bomb.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.bomb_bell.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.bomb_bell.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.bell_lead.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.bell_lead.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.glass_warden.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.glass_warden.atkElement",
+    "type": "string",
+    "value": "holy"
+  },
+  {
+    "path": "window.NC.MONSTERS.tiny_meteor.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.tiny_meteor.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.crow_red.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.crow_red.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.boar_silver.atkK",
+    "type": "number",
+    "value": 1.375
+  },
+  {
+    "path": "window.NC.MONSTERS.boar_silver.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.turtle_jade.atkK",
+    "type": "number",
+    "value": 1.3125
+  },
+  {
+    "path": "window.NC.MONSTERS.turtle_jade.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.dragonfly_rainbow.atkK",
+    "type": "number",
+    "value": 1.1875
+  },
+  {
+    "path": "window.NC.MONSTERS.dragonfly_rainbow.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.zombie_mold.atkK",
+    "type": "number",
+    "value": 1.375
+  },
+  {
+    "path": "window.NC.MONSTERS.zombie_mold.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.ghost_violet.atkK",
+    "type": "number",
+    "value": 1.25
+  },
+  {
+    "path": "window.NC.MONSTERS.ghost_violet.atkElement",
+    "type": "string",
+    "value": "ghost"
+  },
+  {
+    "path": "window.NC.MONSTERS.stump_shroom.atkK",
+    "type": "number",
+    "value": 1.375
+  },
+  {
+    "path": "window.NC.MONSTERS.stump_shroom.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.wolf_frost.atkK",
+    "type": "number",
+    "value": 1.4375
+  },
+  {
+    "path": "window.NC.MONSTERS.wolf_frost.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.eagle_bolt.atkK",
+    "type": "number",
+    "value": 1.375
+  },
+  {
+    "path": "window.NC.MONSTERS.eagle_bolt.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.snake_triple.atkK",
+    "type": "number",
+    "value": 1.5
+  },
+  {
+    "path": "window.NC.MONSTERS.snake_triple.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.golem_crystal.atkK",
+    "type": "number",
+    "value": 1.625
+  },
+  {
+    "path": "window.NC.MONSTERS.golem_crystal.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.scorpion_copper.atkK",
+    "type": "number",
+    "value": 1.5
+  },
+  {
+    "path": "window.NC.MONSTERS.scorpion_copper.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.raptor_plume.atkK",
+    "type": "number",
+    "value": 1.625
+  },
+  {
+    "path": "window.NC.MONSTERS.raptor_plume.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.bat_crimson.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.bat_crimson.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.ant_obsidian.atkK",
+    "type": "number",
+    "value": 1.5
+  },
+  {
+    "path": "window.NC.MONSTERS.ant_obsidian.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.knight_rust.atkK",
+    "type": "number",
+    "value": 1.625
+  },
+  {
+    "path": "window.NC.MONSTERS.knight_rust.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.owl_star.atkK",
+    "type": "number",
+    "value": 1.5
+  },
+  {
+    "path": "window.NC.MONSTERS.owl_star.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.imp_blue.atkK",
+    "type": "number",
+    "value": 1.625
+  },
+  {
+    "path": "window.NC.MONSTERS.imp_blue.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.book_gold.atkK",
+    "type": "number",
+    "value": 1.5
+  },
+  {
+    "path": "window.NC.MONSTERS.book_gold.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.puppet_black.atkK",
+    "type": "number",
+    "value": 1.625
+  },
+  {
+    "path": "window.NC.MONSTERS.puppet_black.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.bell_silver.atkK",
+    "type": "number",
+    "value": 1.8125
+  },
+  {
+    "path": "window.NC.MONSTERS.bell_silver.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.lamplighter_gold.atkK",
+    "type": "number",
+    "value": 1.875
+  },
+  {
+    "path": "window.NC.MONSTERS.lamplighter_gold.atkElement",
+    "type": "string",
+    "value": "holy"
+  },
+  {
+    "path": "window.NC.MONSTERS.frog_queen.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.frog_queen.atkK",
+    "type": "number",
+    "value": 1.5
+  },
+  {
+    "path": "window.NC.MONSTERS.scorpion_king.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.scorpion_king.atkK",
+    "type": "number",
+    "value": 1.6
+  },
+  {
+    "path": "window.NC.MONSTERS.dragon_mother.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.dragon_mother.atkK",
+    "type": "number",
+    "value": 1.8
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_heart.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.poison_heart.atkK",
+    "type": "number",
+    "value": 1.6
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter",
+    "type": "object",
+    "value": "{\"r\":24,\"hpK\":0.9,\"atkK\":1,\"defK\":0.7,\"mdefK\":0.8,\"agiK\":0.8,\"dexK\":1.1,\"expK\":1.3,\"spd\":120,\"aggro\":600,\"name\":\"หุ่นฟางยิงเมล็ด\",\"kind\":\"ranged\",\"range\":380,\"fire\":2.2,\"element\":\"earth\",\"atkElement\":\"neutral\",\"shot\":{\"rgb\":\"245,210,90\",\"speed\":600,\"size\":10,\"n\":3,\"spread\":0.2},\"color\":\"205,175,95\",\"dust\":\"200,170,100\"}"
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter.shot.speed",
+    "type": "number",
+    "value": 600
+  },
+  {
+    "path": "window.NC.MONSTERS.popcorn_pod.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.popcorn_pod.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.black_ewe.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.black_ewe.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.black_lamb.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.black_lamb.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.stitch_doll.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.stitch_doll.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter_ember",
+    "type": "object",
+    "value": "{\"r\":24,\"hpK\":1.62,\"atkK\":1.25,\"defK\":0.84,\"mdefK\":0.8,\"agiK\":0.8,\"dexK\":1.1,\"expK\":2.6,\"spd\":120,\"aggro\":600,\"name\":\"หุ่นฟางยิงเมล็ด · ร่างฟางไฟ\",\"kind\":\"ranged\",\"range\":380,\"fire\":2.2,\"element\":\"earth\",\"atkElement\":\"neutral\",\"shot\":{\"rgb\":\"245,210,90\",\"speed\":600,\"size\":10,\"n\":3,\"spread\":0.2},\"color\":\"205,175,95\",\"dust\":\"200,170,100\",\"hue\":335,\"eliteOf\":\"straw_shooter\"}"
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter_ember.atkK",
+    "type": "number",
+    "value": 1.25
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter_ember.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.straw_shooter_ember.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.black_ewe_frost.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.black_ewe_frost.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.grass_lurker.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.grass_lurker.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.moon_hare.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.moon_hare.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.rusty_squire.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.rusty_squire.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.banner_wraith.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.banner_wraith.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.drowned_fisher.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.drowned_fisher.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.drowned_fisher.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.drowned_fisher.shot.speed",
+    "type": "number",
+    "value": 520
+  },
+  {
+    "path": "window.NC.MONSTERS.mud_leech.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.mud_leech.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.weeping_statue.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.weeping_statue.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.grave_moth.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.grave_moth.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.coffin_mimic.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.coffin_mimic.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.mist_widow.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.mist_widow.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.spore_puffer.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.spore_puffer.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.myco_knight.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.myco_knight.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.gill_stalker.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.gill_stalker.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.cap_beetle.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.cap_beetle.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.root_crawler.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.root_crawler.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.violet_wisp.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.violet_wisp.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.shade_walker.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.shade_walker.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.echo_bell.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.echo_bell.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.echo_bell.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.echo_bell.shot.speed",
+    "type": "number",
+    "value": 560
+  },
+  {
+    "path": "window.NC.MONSTERS.tree_herald.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.tree_herald.atkElement",
+    "type": "string",
+    "value": "earth"
+  },
+  {
+    "path": "window.NC.MONSTERS.rootbound_hound.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.rootbound_hound.atkElement",
+    "type": "string",
+    "value": "shadow"
+  },
+  {
+    "path": "window.NC.MONSTERS.blast_imp.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.blast_imp.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.rail_spider.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.rail_spider.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.rail_spider.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.rail_spider.shot.speed",
+    "type": "number",
+    "value": 600
+  },
+  {
+    "path": "window.NC.MONSTERS.obsidian_knight.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.obsidian_knight.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.steam_wisp.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.steam_wisp.atkElement",
+    "type": "string",
+    "value": "water"
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_eel.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.lava_eel.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.magma_frog.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.magma_frog.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.magma_frog.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.magma_frog.shot.speed",
+    "type": "number",
+    "value": 520
+  },
+  {
+    "path": "window.NC.MONSTERS.smoke_wraith.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.smoke_wraith.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.cinder_brute.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.cinder_brute.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.tide_crab.atkK",
+    "type": "number",
+    "value": 0.8
+  },
+  {
+    "path": "window.NC.MONSTERS.tide_crab.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.moss_lurker.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.moss_lurker.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.vial_imp.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.vial_imp.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.vial_imp.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.vial_imp.shot.speed",
+    "type": "number",
+    "value": 480
+  },
+  {
+    "path": "window.NC.MONSTERS.gatherer_ghoul.atkK",
+    "type": "number",
+    "value": 1.2
+  },
+  {
+    "path": "window.NC.MONSTERS.gatherer_ghoul.atkElement",
+    "type": "string",
+    "value": "poison"
+  },
+  {
+    "path": "window.NC.MONSTERS.soot_puff.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.soot_puff.atkElement",
+    "type": "string",
+    "value": "neutral"
+  },
+  {
+    "path": "window.NC.MONSTERS.smoke_mole.atkK",
+    "type": "number",
+    "value": 1.1
+  },
+  {
+    "path": "window.NC.MONSTERS.smoke_mole.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.ash_weaver.atkK",
+    "type": "number",
+    "value": 1
+  },
+  {
+    "path": "window.NC.MONSTERS.ash_weaver.fire",
+    "type": "number",
+    "value": 2.2
+  },
+  {
+    "path": "window.NC.MONSTERS.ash_weaver.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.ash_weaver.shot.speed",
+    "type": "number",
+    "value": 540
+  },
+  {
+    "path": "window.NC.MONSTERS.cinder_owl.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.cinder_owl.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_stag",
+    "type": "object",
+    "value": "{\"r\":28,\"hpK\":1,\"atkK\":1.15,\"defK\":0.9,\"mdefK\":0.5,\"agiK\":1,\"dexK\":1,\"expK\":1.3,\"spd\":170,\"aggro\":600,\"name\":\"กวางเขาไฟ\",\"kind\":\"charge\",\"dash\":[300,800,0.36],\"element\":\"fire\",\"atkElement\":\"fire\",\"leap\":20,\"dust\":\"200,110,60\",\"light\":[90,\"255,140,70\"],\"color\":\"200,190,170\"}"
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_stag.atkK",
+    "type": "number",
+    "value": 1.15
+  },
+  {
+    "path": "window.NC.MONSTERS.fire_stag.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.flame_dryad.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.flame_dryad.atkElement",
+    "type": "string",
+    "value": "fire"
+  },
+  {
+    "path": "window.NC.MONSTERS.kite_bat.atkK",
+    "type": "number",
+    "value": 1.05
+  },
+  {
+    "path": "window.NC.MONSTERS.kite_bat.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.MONSTERS.chime_spirit.atkK",
+    "type": "number",
+    "value": 0.7
+  },
+  {
+    "path": "window.NC.MONSTERS.chime_spirit.atkElement",
+    "type": "string",
+    "value": "wind"
+  },
+  {
+    "path": "window.NC.VFX.PAL.fire",
+    "type": "object",
+    "value": "[\"#ff5a2a\",\"#ffa53a\",\"#fff3b8\"]"
+  },
+  {
+    "path": "window.NC.VFX.RGB.fire",
+    "type": "string",
+    "value": "255,140,50"
+  },
+  {
+    "path": "window.NC.FIELD_PROPS.b_firelily",
+    "type": "object",
+    "value": "{\"kind\":\"low\",\"sway\":1,\"light\":[0.06,-0.57,80,\"255,140,70\"]}"
+  },
+  {
+    "path": "window.NC.FIELD_PROPS.v_firebloom",
+    "type": "object",
+    "value": "{\"kind\":\"low\",\"sway\":1,\"light\":[-0.15,-0.62,90,\"255,140,60\"]}"
+  },
+  {
+    "path": "window.NC.FIELD_PROPS.pr_crates",
+    "type": "object",
+    "value": "{\"kind\":\"rock\"}"
+  },
+  {
+    "path": "window.NC.CAMP_SPOT.fire",
+    "type": "object",
+    "value": "{\"x\":3100,\"y\":2500}"
+  },
+  {
+    "path": "window.NC.CAMP_PROPS.camp_fire",
+    "type": "object",
+    "value": "{\"kind\":\"fire\"}"
+  },
+  {
+    "path": "window.NC.CAMP_PROPS.camp_crates",
+    "type": "object",
+    "value": "{\"kind\":\"rock\"}"
+  },
+  {
+    "path": "window.NC.weaponHit",
+    "type": "function"
+  },
+  {
+    "path": "window.NC.monsterAttack",
+    "type": "function"
+  }
+]
